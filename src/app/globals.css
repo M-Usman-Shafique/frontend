@@ -9,7 +9,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #010409;
     --foreground: #ededed;
   }
 }
@@ -17,5 +17,120 @@
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.glass-nav {
+  backdrop-filter: blur(5px);
+  background: rgba(20, 20, 20, 0.09); /* adjust here */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* From Uiverse.io by gharsh11032000 */
+.radio-buttons-container {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.radio-button {
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+}
+
+.radio-button__input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.radio-button__label {
+  display: inline-block;
+  padding-left: 30px;
+  margin-bottom: 10px;
+  position: relative;
+  font-size: 16px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.radio-button__custom {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #555;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.radio-button__input:checked + .radio-button__label .radio-button__custom {
+  transform: translateY(-50%) scale(0.9);
+  border: 5px solid #4c8bf5;
+  color: #4c8bf5;
+}
+
+.radio-button__input:checked + .radio-button__label {
+  color: #4c8bf5;
+}
+
+.radio-button__label:hover .radio-button__custom {
+  transform: translateY(-50%) scale(1.2);
+  border-color: #4c8bf5;
+  box-shadow: 0 0 10px #4c8bf580;
+}
+
+.loader {
+  width: 30px;
+  height: 30px;
+  border: 5px solid gray;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@layer base {
+  .create-labels {
+    @apply block text-gray-400 text-sm font-medium mb-2;
+  }
+  .create-inputs {
+    @apply w-full p-2 bg-[#0D1117] border border-gray-800 text-gray-300 placeholder-neutral-600 outline-none rounded;
+  }
+  .pairs-container {
+    @apply flex gap-3 mb-3;
+  }
+  .container-inputs {
+    @apply flex-1;
+  }
+  .edit-label {
+    @apply text-gray-400 text-sm font-semibold my-2;
+  }
+  .edit-inputs {
+    @apply flex-1 w-full bg-[#0D1117] border border-gray-800 text-gray-300 placeholder-neutral-600 outline-none rounded p-2 pl-2;
+  }
 }
