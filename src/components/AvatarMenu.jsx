@@ -4,17 +4,14 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
 import { clearUser } from "../redux/slices/userSlice";
-import axios from "axios";
 import Cookies from "js-cookie";
-import { domain } from "../app/page";
 import Image from "next/image";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { api } from "@/utils.js/api";
 
 const logoutUser = async () => {
-  const response = await axios.post(`${domain}/api/auth/logout`, {
-    withCredentials: true,
-  });
+  const response = await api.post(`/api/auth/logout`);
   return response.data;
 };
 
@@ -55,7 +52,7 @@ export default function AvatarMenu() {
     <div className="relative inline-block">
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className="avatar w-10 h-10 rounded-full overflow-hidden hover:bg-gray-600 cursor-pointer"
+        className="avatar w-9 h-9 rounded-full overflow-hidden hover:bg-gray-600 cursor-pointer"
       >
         <Image
           src={

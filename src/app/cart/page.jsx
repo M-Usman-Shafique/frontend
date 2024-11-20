@@ -7,9 +7,8 @@ import { useSelector } from "react-redux";
 import { useCart } from "../../hooks/useCart";
 import { MdDeleteForever } from "react-icons/md";
 import { BsCartPlus, BsCartDash } from "react-icons/bs";
-import axios from "axios";
 import Cookies from "js-cookie";
-import { domain } from "../page";
+import { api } from "@/utils.js/api";
 
 export default function Cart() {
   const [loading, setLoading] = useState(true);
@@ -45,17 +44,11 @@ export default function Cart() {
     }
 
     try {
-      const response = await axios.post(
-        `${domain}/api/orders/checkout`,
-        {
-          userId: user.userId,
-          cartItems,
-          totalPrice: grandTotal,
-        },
-        {
-          withCredentials: true,
-        }
-      );
+      const response = await api.post(`/api/orders/checkout`, {
+        userId: user.userId,
+        cartItems,
+        totalPrice: grandTotal,
+      });
 
       // Receive session URL from server to redirect to Stripe checkout page
       if (response.data.url) {

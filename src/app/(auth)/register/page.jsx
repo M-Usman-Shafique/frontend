@@ -7,12 +7,11 @@ import { z } from "zod";
 import { useMutation } from "@tanstack/react-query";
 import { useDispatch, useSelector } from "react-redux";
 import { setUser } from "../../../redux/slices/userSlice";
-import axios from "axios";
 import Cookies from "js-cookie";
 import { toast } from "sonner";
-import { domain } from "@/app/page";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { api } from "@/utils.js/api";
 
 const schema = z.object({
   username: z.string().trim().min(3, "At least 3 characters required"),
@@ -22,6 +21,19 @@ const schema = z.object({
     .trim()
     .min(6, "Password must be at least 6 characters long"),
 });
+
+const registerUser = async (data) => {
+  try {
+    const response = await api.post(`/api/auth/register`, data);
+    if (response.status === 201) {
+      return response.data;
+    } else {
+      throw new Error("Registration failed. Please try again..");
+    }
+  } catch (error) {
+    throw error;
+  }
+}
 
 export default function Register() {
   const router = useRouter();
@@ -46,20 +58,7 @@ export default function Register() {
   });
 
   const { mutate, isLoading } = useMutation({
-    mutationFn: async (data) => {
-      try {
-        const response = await axios.post(`${domain}/api/auth/register`, data, {
-          withCredentials: true,
-        });
-        if (response.status === 201) {
-          return response.data;
-        } else {
-          throw new Error("Registration failed. Please try again..");
-        }
-      } catch (error) {
-        throw error;
-      }
-    },
+    mutationFn: registerUser,
     onSuccess: (res) => {
       // console.log(res);
       Cookies.set("token", res.token);

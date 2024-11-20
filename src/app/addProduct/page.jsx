@@ -1,24 +1,18 @@
 // app/addProduct/page.jsx
 "use client";
-// import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
-// const DevTool = dynamic(
-//   () => import("@hookform/devtools").then((mod) => mod.DevTool),
-//   { ssr: false }
-// );
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import axios from "axios";
 import Image from "next/image";
 import { MdOutlineLibraryAdd } from "react-icons/md";
 import { IoMdCloseCircle } from "react-icons/io";
 import { MdOutlineDone } from "react-icons/md";
 import { toast } from "sonner";
-import { Loading } from "@/components/Loading";
+import { api } from "@/utils.js/api";
 
 const domain = process.env.NEXT_PUBLIC_API_DOMAIN;
 
@@ -49,9 +43,8 @@ const productSchema = z.object({
 });
 
 const addProduct = (formData) => {
-  return axios.post(`${domain}/api/products`, formData, {
+  return api.post(`/api/products`, formData, {
     headers: { "Content-Type": "multipart/form-data" },
-    withCredentials: true,
   });
 };
 
@@ -61,7 +54,6 @@ export default function AddProduct() {
   const user = useSelector((state) => state.user.user);
   const {
     register,
-    control,
     watch,
     setValue,
     handleSubmit,

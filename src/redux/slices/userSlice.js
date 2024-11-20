@@ -1,7 +1,6 @@
 // src/redux/slices/userSlice.js
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
-import { domain } from "@/app/page";
+import { api } from "@/utils.js/api";
 
 const initialState = {
   user: null,
@@ -12,9 +11,7 @@ export const loadUser = createAsyncThunk(
   "user/loadUser",
   async (_, { dispatch }) => {
     try {
-      const response = await axios.get(`${domain}/api/auth/validate`, {
-        withCredentials: true,
-      });
+      const response = await api.get(`/api/auth/validate`);
       dispatch(setUser({ user: response.data.user }));
     } catch (error) {
       dispatch(clearUser());

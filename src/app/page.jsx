@@ -8,17 +8,10 @@ import AdminProducts from "../sections/AdminProducts";
 import { useCart } from "../hooks/useCart";
 import { CustomModal } from "../components/CustomModal";
 import Products from "../sections/Products";
-import axios from "axios";
 import { toast } from "sonner";
 import { FiAlertTriangle } from "react-icons/fi";
 import { Loading } from "../components/Loading";
-
-export const domain = process.env.NEXT_PUBLIC_API_DOMAIN;
-
-const apiClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_DOMAIN,
-  withCredentials: true,
-});
+import { api } from "@/utils.js/api";
 
 const fetchProducts = (categoryId, isAdmin) => {
   const url = categoryId
@@ -29,16 +22,16 @@ const fetchProducts = (categoryId, isAdmin) => {
     ? `/api/products`
     : `/api/products/visibleProducts`;
 
-  return apiClient.get(url);
+  return api.get(url);
 };
 
 const fetchCategories = (isAdmin) =>
   isAdmin
-    ? apiClient.get(`/api/category`)
-    : apiClient.get(`/api/category/public`);
+    ? api.get(`/api/category`)
+    : api.get(`/api/category/public`);
 
 const deleteAll = async () => {
-  await apiClient.delete(`/api/products`);
+  await api.delete(`/api/products`);
 };
 
 export default function Home() {

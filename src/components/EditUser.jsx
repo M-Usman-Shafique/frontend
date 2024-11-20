@@ -1,3 +1,4 @@
+// src/components/EditUser.jsx
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -20,6 +21,8 @@ export const EditUser = ({ username, onCancel, onUpdate }) => {
     defaultValues: { username },
   });
 
+
+
   const onSubmit = (data) => {
     onUpdate(data.username);
   };
@@ -27,23 +30,29 @@ export const EditUser = ({ username, onCancel, onUpdate }) => {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="username-form">
       <div className="form-group">
-        <label htmlFor="username">Username</label>
         <input
           id="username"
           type="text"
           {...register("username")}
-          className={`form-control ${errors.username ? "is-invalid" : ""}`}
+          className="bg-transparent outline-none"
         />
         {errors.username && (
           <div className="invalid-feedback">{errors.username.message}</div>
         )}
       </div>
-      <div className="form-actions">
-        <button type="submit" className="btn btn-primary">
-          Update
-        </button>
-        <button type="button" onClick={onCancel} className="btn btn-secondary">
+      <div className="flex gap-1 mt-2">
+        <button
+          type="button"
+          onClick={onCancel}
+          className="flex-1 text-xs bg-white/10 p-0.5 rounded-lg"
+        >
           Cancel
+        </button>
+        <button
+          type="submit"
+          className="flex-1 text-xs bg-white/10 p-0.5 rounded-lg"
+        >
+          Update
         </button>
       </div>
     </form>

@@ -4,15 +4,14 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSelector, useDispatch } from "react-redux";
 import { setUser } from "../../../redux/slices/userSlice";
 import Cookies from "js-cookie";
-import { domain } from "@/app/page";
 import { toast } from "sonner";
 import { useEffect, useState } from "react";
+import { api } from "@/utils.js/api";
 
 const schema = z.object({
   role: z.enum(["CUSTOMER", "ADMIN"], { required_error: "Role is required" }),
@@ -20,11 +19,9 @@ const schema = z.object({
   password: z.string().min(6, "At least 6 characters required"),
 });
 
-const login = async (data) => {
+const loginUser = async (data) => {
   try {
-    const response = await axios.post(`${domain}/api/auth/login`, data, {
-      withCredentials: true,
-    });
+    const response = await api.post(`/api/auth/login`, data);
     if (response.status === 200) {
       return response.data;
     } else {
@@ -59,7 +56,7 @@ export default function Login() {
   });
 
   const { mutate, isLoading } = useMutation({
-    mutationFn: login,
+    mutationFn: loginUser,
     onSuccess: (res) => {
       // console.log(res.user);
       Cookies.set("token", res.token);

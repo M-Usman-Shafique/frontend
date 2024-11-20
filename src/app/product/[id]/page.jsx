@@ -2,7 +2,6 @@
 "use client";
 import { useSelector } from "react-redux";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import axios from "axios";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Editable from "../../../sections/Editable";
@@ -13,11 +12,10 @@ import { toast } from "sonner";
 import { CustomModal } from "../../../components/CustomModal";
 import { IoCartSharp } from "react-icons/io5";
 import { FiAlertTriangle } from "react-icons/fi";
-
-const domain = process.env.NEXT_PUBLIC_API_DOMAIN;
+import { api } from "@/utils.js/api";
 
 const fetchProductById = async (id) => {
-  const response = await axios.get(`${domain}/api/products/${id}`);
+  const response = await api.get(`/api/products/${id}`);
   return response.data;
 };
 
@@ -39,16 +37,13 @@ const updateProduct = async (updatedProduct) => {
     }
   });
 
-  return axios.put(`${domain}/api/products/${updatedProduct.id}`, formData, {
+  return api.put(`/api/products/${updatedProduct.id}`, formData, {
     headers: { "Content-Type": "multipart/form-data" },
-    withCredentials: true,
   });
 };
 
 const deleteProduct = async (id) => {
-  await axios.delete(`${domain}/api/products/${id}`, {
-    withCredentials: true,
-  });
+  await api.delete(`${domain}/api/products/${id}`);
 };
 
 export default function Product() {
@@ -84,7 +79,7 @@ export default function Product() {
     },
     onError: (error) => {
       console.error("Error updating product:", error);
-      toast.error("Failed to update. Try again...");
+      toast.error("Failed to update product. Try again...");
     },
   });
 

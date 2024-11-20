@@ -2,8 +2,6 @@
 "use client";
 import { useSelector } from "react-redux";
 import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
-import { domain } from "../page";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loading } from "../../components/Loading";
@@ -11,9 +9,10 @@ import Header from "@/sections/Header";
 import Stats from "@/sections/Stats";
 import Profile from "@/sections/Profile";
 import Orders from "@/sections/Orders";
+import { api } from "@/utils.js/api";
 
 const getOrders = async (userId) => {
-  const { data } = await axios.get(`${domain}/api/orders/${userId}`);
+  const { data } = await api.get(`/api/orders/${userId}`);
   return data.orders;
 };
 
@@ -60,7 +59,7 @@ export default function CustomerDashboard() {
           {/* Customer Profile */}
           <Profile user={user} />
           {/* Orders Section */}
-          <Orders orders={orders}/>
+          <Orders orders={orders} />
         </div>
       </div>
     </div>

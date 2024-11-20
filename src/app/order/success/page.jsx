@@ -1,14 +1,11 @@
 // src/app/order/success/page.jsx
 "use client";
-import axios from "axios";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { domain } from "../../../app/page";
 import { FaRegCheckCircle } from "react-icons/fa";
 import { clearCart } from "../../../redux/slices/cartSlice";
 import { useDispatch } from "react-redux";
-import { FaArrowLeft } from "react-icons/fa6";
-import Link from "next/link";
+import { api } from "@/utils.js/api";
 
 export default function Success() {
   const dispatch = useDispatch();
@@ -20,11 +17,8 @@ export default function Success() {
 
   useEffect(() => {
     if (sessionId) {
-      // Fetch the order details using the session ID
-      axios
-        .get(`${domain}/api/orders/success?session_id=${sessionId}`, {
-          withCredentials: true,
-        })
+      api
+        .get(`/api/orders/success?session_id=${sessionId}`)
         .then((response) => {
           setOrderDetails(response.data);
           setLoading(false);
