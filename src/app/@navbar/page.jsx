@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
-import { selectCartItems } from "../redux/slices/cartSlice.js";
-import AvatarMenu from "./AvatarMenu";
+import { selectCartItems } from "../../redux/slices/cartSlice";
+import AvatarMenu from "../../components/AvatarMenu";
 import { HiOutlineShoppingCart } from "react-icons/hi2";
 import { BsStack } from "react-icons/bs";
 
-export default function Navbar() {
+export default function page() {
   const [clientTotalItemCount, setClientTotalItemCount] = useState(0);
   const cartItems = useSelector(selectCartItems);
   const user = useSelector((state) => state.user.user);

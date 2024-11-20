@@ -1,0 +1,120 @@
+import { OrderModal } from "@/components/OrderModal";
+import React, { useState } from "react";
+
+export default function Orders({ orders }) {
+  const [filter, setFilter] = useState("all");
+  const [selectedOrder, setSelectedOrder] = useState(null);
+
+  const filteredOrders = orders?.filter((order) => {
+    if (filter === "all") return true;
+    return order.status.toLowerCase() === filter;
+  });
+
+  const handleFilterChange = (status) => {
+    setFilter(status);
+  };
+
+  const getStatusColor = (status) => {
+    switch (status.toLowerCase()) {
+      case "completed":
+        return "text-green-400";
+      case "cancelled":
+        return "text-red-400";
+      case "processing":
+        return "text-orange-400";
+      default:
+        return "text-gray-400";
+    }
+  };
+
+  const truncateText = (text, maxLength) =>
+    text.length > maxLength ? text.slice(0, maxLength) + "..." : text;
+
+  return (
+    <div className="col-span-2">
+      <div className="backdrop-blur-md bg-white/10 rounded-lg border border-white/20 p-4">
+        <div className="flex items-center gap-4 mb-4">
+          {["all", "processing", "completed", "cancelled"].map((status) => (
+            <button
+              key={status}
+              onClick={() => handleFilterChange(status)}
+              className={`px-4 py-2 ${
+                filter === status
+                  ? "text-blue-400 border-b-2 border-blue-400"
+                  : "text-gray-400 hover:text-white"
+              }`}
+            >
+              {status === "all"
+                ? "All Orders"
+                : status.charAt(0).toUpperCase() + status.slice(1)}
+            </button>
+          ))}
+        </div>
+
+        <table className="w-full">
+          <thead>
+            <tr className="text-left text-sm text-gray-400">
+              <th className="p-2">ID</th>
+              <th className="p-2">Products</th>
+              <th className="p-2">Quantity</th>
+              <th className="p-2">Date</th>
+              <th className="p-2">Status</th>
+              <th className="p-2">Total Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filteredOrders && filteredOrders.length > 0 ? (
+              filteredOrders?.map((order) => (
+                <React.Fragment key={order._id}>
+                  <tr
+                    onClick={() => setSelectedOrder(order)}
+                    className="border-t border-white/10 cursor-pointer"
+                  >
+                    <td className="p-2 text-sm text-white">
+                      #{truncateText(order._id, 5)}
+                    </td>
+                    <td className="p-2 text-sm text-white">
+                      {truncateText(
+                        order.products
+                          .map((product) => product.title)
+                          .join(", "),
+                        15
+                      )}
+                    </td>
+                    <td className="p-2 text-sm text-center text-white">
+                      {order.products.reduce(
+                        (total, product) => total + product.quantity,
+                        0
+                      )}
+                    </td>
+                    <td className="p-2 text-sm text-white">
+                      {new Date(order.createdAt).toLocaleDateString()}
+                    </td>
+                    <td
+                      className={`p-2 text-sm ${getStatusColor(order.status)}`}
+                    >
+                      {order.status}
+                    </td>
+                    <td className="p-2 text-sm text-white">
+                      ${order.totalPrice.toFixed(2)}
+                    </td>
+                  </tr>
+                </React.Fragment>
+              ))
+            ) : (
+              <tr className="border-t border-white/20">
+                <td colSpan="6" className="p-4 text-center text-gray-400">
+                  No orders.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+      <OrderModal
+        order={selectedOrder}
+        onClose={() => setSelectedOrder(null)}
+      />
+    </div>
+  );
+}

@@ -10,7 +10,6 @@ import { BsCartPlus, BsCartDash } from "react-icons/bs";
 import axios from "axios";
 import Cookies from "js-cookie";
 import { domain } from "../page";
-import { Loading } from "../../components/Loading";
 
 export default function Cart() {
   const [loading, setLoading] = useState(true);

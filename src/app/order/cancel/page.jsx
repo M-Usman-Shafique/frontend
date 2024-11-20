@@ -1,12 +1,12 @@
-// src/app/order/success/page.jsx
+// src/app/order/cancel/page.jsx
 "use client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { MdOutlineErrorOutline } from "react-icons/md";
 
-export default function SuccessPage() {
+export default function Cancel() {
   const searchParams = useSearchParams();
-    const sessionId = searchParams.get("session_id");
+  const sessionId = searchParams.get("session_id");
 
   return (
     <div className="flex items-center justify-center min-h-[70vh]">

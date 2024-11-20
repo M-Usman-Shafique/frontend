@@ -41,7 +41,7 @@ export const OrderModal = ({ order, onClose }) => {
                   <th className="p-2">Title</th>
                   <th className="p-2">Quantity</th>
                   <th className="p-2">Price</th>
-                  <th className="p-2">Net. Price</th>
+                  <th className="p-2 text-center">Net. Price</th>
                 </tr>
               </thead>
               <tbody>
@@ -58,9 +58,9 @@ export const OrderModal = ({ order, onClose }) => {
                       />
                     </td>
                     <td className="p-2">{product.title}</td>
-                    <td className="p-2">{product.quantity}</td>
+                    <td className="p-2 text-center">{product.quantity}</td>
                     <td className="p-2">${product.price.toFixed(2)}</td>
-                    <td className="p-2">
+                    <td className="p-2 text-center">
                       ${(product.price * product.quantity).toFixed(2)}
                     </td>
                   </tr>
