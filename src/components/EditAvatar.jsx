@@ -35,30 +35,32 @@ export const EditAvatar = ({ avatar, onCancel, onUpdate }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="avatar-form">
-      <div className="form-group">
-        <label htmlFor="avatar">Avatar</label>
-        {avatar && (
-          <img src={avatar} alt="Current Avatar" className="avatar-preview" />
-        )}
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <div>
         <input
           id="avatar"
           type="file"
           {...register("avatar")}
           accept="image/*"
           onChange={handleFileChange}
-          className={`form-control ${errors.avatar ? "is-invalid" : ""}`}
         />
         {errors.avatar && (
-          <div className="invalid-feedback">{errors.avatar.message}</div>
+          <div className="text-xs text-red-500">{errors.avatar.message}</div>
         )}
       </div>
-      <div className="form-actions">
-        <button type="submit" className="btn btn-primary">
-          Update
-        </button>
-        <button type="button" onClick={onCancel} className="btn btn-secondary">
+      <div className="flex gap-1 mt-2">
+        <button
+          type="button"
+          onClick={onCancel}
+          className="flex-1 text-xs bg-white/10 p-0.5 rounded-lg"
+        >
           Cancel
+        </button>
+        <button
+          type="submit"
+          className="flex-1 text-xs bg-white/10 p-0.5 rounded-lg"
+        >
+          Update
         </button>
       </div>
     </form>

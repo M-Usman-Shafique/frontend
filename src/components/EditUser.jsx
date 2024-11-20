@@ -21,15 +21,13 @@ export const EditUser = ({ username, onCancel, onUpdate }) => {
     defaultValues: { username },
   });
 
-
-
   const onSubmit = (data) => {
     onUpdate(data.username);
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="username-form">
-      <div className="form-group">
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <div>
         <input
           id="username"
           type="text"
@@ -37,7 +35,7 @@ export const EditUser = ({ username, onCancel, onUpdate }) => {
           className="bg-transparent outline-none"
         />
         {errors.username && (
-          <div className="invalid-feedback">{errors.username.message}</div>
+          <div className="text-xs text-red-500">{errors.username.message}</div>
         )}
       </div>
       <div className="flex gap-1 mt-2">

@@ -21,29 +21,31 @@ export const EditEmail = ({ email, onCancel, onUpdate }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="email-form">
-      <div className="form-group">
-        <label htmlFor="email">Email</label>
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <div>
         <input
           id="email"
           type="email"
           {...register("email")}
-          className={`form-control ${errors.email ? "is-invalid" : ""}`}
+          className="bg-transparent outline-none"
         />
         {errors.email && (
-          <div className="invalid-feedback">{errors.email.message}</div>
+          <div className="text-xs text-red-500">{errors.email.message}</div>
         )}
       </div>
-      <div className="form-actions">
-        <button type="submit" className="btn btn-primary">
-          Update
-        </button>
-        <button
+      <div className="flex gap-1 mt-2">
+      <button
           type="button"
           onClick={onCancel}
-          className="btn btn-secondary"
+          className="flex-1 text-xs bg-white/10 p-0.5 rounded-lg"
         >
           Cancel
+        </button>
+        <button
+          type="submit"
+          className="flex-1 text-xs bg-white/10 p-0.5 rounded-lg"
+        >
+          Update
         </button>
       </div>
     </form>
