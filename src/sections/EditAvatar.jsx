@@ -5,6 +5,8 @@ import { FaRegPenToSquare } from "react-icons/fa6";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { api } from "@/utils/api";
+import { useDispatch } from "react-redux";
+import { setAvatar } from "@/redux/slices/userSlice";
 
 const updateAvatar = async (formData) => {
   const response = await api.patch("/api/users/avatar", formData, {
@@ -23,6 +25,7 @@ const deleteAvatar = async ({ userId }) => {
 };
 
 export default function EditAvatar({ userId, username, currentAvatar }) {
+  const dispatch = useDispatch();
   const avatarMenuRef = useRef();
   const fileInputRef = useRef(null);
   const [isAvatarMenuOpen, setAvatarMenuOpen] = useState(false);
@@ -46,7 +49,10 @@ export default function EditAvatar({ userId, username, currentAvatar }) {
 
   const { mutate: mutateAvatar, isLoading: isUpdatingAvatar } = useMutation({
     mutationFn: updateAvatar,
-    onSuccess: () => toast.success("Avatar updated successfully"),
+    onSuccess: (res) => {
+      dispatch(setAvatar({ avatar: res?.user?.avatar.url }));
+      toast.success("Avatar updated successfully");
+    },
     onError: (error) => {
       toast.error("Error updating avatar. Please try again.");
       console.error(error);
@@ -56,9 +62,10 @@ export default function EditAvatar({ userId, username, currentAvatar }) {
   const { mutate: mutateDeleteAvatar, isLoading: isDeletingAvatar } =
     useMutation({
       mutationFn: deleteAvatar,
-      onSuccess: () => {
+      onSuccess: (res) => {
+        setPreviewAvatar("/default.jpg");
+        dispatch(setAvatar({ avatar: res?.user?.avatar.url }));
         toast.success("Avatar deleted successfully");
-        setPreviewAvatar(currentAvatar || "/default.jpg");
       },
       onError: (error) => {
         toast.error("Error deleting avatar. Please try again.");
@@ -113,7 +120,6 @@ export default function EditAvatar({ userId, username, currentAvatar }) {
     <div className="flex items-center justify-between group relative">
       <div className="avatar w-10 h-10 rounded-full overflow-hidden">
         <Image
-          // src={avatar && avatar.trim() !== "" ? avatar : "/default.jpg"}
           src={previewAvatar}
           alt={username || "User Avatar"}
           width={200}
@@ -138,12 +144,14 @@ export default function EditAvatar({ userId, username, currentAvatar }) {
           >
             Select Photo
           </button>
-          <button
-            onClick={handleDeleteAvatar}
-            className="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-gray-600/80"
-          >
-            Delete Photo
-          </button>
+          {currentAvatar && (
+            <button
+              onClick={handleDeleteAvatar}
+              className="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-gray-600/80"
+            >
+              Delete Photo
+            </button>
+          )}
         </div>
       )}
       <input

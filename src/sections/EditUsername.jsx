@@ -11,7 +11,7 @@ const usernameSchema = z.object({
     .max(20, "Username cannot exceed 20 characters"),
 });
 
-export const EditUser = ({ username, onCancel, onUpdate }) => {
+export const EditUsername = ({ username, onCancel, onUpdate }) => {
   const {
     register,
     handleSubmit,

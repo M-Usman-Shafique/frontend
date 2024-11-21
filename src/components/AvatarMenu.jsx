@@ -13,7 +13,7 @@ export default function AvatarMenu() {
   const { logout } = useLogout();
 
   const avatar =
-    user?.avatar && user.avatar.url.trim() !== ""
+    user?.avatar && user.avatar?.url.trim() !== ""
       ? user.avatar.url
       : "/default.jpg";
 

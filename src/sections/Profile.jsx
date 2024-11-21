@@ -1,12 +1,14 @@
 // src/sections/profile
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { EditUser } from "@/sections/EditUser";
+import { EditUsername } from "@/sections/EditUsername";
 import { EditEmail } from "@/sections/EditEmail";
 import EditAvatar from "@/sections/EditAvatar";
 import { FaRegPenToSquare } from "react-icons/fa6";
 import { api } from "@/utils/api";
 import { toast } from "sonner";
+import { setUsername, setEmail } from "@/redux/slices/userSlice";
+import { useDispatch } from "react-redux";
 
 const updateUsername = async ({ userId, newUsername }) => {
   const response = await api.patch(`/api/users/username`, {
@@ -25,6 +27,7 @@ const updateEmail = async ({ userId, newEmail }) => {
 };
 
 export default function Profile({ user }) {
+  const dispatch = useDispatch();
   const [editMode, setEditMode] = useState({
     username: false,
     email: false,
@@ -33,7 +36,10 @@ export default function Profile({ user }) {
 
   const { mutate: mutateUsername, isLoading: isUpdatingUser } = useMutation({
     mutationFn: updateUsername,
-    onSuccess: (res) => toast.success("Username updated successfully"),
+    onSuccess: (res) => {
+      dispatch(setUsername({ username: res?.user?.username }));
+      toast.success("Username updated successfully");
+    },
     onError: (error) => {
       console.error("Error updating username:", error);
       toast.error("Failed to update username. Try again...");
@@ -42,7 +48,10 @@ export default function Profile({ user }) {
 
   const { mutate: mutateEmail, isLoading: isUpdatingEmail } = useMutation({
     mutationFn: updateEmail,
-    onSuccess: (res) => toast.success("Email updated successfully"),
+    onSuccess: (res) => {
+      dispatch(setEmail({ email: res?.user?.email }));
+      toast.success("Email updated successfully");
+    },
     onError: (error) => {
       console.error("Error updating email:", error);
       toast.error("Failed to update email. Try again...");
@@ -86,7 +95,7 @@ export default function Profile({ user }) {
             <div>
               <div className="text-sm text-gray-400">Name</div>
               {editMode.username ? (
-                <EditUser
+                <EditUsername
                   onCancel={() => toggleEditMode("username")}
                   username={username}
                   onUpdate={handleUpdateUsername}

@@ -1,6 +1,6 @@
 // src/sections/Orders.jsx
 import { OrderModal } from "@/components/OrderModal";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 export default function Orders({ orders, isAdmin }) {
   const [filter, setFilter] = useState("all");
@@ -14,12 +14,6 @@ export default function Orders({ orders, isAdmin }) {
   const handleFilterChange = (status) => {
     setFilter(status);
   };
-
-  useEffect(() => {
-    orders?.forEach((order) => {
-      console.log("Order user:", order.user);
-    });
-  }, [orders]);
 
   const getStatusColor = (status) => {
     switch (status.toLowerCase()) {

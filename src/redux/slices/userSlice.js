@@ -24,8 +24,27 @@ const userSlice = createSlice({
   initialState,
   reducers: {
     setUser(state, action) {
-      state.user = action.payload.user;
-      state.token = action.payload.token;
+      if (action.payload.user) {
+        state.user = action.payload.user;
+      }
+      if (action.payload.token) {
+        state.token = action.payload.token;
+      }
+    },
+    setUsername(state, action) {
+      if (state.user) {
+        state.user.username = action.payload.username;
+      }
+    },
+    setEmail(state, action) {
+      if (state.user) {
+        state.user.email = action.payload.email;
+      }
+    },
+    setAvatar(state, action) {
+      if (state.user) {
+        state.user.avatar = action.payload.avatar;
+      }
     },
     clearUser(state) {
       state.user = null;
@@ -35,5 +54,6 @@ const userSlice = createSlice({
   },
 });
 
-export const { setUser, clearUser } = userSlice.actions;
+export const { setUser, clearUser, setUsername, setEmail, setAvatar } = userSlice.actions;
 export default userSlice.reducer;
+
