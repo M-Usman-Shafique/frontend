@@ -58,8 +58,8 @@ export default function AvatarMenu() {
           src={
             user.role === "ADMIN"
               ? "/admin.png"
-              : user?.avatar && user.avatar.trim() !== ""
-              ? user.avatar
+              : user?.avatar && user.avatar.url.trim() !== ""
+              ? user.avatar.url
               : "/default.jpg"
           }
           alt={user.username || "User Avatar"}
@@ -80,8 +80,8 @@ export default function AvatarMenu() {
                 src={
                   user.role === "ADMIN"
                     ? "/admin.png"
-                    : user?.avatar && user.avatar.trim() !== ""
-                    ? user.avatar
+                    : user?.avatar && user.avatar.url.trim() !== ""
+                    ? user.avatar.url
                     : "/default.jpg"
                 }
                 alt={user.username || "User Avatar"}

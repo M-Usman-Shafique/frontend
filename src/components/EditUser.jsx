@@ -42,14 +42,11 @@ export const EditUser = ({ username, onCancel, onUpdate }) => {
         <button
           type="button"
           onClick={onCancel}
-          className="flex-1 text-xs bg-white/10 p-0.5 rounded-lg"
+          className="text-xs bg-white/10 px-2 py-1 rounded"
         >
           Cancel
         </button>
-        <button
-          type="submit"
-          className="flex-1 text-xs bg-white/10 p-0.5 rounded-lg"
-        >
+        <button type="submit" className="text-xs bg-white/10 px-2 py-1 rounded">
           Update
         </button>
       </div>
