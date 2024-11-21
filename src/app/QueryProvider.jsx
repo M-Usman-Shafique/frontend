@@ -2,14 +2,22 @@
 "use client";
 import { useEffect, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import Navbar from "@/sections/Navbar";
+import Leftbar from "@/sections/Leftbar";
 import { loadUser } from "../redux/slices/userSlice";
 import { useSelector, useDispatch } from "react-redux";
 import { Toaster } from "sonner";
+import { usePathname } from "next/navigation";
 
-export default function QueryProvider({ children, navbar, leftbar }) {
+export default function QueryProvider({ children }) {
+  const pathname = usePathname();
   const [queryClient] = useState(() => new QueryClient());
   const user = useSelector((state) => state.user.user);
   const dispatch = useDispatch();
+
+  const isDashboard = pathname === "/dashboard";
+
+  const isAdmin = user?.role === "ADMIN";
 
   useEffect(() => {
     dispatch(loadUser());
@@ -18,9 +26,13 @@ export default function QueryProvider({ children, navbar, leftbar }) {
   return (
     <QueryClientProvider client={queryClient}>
       <Toaster position="bottom-right" />
-      <main className={user?.role === "ADMIN" ? "ml-[200px] mt-12" : "mt-12"}>
-        {navbar}
-        {user?.role === "ADMIN" && leftbar}
+      {(!isAdmin && !isDashboard) && <Navbar />}
+      {isAdmin && !isDashboard && <Leftbar />}
+      <main
+        className={
+          isAdmin && !isDashboard ? "ml-[200px]" : isDashboard ? "" : "mt-12"
+        }
+      >
         {children}
       </main>
     </QueryClientProvider>

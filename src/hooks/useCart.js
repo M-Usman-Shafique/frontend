@@ -1,4 +1,4 @@
-// utils/cartUtils.js
+// src/hooks/useCart.js
 import { useDispatch, useSelector } from "react-redux";
 import {
   selectCartItems,

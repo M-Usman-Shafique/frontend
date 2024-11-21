@@ -1,6 +1,7 @@
 export default function Stats({ orders }) {
   const totalOrderCost =
-    orders?.reduce((sum, order) => sum + order.totalPrice, 0) || 0;
+    orders?.reduce((sum, order) => sum + order.totalPrice, 0).toFixed(2) ||
+    "0.00";
   const totalOrders = orders?.length;
 
   const statusCounts = orders?.reduce(

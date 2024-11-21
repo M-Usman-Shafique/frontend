@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { FaRegCheckCircle } from "react-icons/fa";
 import { clearCart } from "../../../redux/slices/cartSlice";
 import { useDispatch } from "react-redux";
-import { api } from "@/utils.js/api";
+import { api } from "@/utils/api";
 
 export default function Success() {
   const dispatch = useDispatch();

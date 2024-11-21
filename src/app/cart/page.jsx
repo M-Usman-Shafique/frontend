@@ -8,7 +8,7 @@ import { useCart } from "../../hooks/useCart";
 import { MdDeleteForever } from "react-icons/md";
 import { BsCartPlus, BsCartDash } from "react-icons/bs";
 import Cookies from "js-cookie";
-import { api } from "@/utils.js/api";
+import { api } from "@/utils/api";
 
 export default function Cart() {
   const [loading, setLoading] = useState(true);

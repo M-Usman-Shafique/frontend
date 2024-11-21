@@ -5,13 +5,11 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useMutation } from "@tanstack/react-query";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { setUser } from "../../../redux/slices/userSlice";
 import Cookies from "js-cookie";
 import { toast } from "sonner";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { api } from "@/utils.js/api";
+import { api } from "@/utils/api";
 
 const schema = z.object({
   username: z.string().trim().min(3, "At least 3 characters required"),
@@ -33,21 +31,10 @@ const registerUser = async (data) => {
   } catch (error) {
     throw error;
   }
-}
+};
 
 export default function Register() {
-  const router = useRouter();
-  const user = useSelector((state) => state.user.user);
   const dispatch = useDispatch();
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (user) {
-      router.push("/");
-    } else {
-      setLoading(false);
-    }
-  }, [user]);
 
   const {
     register,
@@ -75,8 +62,6 @@ export default function Register() {
   const onSubmit = (data) => {
     mutate(data);
   };
-
-  if (loading) return null;
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center">

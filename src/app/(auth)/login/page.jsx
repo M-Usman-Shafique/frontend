@@ -6,12 +6,11 @@ import { z } from "zod";
 import { useMutation } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useSelector, useDispatch } from "react-redux";
+import { useDispatch } from "react-redux";
 import { setUser } from "../../../redux/slices/userSlice";
 import Cookies from "js-cookie";
 import { toast } from "sonner";
-import { useEffect, useState } from "react";
-import { api } from "@/utils.js/api";
+import { api } from "@/utils/api";
 
 const schema = z.object({
   role: z.enum(["CUSTOMER", "ADMIN"], { required_error: "Role is required" }),
@@ -33,18 +32,8 @@ const loginUser = async (data) => {
 };
 
 export default function Login() {
-  const user = useSelector((state) => state.user.user);
   const router = useRouter();
   const dispatch = useDispatch();
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (user) {
-      router.push("/");
-    } else {
-      setLoading(false);
-    }
-  }, [user]);
 
   const {
     register,
@@ -78,8 +67,6 @@ export default function Login() {
   const onSubmit = (data) => {
     mutate(data);
   };
-
-  if (loading) return null;
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center">

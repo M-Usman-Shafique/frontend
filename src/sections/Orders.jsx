@@ -1,7 +1,8 @@
+// src/sections/Orders.jsx
 import { OrderModal } from "@/components/OrderModal";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
-export default function Orders({ orders }) {
+export default function Orders({ orders, isAdmin }) {
   const [filter, setFilter] = useState("all");
   const [selectedOrder, setSelectedOrder] = useState(null);
 
@@ -13,6 +14,12 @@ export default function Orders({ orders }) {
   const handleFilterChange = (status) => {
     setFilter(status);
   };
+
+  useEffect(() => {
+    orders?.forEach((order) => {
+      console.log("Order user:", order.user);
+    });
+  }, [orders]);
 
   const getStatusColor = (status) => {
     switch (status.toLowerCase()) {
@@ -54,37 +61,38 @@ export default function Orders({ orders }) {
         <table className="w-full">
           <thead>
             <tr className="text-left text-sm text-gray-400">
-              <th className="p-2">ID</th>
+              <th className="p-2">{!isAdmin && "Sr."}</th>
+              <th className="p-2">{isAdmin ? "Order ID" : "ID"}</th>
+              {isAdmin && <th className="p-2">Customer</th>}
               <th className="p-2">Products</th>
-              <th className="p-2">Quantity</th>
               <th className="p-2">Date</th>
               <th className="p-2">Status</th>
               <th className="p-2">Total Price</th>
             </tr>
           </thead>
           <tbody>
-            {filteredOrders && filteredOrders.length > 0 ? (
-              filteredOrders?.map((order) => (
+            {filteredOrders?.length > 0 ? (
+              filteredOrders?.map((order, index) => (
                 <React.Fragment key={order._id}>
                   <tr
                     onClick={() => setSelectedOrder(order)}
                     className="border-t border-white/10 cursor-pointer"
                   >
+                    <td className="p-2 text-sm">{index + 1}.</td>
                     <td className="p-2 text-sm text-white">
                       #{truncateText(order._id, 5)}
                     </td>
+                    {isAdmin && (
+                      <td className="p-2 text-sm text-white">
+                        {order.user?.username}
+                      </td>
+                    )}
                     <td className="p-2 text-sm text-white">
                       {truncateText(
                         order.products
                           .map((product) => product.title)
                           .join(", "),
                         15
-                      )}
-                    </td>
-                    <td className="p-2 text-sm text-center text-white">
-                      {order.products.reduce(
-                        (total, product) => total + product.quantity,
-                        0
                       )}
                     </td>
                     <td className="p-2 text-sm text-white">

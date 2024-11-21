@@ -4,7 +4,7 @@ import Image from "next/image";
 import { FaRegPenToSquare } from "react-icons/fa6";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { api } from "@/utils.js/api";
+import { api } from "@/utils/api";
 
 const updateAvatar = async (formData) => {
   const response = await api.patch("/api/users/avatar", formData, {
@@ -66,10 +66,9 @@ export default function EditAvatar({ userId, username, currentAvatar }) {
       },
     });
 
-    const toggleAvatarMenu = () => {
-      setAvatarMenuOpen((prev) => !prev);
-    };
-  
+  const toggleAvatarMenu = () => {
+    setAvatarMenuOpen((prev) => !prev);
+  };
 
   const handleFileInputClick = () => fileInputRef.current?.click();
 

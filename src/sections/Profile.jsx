@@ -1,13 +1,12 @@
 // src/sections/profile
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { EditUser } from "@/components/EditUser";
+import { EditUser } from "@/sections/EditUser";
+import { EditEmail } from "@/sections/EditEmail";
+import EditAvatar from "@/sections/EditAvatar";
 import { FaRegPenToSquare } from "react-icons/fa6";
-import { api } from "@/utils.js/api";
+import { api } from "@/utils/api";
 import { toast } from "sonner";
-import { EditEmail } from "@/components/EditEmail";
-import EditAvatar from "@/components/EditAvatar";
 
 const updateUsername = async ({ userId, newUsername }) => {
   const response = await api.patch(`/api/users/username`, {

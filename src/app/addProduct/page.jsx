@@ -1,8 +1,6 @@
 // app/addProduct/page.jsx
 "use client";
 import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,9 +10,7 @@ import { MdOutlineLibraryAdd } from "react-icons/md";
 import { IoMdCloseCircle } from "react-icons/io";
 import { MdOutlineDone } from "react-icons/md";
 import { toast } from "sonner";
-import { api } from "@/utils.js/api";
-
-const domain = process.env.NEXT_PUBLIC_API_DOMAIN;
+import { api } from "@/utils/api";
 
 const productSchema = z.object({
   title: z.string().trim().min(1, "Title is required"),
@@ -49,9 +45,6 @@ const addProduct = (formData) => {
 };
 
 export default function AddProduct() {
-  const [loading, setLoading] = useState(true);
-  const router = useRouter();
-  const user = useSelector((state) => state.user.user);
   const {
     register,
     watch,
@@ -64,14 +57,6 @@ export default function AddProduct() {
   });
 
   const watchedFiles = watch("images");
-
-  useEffect(() => {
-    if (user?.role !== "ADMIN") {
-      router.push("/");
-    } else {
-      setLoading(false);
-    }
-  }, [user, router]);
 
   useEffect(() => {
     if (isSubmitSuccessful) {
@@ -112,8 +97,6 @@ export default function AddProduct() {
     },
   });
 
-  if (loading) return null;
-
   const onSubmit = (data) => {
     const formData = new FormData();
     formData.append("title", data.title);
@@ -131,7 +114,7 @@ export default function AddProduct() {
   };
 
   return (
-    <div className="min-h-screen mx-10 py-[0.1]">
+    <div className="min-h-screen mx-10 py-8">
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="flex-col w-full max-w-5xl"

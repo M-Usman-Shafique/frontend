@@ -1,6 +1,6 @@
 // src/redux/slices/userSlice.js
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { api } from "@/utils.js/api";
+import { api } from "@/utils/api";
 
 const initialState = {
   user: null,

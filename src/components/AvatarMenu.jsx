@@ -2,24 +2,20 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { useDispatch, useSelector } from "react-redux";
-import { clearUser } from "../redux/slices/userSlice";
-import Cookies from "js-cookie";
+import { useSelector } from "react-redux";
+import { useLogout } from "../hooks/useLogout";
 import Image from "next/image";
-import { useMutation } from "@tanstack/react-query";
-import { toast } from "sonner";
-import { api } from "@/utils.js/api";
-
-const logoutUser = async () => {
-  const response = await api.post(`/api/auth/logout`);
-  return response.data;
-};
 
 export default function AvatarMenu() {
   const user = useSelector((state) => state.user.user);
-  const dispatch = useDispatch();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const { logout } = useLogout();
+
+  const avatar =
+    user?.avatar && user.avatar.url.trim() !== ""
+      ? user.avatar.url
+      : "/default.jpg";
 
   useEffect(() => {
     document.addEventListener("mousedown", handleClickOutside);
@@ -34,20 +30,6 @@ export default function AvatarMenu() {
     }
   };
 
-  const { mutate } = useMutation({
-    mutationFn: logoutUser,
-    onSuccess: (data) => {
-      Cookies.set("token", "", { expires: 0 });
-      dispatch(clearUser());
-      Cookies.remove("token");
-      toast.success(data.message);
-    },
-    onError: (error) => {
-      console.error("Error logging out:", error);
-      toast.error("Logout failed... Try again!");
-    },
-  });
-
   return (
     <div className="relative inline-block">
       <div
@@ -55,13 +37,7 @@ export default function AvatarMenu() {
         className="avatar w-9 h-9 rounded-full overflow-hidden hover:bg-gray-600 cursor-pointer"
       >
         <Image
-          src={
-            user.role === "ADMIN"
-              ? "/admin.png"
-              : user?.avatar && user.avatar.url.trim() !== ""
-              ? user.avatar.url
-              : "/default.jpg"
-          }
+          src={avatar}
           alt={user.username || "User Avatar"}
           width={200}
           height={200}
@@ -77,13 +53,7 @@ export default function AvatarMenu() {
           <div className="flex items-center gap-2 p-4 border-b border-gray-700/90">
             <div className="avatar w-12 h-12 rounded-full overflow-hidden hover:bg-gray-600 cursor-pointer">
               <Image
-                src={
-                  user.role === "ADMIN"
-                    ? "/admin.png"
-                    : user?.avatar && user.avatar.url.trim() !== ""
-                    ? user.avatar.url
-                    : "/default.jpg"
-                }
+                src={avatar}
                 alt={user.username || "User Avatar"}
                 width={200}
                 height={200}
@@ -110,7 +80,7 @@ export default function AvatarMenu() {
             </div>
 
             <button
-              onClick={() => mutate()}
+              onClick={() => logout()}
               className="flex items-center w-full px-3 py-2.5 text-sm text-red-600 rounded-lg transition-colors duration-200 hover:bg-red-500/10 hover:text-red-500"
             >
               <span>Logout</span>

@@ -104,7 +104,7 @@ export default function Editable({ product, onCancel, onUpdate, isUpdating }) {
   };
 
   return (
-    <div className="flex-col min-h-screen max-w-full px-10 pt-4">
+    <div className="flex-col min-h-screen max-w-full px-10 pt-8">
       <div className="flex items-center gap-1 text-3xl text-gray-300">
         <TbPhotoEdit />
         <h1 className="text-2xl font-bold">Edit Product</h1>

@@ -12,7 +12,7 @@ import { toast } from "sonner";
 import { CustomModal } from "../../../components/CustomModal";
 import { IoCartSharp } from "react-icons/io5";
 import { FiAlertTriangle } from "react-icons/fi";
-import { api } from "@/utils.js/api";
+import { api } from "@/utils/api";
 
 const fetchProductById = async (id) => {
   const response = await api.get(`/api/products/${id}`);
@@ -124,7 +124,7 @@ export default function Product() {
           isUpdating={isUpdating}
         />
       ) : (
-        <div className="flex justify-center">
+        <div className="flex justify-center pt-14">
           <div className="product-card flex rounded-lg shadow-xl overflow-hidden bg-[#0D1117] border border-gray-800 max-w-2xl w-full">
             {/* Left section */}
             <div className="img-box flex flex-col gap-2 p-4">

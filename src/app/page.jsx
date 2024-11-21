@@ -11,7 +11,7 @@ import Products from "../sections/Products";
 import { toast } from "sonner";
 import { FiAlertTriangle } from "react-icons/fi";
 import { Loading } from "../components/Loading";
-import { api } from "@/utils.js/api";
+import { api } from "@/utils/api";
 
 const fetchProducts = (categoryId, isAdmin) => {
   const url = categoryId

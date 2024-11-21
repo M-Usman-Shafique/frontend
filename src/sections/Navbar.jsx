@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
-import { selectCartItems } from "../../redux/slices/cartSlice";
-import AvatarMenu from "../../components/AvatarMenu";
+import { selectCartItems } from "../redux/slices/cartSlice";
+import AvatarMenu from "../components/AvatarMenu";
 import { HiOutlineShoppingCart } from "react-icons/hi2";
 import { BsStack } from "react-icons/bs";
 
