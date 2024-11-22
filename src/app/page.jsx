@@ -26,9 +26,7 @@ const fetchProducts = (categoryId, isAdmin) => {
 };
 
 const fetchCategories = (isAdmin) =>
-  isAdmin
-    ? api.get(`/api/category`)
-    : api.get(`/api/category/public`);
+  isAdmin ? api.get(`/api/category`) : api.get(`/api/category/public`);
 
 const deleteAll = async () => {
   await api.delete(`/api/products`);
@@ -94,7 +92,6 @@ export default function Home() {
   });
 
   const handleDeleteAll = () => {
-    setIsModalOpen(false);
     deleteMutate();
   };
 
@@ -103,7 +100,7 @@ export default function Home() {
     return <div>Failed to load products.</div>;
 
   return (
-    <div className="min-h-screen px-10 pt-[0.1px]">
+    <div className="min-h-screen px-8 pt-[0.1px]">
       <div className="w-full mt-2 rounded-md flex items-center gap-3 mb-4 flex-nowrap">
         <input
           type="text"

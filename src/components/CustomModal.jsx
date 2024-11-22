@@ -18,6 +18,11 @@ export const CustomModal = ({
     }
   };
 
+  const handleDone = () => {
+    onDone();
+    onClose();
+  };
+
   return (
     <div
       className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50"
@@ -59,7 +64,7 @@ export const CustomModal = ({
             {closeText}
           </button>
           <button
-            onClick={onDone}
+            onClick={handleDone}
             className="px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-purple-600 
                      rounded-md hover:from-blue-500 hover:to-purple-500 transition-all duration-200
                      focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-blue-500"

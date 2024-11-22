@@ -4,13 +4,12 @@ import { useSelector } from "react-redux";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import Editable from "../../../sections/Editable";
+import EditProduct from "../../../sections/EditProduct";
 import { useCart } from "../../../hooks/useCart";
 import { IoSettingsOutline } from "react-icons/io5";
-import { HiOutlineTrash } from "react-icons/hi2";
+import { HiOutlineTrash, HiOutlineShoppingCart } from "react-icons/hi2";
 import { toast } from "sonner";
 import { CustomModal } from "../../../components/CustomModal";
-import { IoCartSharp } from "react-icons/io5";
 import { FiAlertTriangle } from "react-icons/fi";
 import { api } from "@/utils/api";
 
@@ -43,7 +42,7 @@ const updateProduct = async (updatedProduct) => {
 };
 
 const deleteProduct = async (id) => {
-  await api.delete(`${domain}/api/products/${id}`);
+  await api.delete(`/api/products/${id}`);
 };
 
 export default function Product() {
@@ -102,7 +101,6 @@ export default function Product() {
 
   const handleDelete = () => {
     deleteMutate(id);
-    setIsOpen(false);
   };
 
   if (isLoading) return <div>Loading product details...</div>;
@@ -117,7 +115,7 @@ export default function Product() {
   return (
     <div className="min-h-screen">
       {editMode ? (
-        <Editable
+        <EditProduct
           product={product}
           onCancel={() => setEditMode(false)}
           onUpdate={handleUpdate}
@@ -201,7 +199,7 @@ export default function Product() {
                       onClick={() => handleAddToCart(product)}
                       className="flex text-sm font-semibold items-center justify-center rounded gap-1 p-2 bg-[#262C36] border border-gray-700 text-gray-400 hover:text-gray-300"
                     >
-                      <IoCartSharp className="text-xl" /> ADD TO CART
+                      <HiOutlineShoppingCart className="text-xl" /> ADD TO CART
                     </button>
                   )}
                 </div>

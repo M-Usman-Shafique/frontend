@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { HiOutlineShoppingCart } from "react-icons/hi2";
 import { LuEye } from "react-icons/lu";
+import { MdFavorite, MdFavoriteBorder } from "react-icons/md";
+import { useFavorite } from "@/hooks/useFavorite";
 
 export default function Products({
   filteredProducts,
@@ -9,6 +11,16 @@ export default function Products({
   removeFromCart,
   checkCart,
 }) {
+  const { favorites, addFavorite, removeFavorite } = useFavorite();
+
+  // useEffect(() => {
+  //   console.log("Favorites after mutation:", favorites);
+  // }, []);
+
+  const isFavorite = (productId) => {
+    return favorites.some((favorite) => favorite._id === productId);
+  };
+
   return (
     <div className="container mx-auto grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
       {filteredProducts?.length > 0 ? (
@@ -31,9 +43,24 @@ export default function Products({
               </p>
             </div>
             <div className="w-full flex mb-2 px-3 gap-1">
+              {isFavorite(product._id) ? (
+                <button
+                  onClick={() => removeFavorite(product._id)}
+                  className="bg-[#262C36] text-gray-400 hover:text-gray-300 rounded-l p-2 border border-gray-700 text-xl"
+                >
+                  <MdFavoriteBorder className="text-red-500" />
+                </button>
+              ) : (
+                <button
+                  onClick={() => addFavorite(product._id)}
+                  className="bg-[#262C36] text-gray-400 hover:text-gray-300 rounded-l p-2 border border-gray-700 text-xl"
+                >
+                  <MdFavoriteBorder className="" />
+                </button>
+              )}
               {checkCart(product._id) ? (
                 <button
-                  className="flex flex-1 text-sm font-semibold items-center justify-center rounded-l gap-2 p-2 bg-[#262C36] border border-gray-700 text-red-600 hover:text-red-500"
+                  className="flex flex-1 text-sm font-semibold items-center justify-center gap-2 p-2 bg-[#262C36] border border-gray-700 text-red-600 hover:text-red-500"
                   onClick={() => removeFromCart(product._id, product.title)}
                 >
                   REMOVE FROM CART
@@ -41,7 +68,7 @@ export default function Products({
               ) : (
                 <button
                   onClick={() => addToCart(product)}
-                  className="flex flex-1 text-sm font-semibold items-center justify-center rounded-l gap-2 p-2 bg-[#262C36] border border-gray-700 text-gray-400 hover:text-gray-300"
+                  className="flex flex-1 text-sm font-semibold items-center justify-center gap-2 p-2 bg-[#262C36] border border-gray-700 text-gray-400 hover:text-gray-300"
                 >
                   <HiOutlineShoppingCart className="text-xl" /> ADD TO CART
                 </button>

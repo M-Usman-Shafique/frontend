@@ -44,7 +44,7 @@ const productSchema = z
     }
   );
 
-export default function Editable({ product, onCancel, onUpdate, isUpdating }) {
+export default function EditProduct({ product, onCancel, onUpdate, isUpdating }) {
   const {
     register,
     handleSubmit,

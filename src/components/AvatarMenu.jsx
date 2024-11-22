@@ -15,7 +15,7 @@ export default function AvatarMenu() {
   const avatar =
     user?.avatar && user.avatar?.url.trim() !== ""
       ? user.avatar.url
-      : "/default.jpg";
+      : "/user.svg";
 
   useEffect(() => {
     document.addEventListener("mousedown", handleClickOutside);
@@ -34,7 +34,7 @@ export default function AvatarMenu() {
     <div className="relative inline-block">
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className="avatar w-9 h-9 rounded-full overflow-hidden hover:bg-gray-600 cursor-pointer"
+        className="avatar w-8 h-8 rounded-full overflow-hidden hover:bg-gray-600 cursor-pointer"
       >
         <Image
           src={avatar}
@@ -51,7 +51,7 @@ export default function AvatarMenu() {
           className="absolute right-0 m-2 w-72 bg-gray-800 text-white border border-gray-700 rounded-xl shadow-2xl z-50 overflow-hidden"
         >
           <div className="flex items-center gap-2 p-4 border-b border-gray-700/90">
-            <div className="avatar w-12 h-12 rounded-full overflow-hidden hover:bg-gray-600 cursor-pointer">
+            <div className="avatar w-12 h-12 rounded-full overflow-hidden border border-gray-500 cursor-pointer">
               <Image
                 src={avatar}
                 alt={user.username || "User Avatar"}
@@ -62,7 +62,7 @@ export default function AvatarMenu() {
             </div>
             <div>
               <p>{user?.username}</p>
-              <p className="text-slate-400 truncate">{user?.email}</p>
+              <p className="text-slate-400 truncate text-sm">{user?.email}</p>
             </div>
           </div>
 

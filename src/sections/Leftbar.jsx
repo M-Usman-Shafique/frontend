@@ -18,7 +18,7 @@ export default function Lefbar() {
   const avatar =
     user?.avatar && user.avatar.url.trim() !== ""
       ? user.avatar.url
-      : "/default.jpg";
+      : "/user.svg";
 
   return (
     <>
