@@ -13,38 +13,37 @@ import { FiAlertTriangle } from "react-icons/fi";
 
 export default function Favorites() {
   const { register, watch } = useForm();
+  const searchQuery = watch("search")?.toLowerCase() || "";
   const [isOpen, setIsOpen] = useState(false);
   const { handleAddToCart, handleRemoveFromCart, isInCart } = useCart();
   const { favorites, removeFavorite, clearAllFavorites } = useFavorite();
 
-  // useEffect(() => {
-  //   console.log("Favorites after mutation:", favorites);
-  // }, []);
-
-  const isFavorite = (productId) => {
-    return favorites.some((favorite) => favorite._id === productId);
-  };
+  const filteredFavorites = favorites.filter((product) =>
+    product.title.toLowerCase().includes(searchQuery)
+  );
 
   return (
     <div className="min-h-screen pt-3 px-8">
-      <div className="w-full mt-2 rounded-md flex items-center gap-3 mb-4 flex-nowrap">
-        <input
-          type="text"
-          name="search"
-          {...register("search")}
-          className="flex-1 bg-[#151B23] border border-gray-800 rounded py-1.5 pl-3 placeholder:text-gray-500 outline-none"
-          placeholder="Search..."
-        />
-        <button
-          onClick={() => setIsOpen(true)}
-          className="bg-[#151B23] border border-gray-800 text-red-700 hover:text-red-600 rounded p-2 font-semibold"
-        >
-          Delete All
-        </button>
-      </div>
+      {filteredFavorites?.length > 0 && (
+        <div className="w-full mt-2 rounded-md flex items-center gap-3 mb-4 flex-nowrap">
+          <input
+            type="text"
+            name="search"
+            {...register("search")}
+            className="flex-1 bg-[#151B23] border border-gray-800 rounded py-1.5 pl-3 placeholder:text-gray-500 outline-none"
+            placeholder="Search..."
+          />
+          <button
+            onClick={() => setIsOpen(true)}
+            className="bg-[#151B23] border border-gray-800 text-red-700 hover:text-red-600 rounded p-2 font-semibold"
+          >
+            Delete All
+          </button>
+        </div>
+      )}
       <div className="container mx-auto grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {favorites?.length > 0 ? (
-          favorites.map((product) => (
+        {filteredFavorites?.length > 0 ? (
+          filteredFavorites?.map((product) => (
             <div
               key={product._id}
               className="bg-[#151B23] border border-gray-800 shadow-xl rounded-lg overflow-hidden transition-transform transform hover:scale-100"
@@ -63,14 +62,12 @@ export default function Favorites() {
                 </p>
               </div>
               <div className="w-full flex mb-2 px-3 gap-1">
-                {isFavorite(product._id) && (
-                  <button
-                    onClick={() => removeFavorite(product._id)}
-                    className="bg-[#262C36] text-gray-400 hover:text-gray-300 rounded-l p-2 border border-gray-700 text-xl"
-                  >
-                    <MdFavoriteBorder className="text-red-500" />
-                  </button>
-                )}
+                <button
+                  onClick={() => removeFavorite(product._id)}
+                  className="bg-[#262C36] text-gray-400 hover:text-gray-300 rounded-l p-2 border border-gray-700 text-xl"
+                >
+                  <MdFavoriteBorder className="text-red-500" />
+                </button>
                 {isInCart(product._id) ? (
                   <button
                     className="flex flex-1 text-sm font-semibold items-center justify-center gap-2 p-2 bg-[#262C36] border border-gray-700 text-red-600 hover:text-red-500"
@@ -99,7 +96,7 @@ export default function Favorites() {
           ))
         ) : (
           <div className="text-gray-400 text-center col-span-full">
-            No results
+            No favorites
           </div>
         )}
       </div>

@@ -6,9 +6,12 @@ import {
   removeFromFavorites,
   clearFavorites,
 } from "../utils/api";
+import { useSelector } from "react-redux";
+import { toast } from "sonner";
 
 export const useFavorite = () => {
   const queryClient = useQueryClient();
+  const user = useSelector((state) => state.user.user);
 
   const {
     data: favorites = [],
@@ -17,7 +20,7 @@ export const useFavorite = () => {
   } = useQuery({
     queryKey: ["favorites"],
     queryFn: fetchFavorites,
-    // enabled: !!queryClient.getQueryData(["user"]),
+    enabled: !!user,
     onError: (err) => {
       console.error("Error fetching favorites:", err);
     },
@@ -41,10 +44,11 @@ export const useFavorite = () => {
     },
     onSuccess: (data) => {
       queryClient.setQueryData(["favorites"], data);
-      console.log("Favorites successfully updated after adding:", data);
+      toast.success("A product is added to favorites.");
     },
     onError: (err, _, context) => {
       queryClient.setQueryData(["favorites"], context.previousFavorites);
+      toast.error(`Failed to add product to favorites.`);
       console.error(`Failed to add product to favorites:`, err);
     },
     onSettled: () => {
@@ -66,10 +70,11 @@ export const useFavorite = () => {
     },
     onSuccess: (data) => {
       queryClient.setQueryData(["favorites"], data);
-      console.log("Favorites successfully updated after removal:", data);
+      toast.success("A product is removed from favorites.");
     },
     onError: (err, _, context) => {
       queryClient.setQueryData(["favorites"], context.previousFavorites);
+      toast.error("Failed to remove product from favorites.");
       console.error("Failed to remove product from favorites:", err);
     },
     onSettled: () => {
@@ -90,17 +95,14 @@ export const useFavorite = () => {
     onSuccess: (data) => {
       queryClient.setQueryData(["favorites"], data);
       console.log("Favorites successfully cleared:", data);
+      toast.success("All favorites are successfully removed.");
     },
     onError: (err, _, context) => {
       queryClient.setQueryData(["favorites"], context.previousFavorites);
+      toast.error("Failed to clear all favorites.");
       console.error("Failed to clear all favorites:", err);
     },
-    onSettled: (_data, err, _variables, _context) => {
-      if (err) {
-        console.error("Error clearing favorites:", err);
-      } else {
-        console.log("Favorites cleared successfully and cache synced.");
-      }
+    onSettled: () => {
       queryClient.invalidateQueries(["favorites"]);
     },
   });

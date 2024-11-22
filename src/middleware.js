@@ -32,6 +32,13 @@ export async function middleware(req) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 
+  if (
+    req.nextUrl.pathname === "/cart" ||
+    (req.nextUrl.pathname === "/favorites" && isAdmin)
+  ) {
+    return NextResponse.redirect(new URL("/", req.url));
+  }
+
   return NextResponse.next();
 }
 
@@ -41,5 +48,7 @@ export const config = {
     "/register/:path*",
     "/addProduct/:path*",
     "/dashboard/:path*",
+    "/cart/:path*",
+    "/favorites/:path*",
   ],
 };

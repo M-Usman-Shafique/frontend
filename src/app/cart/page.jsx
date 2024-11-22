@@ -1,7 +1,7 @@
 // app/cart/page.jsx
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+// import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
 import { useCart } from "../../hooks/useCart";
@@ -11,7 +11,7 @@ import Cookies from "js-cookie";
 import { api } from "@/utils/api";
 
 export default function Cart() {
-  const [loading, setLoading] = useState(true);
+  // const [loading, setLoading] = useState(true);
   const user = useSelector((state) => state.user.user);
   const {
     cartItems,
@@ -28,13 +28,13 @@ export default function Cart() {
   const grandTotal = (totalPrice + shipping + tax).toFixed(2);
   console.log(grandTotal);
 
-  useEffect(() => {
-    if (user?.role === "ADMIN") {
-      router.push("/");
-    } else {
-      setLoading(false);
-    }
-  }, [user, router]);
+  // useEffect(() => {
+  //   if (user?.role === "ADMIN") {
+  //     router.push("/");
+  //   } else {
+  //     setLoading(false);
+  //   }
+  // }, [user, router]);
 
   const handleCheckout = async () => {
     const token = Cookies.get("token");
@@ -60,7 +60,7 @@ export default function Cart() {
     }
   };
 
-  if (loading) return null;
+  // if (loading) return null;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-slate-700 to-gray-900">

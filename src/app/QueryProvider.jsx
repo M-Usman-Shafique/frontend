@@ -11,13 +11,22 @@ import { usePathname } from "next/navigation";
 
 export default function QueryProvider({ children }) {
   const pathname = usePathname();
-  const [queryClient] = useState(() => new QueryClient());
-  const user = useSelector((state) => state.user.user);
   const dispatch = useDispatch();
-
+  const user = useSelector((state) => state.user.user);
   const isDashboard = pathname === "/dashboard";
-
   const isAdmin = user?.role === "ADMIN";
+
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            refetchOnWindowFocus: false,
+            retry: 1,
+          },
+        },
+      })
+  );
 
   useEffect(() => {
     dispatch(loadUser());
@@ -26,7 +35,7 @@ export default function QueryProvider({ children }) {
   return (
     <QueryClientProvider client={queryClient}>
       <Toaster position="bottom-right" />
-      {(!isAdmin && !isDashboard) && <Navbar />}
+      {!isAdmin && !isDashboard && <Navbar />}
       {isAdmin && !isDashboard && <Leftbar />}
       <main
         className={

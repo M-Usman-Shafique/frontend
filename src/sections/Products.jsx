@@ -2,8 +2,10 @@
 import Link from "next/link";
 import { HiOutlineShoppingCart } from "react-icons/hi2";
 import { LuEye } from "react-icons/lu";
-import { MdFavorite, MdFavoriteBorder } from "react-icons/md";
+import { MdFavoriteBorder } from "react-icons/md";
 import { useFavorite } from "@/hooks/useFavorite";
+import { useSelector } from "react-redux";
+import { toast } from "sonner";
 
 export default function Products({
   filteredProducts,
@@ -11,11 +13,8 @@ export default function Products({
   removeFromCart,
   checkCart,
 }) {
+  const user = useSelector((state) => state.user.user);
   const { favorites, addFavorite, removeFavorite } = useFavorite();
-
-  // useEffect(() => {
-  //   console.log("Favorites after mutation:", favorites);
-  // }, []);
 
   const isFavorite = (productId) => {
     return favorites.some((favorite) => favorite._id === productId);
@@ -43,21 +42,22 @@ export default function Products({
               </p>
             </div>
             <div className="w-full flex mb-2 px-3 gap-1">
-              {isFavorite(product._id) ? (
-                <button
-                  onClick={() => removeFavorite(product._id)}
-                  className="bg-[#262C36] text-gray-400 hover:text-gray-300 rounded-l p-2 border border-gray-700 text-xl"
-                >
-                  <MdFavoriteBorder className="text-red-500" />
-                </button>
-              ) : (
-                <button
-                  onClick={() => addFavorite(product._id)}
-                  className="bg-[#262C36] text-gray-400 hover:text-gray-300 rounded-l p-2 border border-gray-700 text-xl"
-                >
-                  <MdFavoriteBorder className="" />
-                </button>
-              )}
+              <button
+                onClick={() => {
+                  if (!user) {
+                    toast.error("Please log in to add favorites.");
+                    return;
+                  }
+                  isFavorite(product._id)
+                    ? removeFavorite(product._id)
+                    : addFavorite(product._id);
+                }}
+                className="bg-[#262C36] text-gray-400 hover:text-gray-300 rounded-l p-2 border border-gray-700 text-xl"
+              >
+                <MdFavoriteBorder
+                  className={isFavorite(product._id) ? "text-red-500" : ""}
+                />
+              </button>
               {checkCart(product._id) ? (
                 <button
                   className="flex flex-1 text-sm font-semibold items-center justify-center gap-2 p-2 bg-[#262C36] border border-gray-700 text-red-600 hover:text-red-500"
