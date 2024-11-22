@@ -59,7 +59,9 @@ export default function Login() {
     },
     onError: (error) => {
       console.warn(error.message);
-      toast.error(`Login Failed: ${error.response?.data}`);
+      toast.message("Login Failed:", {
+        description: `${error?.response?.data}.`,
+      });
     },
   });
 

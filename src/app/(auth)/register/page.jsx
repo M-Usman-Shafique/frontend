@@ -55,7 +55,9 @@ export default function Register() {
     },
     onError: (error) => {
       console.warn(error.message);
-      toast.error(`Registration Failed: ${error.response?.data}`);
+      toast.message("Registration Failed:", {
+        description: `${error?.response?.data}.`,
+      });
     },
   });
 

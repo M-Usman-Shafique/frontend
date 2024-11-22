@@ -45,7 +45,9 @@ export default function Products({
               <button
                 onClick={() => {
                   if (!user) {
-                    toast.error("Please log in to add favorites.");
+                    toast.message("You are not logged in.", {
+                      description: "Please log in to add favorites.",
+                    });
                     return;
                   }
                   isFavorite(product._id)
