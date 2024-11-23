@@ -6,7 +6,7 @@ import { MdFavoriteBorder } from "react-icons/md";
 import { useFavorite } from "@/hooks/useFavorite";
 import { useSelector } from "react-redux";
 import { toast } from "sonner";
-import React, { useEffect, useState } from "react";
+import React, { useMemo, useState } from "react";
 
 const FavoriteButton = React.memo(({ isFavorite, onClick }) => (
   <button
@@ -25,17 +25,22 @@ export default function Products({
 }) {
   const user = useSelector((state) => state.user.user);
   const { favorites, addFavorite, removeFavorite } = useFavorite();
-  const [localFavorites, setLocalFavorites] = useState(favorites);
 
-  useEffect(() => {
-    if (JSON.stringify(localFavorites) !== JSON.stringify(favorites)) {
-      setLocalFavorites(favorites);
-    }
-  }, [favorites]);
+  const favoriteIds = useMemo(
+    () => new Set(favorites.map((fav) => fav._id)),
+    [favorites]
+  );
 
-  const isFavorite = (productId) =>
-    localFavorites.some((fav) => fav._id === productId);
+  // Track optimistic updates
+  const [optimisticFavorites, setOptimisticFavorites] = useState(new Set());
 
+  // Combine server favorites and optimistic favorites
+  const isFavorite = useMemo(() => {
+    const combinedFavorites = new Set([...favoriteIds, ...optimisticFavorites]);
+    return (productId) => combinedFavorites.has(productId);
+  }, [favoriteIds, optimisticFavorites]);
+
+  // Handle favorite click
   const handleFavoriteClick = (product) => {
     if (!user) {
       toast.message("You are not logged in.", {
@@ -44,14 +49,20 @@ export default function Products({
       return;
     }
 
-    const isFav = isFavorite(product._id);
+    const isFav = favoriteIds.has(product._id);
     if (isFav) {
-      setLocalFavorites((prev) =>
-        prev.filter((fav) => fav._id !== product._id)
-      );
+      setOptimisticFavorites((prev) => {
+        const updated = new Set(prev);
+        updated.delete(product._id); // Remove from optimistic favorites
+        return updated;
+      });
       removeFavorite(product._id);
     } else {
-      setLocalFavorites((prev) => [...prev, product]);
+      setOptimisticFavorites((prev) => {
+        const updated = new Set(prev);
+        updated.add(product._id); // Optimistically add to favorites
+        return updated;
+      });
       addFavorite(product);
     }
   };
