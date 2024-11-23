@@ -1,7 +1,12 @@
 // app/page.jsx
 "use client";
 import { useEffect, useState } from "react";
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { useSelector } from "react-redux";
 import AdminProducts from "../sections/AdminProducts";
@@ -12,15 +17,16 @@ import { toast } from "sonner";
 import { FiAlertTriangle } from "react-icons/fi";
 import { Loading } from "../components/Loading";
 import { api } from "@/utils/api";
+import { useInView } from "react-intersection-observer";
 
-const fetchProducts = async (pageNumber, categoryId, isAdmin) => {
+const fetchProducts = async ({ pageParam = 1 }, categoryId, isAdmin) => {
   const url = categoryId
     ? isAdmin
       ? `/api/category/admin-search?categoryId=${categoryId}`
       : `/api/category/public-search?categoryId=${categoryId}`
     : isAdmin
-    ? `/api/products?_limit=8&_page=${pageNumber}`
-    : `/api/products/visibleProducts?_limit=8&_page=${pageNumber}`;
+    ? `/api/products?_limit=8&_page=${pageParam}`
+    : `/api/products/visibleProducts?_limit=8&_page=${pageParam}`;
 
   const response = await api.get(url);
   return response.data;
@@ -34,7 +40,6 @@ const deleteAll = async () => {
 };
 
 export default function Home() {
-  const [pageNumber, setPageNumber] = useState(1);
   const [isOpen, setIsOpen] = useState(false);
   const user = useSelector((state) => state.user.user);
   const { handleAddToCart, handleRemoveFromCart, isInCart } = useCart();
@@ -56,12 +61,31 @@ export default function Home() {
     data: products,
     isLoading: isLoadingProducts,
     error: errorProducts,
-  } = useQuery({
-    queryKey: ["products", pageNumber, selectedCategory, user?.role],
-    queryFn: () =>
-      fetchProducts(pageNumber, selectedCategory, user?.role === "ADMIN"),
-    placeholderData: keepPreviousData,
+    fetchNextPage,
+    isFetchingNextPage,
+    hasNextPage,
+  } = useInfiniteQuery({
+    queryKey: ["products", selectedCategory, user?.role],
+    queryFn: ({ pageParam }) =>
+      fetchProducts({ pageParam }, selectedCategory, user?.role === "ADMIN"),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage, _allPages) => {
+      if (lastPage.meta.currentPage < lastPage.meta.totalPages) {
+        return lastPage.meta.currentPage + 1;
+      }
+      return undefined;
+    },
   });
+
+  const { ref: observerRef, inView } = useInView({
+    triggerOnce: false,
+  });
+
+  useEffect(() => {
+    if (inView && hasNextPage) {
+      fetchNextPage();
+    }
+  }, [inView, hasNextPage]);
 
   const {
     data: categories,
@@ -72,12 +96,18 @@ export default function Home() {
     queryFn: () => fetchCategories(user?.role === "ADMIN"),
   });
 
-  const filteredProducts = products?.products?.filter((product) => {
-    const matchesSearch = debouncedSearchQuery
-      ? product.title.toLowerCase().includes(debouncedSearchQuery.toLowerCase())
-      : true;
-    return matchesSearch;
-  });
+  // console.log(categories);
+
+  const filteredProducts = products?.pages?.map((page) =>
+    page.products.filter((product) => {
+      const matchesSearch = debouncedSearchQuery
+        ? product.title
+            .toLowerCase()
+            .includes(debouncedSearchQuery.toLowerCase())
+        : true;
+      return matchesSearch;
+    })
+  );
 
   const handleCategoryChange = (e) => {
     setSelectedCategory(e.target.value);
@@ -147,21 +177,8 @@ export default function Home() {
           filteredProducts={filteredProducts}
         />
       )}
-      <div className="flex justify-center gap-5">
-        <button
-          onClick={() => setPageNumber((page) => page - 1)}
-          disabled={pageNumber === 1}
-          className="bg-gray-300 p-2 rounded"
-        >
-          Prev
-        </button>
-        <button
-          onClick={() => setPageNumber((page) => page + 1)}
-          disabled={pageNumber === 4}
-          className="bg-gray-300 p-2 rounded"
-        >
-          Next
-        </button>
+      <div ref={observerRef} className="h-10 w-full">
+        {isFetchingNextPage && <Loading />}
       </div>
       <CustomModal
         isOpen={isOpen}

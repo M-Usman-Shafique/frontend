@@ -31,7 +31,6 @@ export default function Products({
     [favorites]
   );
 
-  // Track optimistic updates
   const [optimisticFavorites, setOptimisticFavorites] = useState(new Set());
 
   // Combine server favorites and optimistic favorites
@@ -40,7 +39,6 @@ export default function Products({
     return (productId) => combinedFavorites.has(productId);
   }, [favoriteIds, optimisticFavorites]);
 
-  // Handle favorite click
   const handleFavoriteClick = (product) => {
     if (!user) {
       toast.message("You are not logged in.", {
@@ -53,14 +51,14 @@ export default function Products({
     if (isFav) {
       setOptimisticFavorites((prev) => {
         const updated = new Set(prev);
-        updated.delete(product._id); // Remove from optimistic favorites
+        updated.delete(product._id);
         return updated;
       });
       removeFavorite(product._id);
     } else {
       setOptimisticFavorites((prev) => {
         const updated = new Set(prev);
-        updated.add(product._id); // Optimistically add to favorites
+        updated.add(product._id);
         return updated;
       });
       addFavorite(product);
@@ -70,53 +68,57 @@ export default function Products({
   return (
     <div className="container mx-auto grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
       {filteredProducts?.length > 0 ? (
-        filteredProducts.map((product) => (
-          <div
-            key={product._id}
-            className="bg-[#151B23] border border-gray-800 shadow-xl rounded-lg overflow-hidden transition-transform transform hover:scale-100"
-          >
-            <img
-              src={product.images[0].url}
-              alt={product.title}
-              className="h-48 w-full object-cover"
-            />
-            <div className="p-4 flex justify-between items-center">
-              <h3 className="text-lg font-semibold text-gray-300">
-                {product.title}
-              </h3>
-              <p className="text-green-500 font-bold">
-                ${product.price.toFixed(2)}
-              </p>
-            </div>
-            <div className="w-full flex mb-2 px-3 gap-1">
-              <FavoriteButton
-                isFavorite={isFavorite(product._id)}
-                onClick={() => handleFavoriteClick(product)}
-              />
-              {checkCart(product._id) ? (
-                <button
-                  className="flex flex-1 text-sm font-semibold items-center justify-center gap-2 p-2 bg-[#262C36] border border-gray-700 text-red-600 hover:text-red-500"
-                  onClick={() => removeFromCart(product._id, product.title)}
-                >
-                  REMOVE FROM CART
-                </button>
-              ) : (
-                <button
-                  onClick={() => addToCart(product)}
-                  className="flex flex-1 text-sm font-semibold items-center justify-center gap-2 p-2 bg-[#262C36] border border-gray-700 text-gray-400 hover:text-gray-300"
-                >
-                  <HiOutlineShoppingCart className="text-xl" /> ADD TO CART
-                </button>
-              )}
-              <Link
-                href={`/product/${product._id}`}
-                className="bg-[#262C36] text-gray-400 hover:text-gray-300 rounded-r p-2 border border-gray-700"
+        filteredProducts.map((products) =>
+          products.map((product) => {
+            return (
+              <div
+                key={product._id}
+                className="bg-[#151B23] border border-gray-800 shadow-xl rounded-lg overflow-hidden transition-transform transform hover:scale-100"
               >
-                <LuEye className="text-xl" />
-              </Link>
-            </div>
-          </div>
-        ))
+                <img
+                  src={product?.images[0]?.url}
+                  alt={product.title}
+                  className="h-48 w-full object-cover"
+                />
+                <div className="p-4 flex justify-between items-center">
+                  <h3 className="text-lg font-semibold text-gray-300">
+                    {product.title}
+                  </h3>
+                  <p className="text-green-500 font-bold">
+                    ${product.price.toFixed(2)}
+                  </p>
+                </div>
+                <div className="w-full flex mb-2 px-3 gap-1">
+                  <FavoriteButton
+                    isFavorite={isFavorite(product._id)}
+                    onClick={() => handleFavoriteClick(product)}
+                  />
+                  {checkCart(product._id) ? (
+                    <button
+                      className="flex flex-1 text-sm font-semibold items-center justify-center gap-2 p-2 bg-[#262C36] border border-gray-700 text-red-600 hover:text-red-500"
+                      onClick={() => removeFromCart(product._id, product.title)}
+                    >
+                      REMOVE FROM CART
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => addToCart(product)}
+                      className="flex flex-1 text-sm font-semibold items-center justify-center gap-2 p-2 bg-[#262C36] border border-gray-700 text-gray-400 hover:text-gray-300"
+                    >
+                      <HiOutlineShoppingCart className="text-xl" /> ADD TO CART
+                    </button>
+                  )}
+                  <Link
+                    href={`/product/${product._id}`}
+                    className="bg-[#262C36] text-gray-400 hover:text-gray-300 rounded-r p-2 border border-gray-700"
+                  >
+                    <LuEye className="text-xl" />
+                  </Link>
+                </div>
+              </div>
+            );
+          })
+        )
       ) : (
         <div className="text-gray-400 text-center col-span-full">
           No results
