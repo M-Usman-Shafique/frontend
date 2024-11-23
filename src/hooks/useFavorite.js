@@ -31,13 +31,13 @@ export const useFavorite = () => {
 
   const addFavoriteMutation = useMutation({
     mutationFn: addToFavorites,
-    onMutate: async (newProductId) => {
+    onMutate: async (newProduct) => {
       await queryClient.cancelQueries(["favorites"]);
       const previousFavorites = queryClient.getQueryData(["favorites"]);
 
       queryClient.setQueryData(["favorites"], (old = []) => [
         ...old,
-        newProductId,
+        newProduct,
       ]);
 
       return { previousFavorites };
@@ -63,7 +63,7 @@ export const useFavorite = () => {
       const previousFavorites = queryClient.getQueryData(["favorites"]);
 
       queryClient.setQueryData(["favorites"], (old = []) =>
-        old.filter((id) => id !== productId)
+        old.filter((fav) => fav._id !== productId)
       );
 
       return { previousFavorites };

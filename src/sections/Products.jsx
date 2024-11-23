@@ -6,6 +6,16 @@ import { MdFavoriteBorder } from "react-icons/md";
 import { useFavorite } from "@/hooks/useFavorite";
 import { useSelector } from "react-redux";
 import { toast } from "sonner";
+import React, { useEffect, useState } from "react";
+
+const FavoriteButton = React.memo(({ isFavorite, onClick }) => (
+  <button
+    onClick={onClick}
+    className="bg-[#262C36] text-gray-400 hover:text-gray-300 rounded-l p-2 border border-gray-700 text-xl"
+  >
+    <MdFavoriteBorder className={isFavorite ? "text-red-500" : ""} />
+  </button>
+));
 
 export default function Products({
   filteredProducts,
@@ -15,9 +25,35 @@ export default function Products({
 }) {
   const user = useSelector((state) => state.user.user);
   const { favorites, addFavorite, removeFavorite } = useFavorite();
+  const [localFavorites, setLocalFavorites] = useState(favorites);
 
-  const isFavorite = (productId) => {
-    return favorites.some((favorite) => favorite._id === productId);
+  useEffect(() => {
+    if (JSON.stringify(localFavorites) !== JSON.stringify(favorites)) {
+      setLocalFavorites(favorites);
+    }
+  }, [favorites]);
+
+  const isFavorite = (productId) =>
+    localFavorites.some((fav) => fav._id === productId);
+
+  const handleFavoriteClick = (product) => {
+    if (!user) {
+      toast.message("You are not logged in.", {
+        description: "Please log in to add favorites.",
+      });
+      return;
+    }
+
+    const isFav = isFavorite(product._id);
+    if (isFav) {
+      setLocalFavorites((prev) =>
+        prev.filter((fav) => fav._id !== product._id)
+      );
+      removeFavorite(product._id);
+    } else {
+      setLocalFavorites((prev) => [...prev, product]);
+      addFavorite(product);
+    }
   };
 
   return (
@@ -42,24 +78,10 @@ export default function Products({
               </p>
             </div>
             <div className="w-full flex mb-2 px-3 gap-1">
-              <button
-                onClick={() => {
-                  if (!user) {
-                    toast.message("You are not logged in.", {
-                      description: "Please log in to add favorites.",
-                    });
-                    return;
-                  }
-                  isFavorite(product._id)
-                    ? removeFavorite(product._id)
-                    : addFavorite(product._id);
-                }}
-                className="bg-[#262C36] text-gray-400 hover:text-gray-300 rounded-l p-2 border border-gray-700 text-xl"
-              >
-                <MdFavoriteBorder
-                  className={isFavorite(product._id) ? "text-red-500" : ""}
-                />
-              </button>
+              <FavoriteButton
+                isFavorite={isFavorite(product._id)}
+                onClick={() => handleFavoriteClick(product)}
+              />
               {checkCart(product._id) ? (
                 <button
                   className="flex flex-1 text-sm font-semibold items-center justify-center gap-2 p-2 bg-[#262C36] border border-gray-700 text-red-600 hover:text-red-500"
