@@ -13,7 +13,7 @@ import { FiAlertTriangle } from "react-icons/fi";
 import { Loading } from "../components/Loading";
 import { api } from "@/utils/api";
 
-const fetchProducts = (categoryId, isAdmin) => {
+const fetchProducts = async (categoryId, isAdmin) => {
   const url = categoryId
     ? isAdmin
       ? `/api/category/admin-search?categoryId=${categoryId}`
@@ -22,7 +22,8 @@ const fetchProducts = (categoryId, isAdmin) => {
     ? `/api/products`
     : `/api/products/visibleProducts`;
 
-  return api.get(url);
+  const response = await api.get(url);
+  return response.data;
 };
 
 const fetchCategories = (isAdmin) =>
@@ -68,7 +69,7 @@ export default function Home() {
     queryFn: () => fetchCategories(user?.role === "ADMIN"),
   });
 
-  const filteredProducts = products?.data?.filter((product) => {
+  const filteredProducts = products?.products?.filter((product) => {
     const matchesSearch = debouncedSearchQuery
       ? product.title.toLowerCase().includes(debouncedSearchQuery.toLowerCase())
       : true;
