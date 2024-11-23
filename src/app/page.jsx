@@ -1,7 +1,7 @@
 // app/page.jsx
 "use client";
 import { useEffect, useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { useSelector } from "react-redux";
 import AdminProducts from "../sections/AdminProducts";
@@ -13,14 +13,14 @@ import { FiAlertTriangle } from "react-icons/fi";
 import { Loading } from "../components/Loading";
 import { api } from "@/utils/api";
 
-const fetchProducts = async (categoryId, isAdmin) => {
+const fetchProducts = async (pageNumber, categoryId, isAdmin) => {
   const url = categoryId
     ? isAdmin
       ? `/api/category/admin-search?categoryId=${categoryId}`
       : `/api/category/public-search?categoryId=${categoryId}`
     : isAdmin
-    ? `/api/products`
-    : `/api/products/visibleProducts`;
+    ? `/api/products?_limit=8&_page=${pageNumber}`
+    : `/api/products/visibleProducts?_limit=8&_page=${pageNumber}`;
 
   const response = await api.get(url);
   return response.data;
@@ -34,6 +34,7 @@ const deleteAll = async () => {
 };
 
 export default function Home() {
+  const [pageNumber, setPageNumber] = useState(1);
   const [isOpen, setIsOpen] = useState(false);
   const user = useSelector((state) => state.user.user);
   const { handleAddToCart, handleRemoveFromCart, isInCart } = useCart();
@@ -56,8 +57,10 @@ export default function Home() {
     isLoading: isLoadingProducts,
     error: errorProducts,
   } = useQuery({
-    queryKey: ["products", selectedCategory, user?.role],
-    queryFn: () => fetchProducts(selectedCategory, user?.role === "ADMIN"),
+    queryKey: ["products", pageNumber, selectedCategory, user?.role],
+    queryFn: () =>
+      fetchProducts(pageNumber, selectedCategory, user?.role === "ADMIN"),
+    placeholderData: keepPreviousData,
   });
 
   const {
@@ -144,6 +147,22 @@ export default function Home() {
           filteredProducts={filteredProducts}
         />
       )}
+      <div className="flex justify-center gap-5">
+        <button
+          onClick={() => setPageNumber((page) => page - 1)}
+          disabled={pageNumber === 1}
+          className="bg-gray-300 p-2 rounded"
+        >
+          Prev
+        </button>
+        <button
+          onClick={() => setPageNumber((page) => page + 1)}
+          disabled={pageNumber === 4}
+          className="bg-gray-300 p-2 rounded"
+        >
+          Next
+        </button>
+      </div>
       <CustomModal
         isOpen={isOpen}
         closeText="No, Close"
