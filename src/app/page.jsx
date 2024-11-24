@@ -1,12 +1,7 @@
 // app/page.jsx
 "use client";
 import { useEffect, useState } from "react";
-import {
-  useInfiniteQuery,
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { useSelector } from "react-redux";
 import AdminProducts from "../sections/AdminProducts";
@@ -19,14 +14,14 @@ import { Loading } from "../components/Loading";
 import { api } from "@/utils/api";
 import { useInView } from "react-intersection-observer";
 
-const fetchProducts = async ({ pageParam = 1 }, categoryId, isAdmin) => {
-  const url = categoryId
-    ? isAdmin
-      ? `/api/category/admin-search?categoryId=${categoryId}`
-      : `/api/category/public-search?categoryId=${categoryId}`
-    : isAdmin
-    ? `/api/products?_limit=8&_page=${pageParam}`
-    : `/api/products/visibleProducts?_limit=8&_page=${pageParam}`;
+const fetchProducts = async ({ pageParam, categoryId }, isAdmin) => {
+  const url = isAdmin
+    ? `/api/products/all?_limit=8&_page=${pageParam}${
+        categoryId ? `&categoryId=${categoryId}` : ""
+      }`
+    : `/api/products/visible?_limit=8&_page=${pageParam}${
+        categoryId ? `&categoryId=${categoryId}` : ""
+      }`;
 
   const response = await api.get(url);
   return response.data;
@@ -40,14 +35,17 @@ const deleteAll = async () => {
 };
 
 export default function Home() {
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const user = useSelector((state) => state.user.user);
   const { handleAddToCart, handleRemoveFromCart, isInCart } = useCart();
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("");
-  const queryClient = useQueryClient();
   const { register, watch } = useForm();
   const searchQuery = watch("search");
+
+  useEffect(() => {
+    fetchNextPage({ pageParam: 1 });
+  }, [selectedCategory]);
 
   useEffect(() => {
     const handler = setTimeout(
@@ -65,9 +63,12 @@ export default function Home() {
     isFetchingNextPage,
     hasNextPage,
   } = useInfiniteQuery({
-    queryKey: ["products", selectedCategory, user?.role],
+    queryKey: ["products", user?.role, selectedCategory],
     queryFn: ({ pageParam }) =>
-      fetchProducts({ pageParam }, selectedCategory, user?.role === "ADMIN"),
+      fetchProducts(
+        { pageParam, categoryId: selectedCategory },
+        user?.role === "ADMIN"
+      ),
     initialPageParam: 1,
     getNextPageParam: (lastPage, _allPages) => {
       if (lastPage.meta.currentPage < lastPage.meta.totalPages) {
@@ -96,8 +97,6 @@ export default function Home() {
     queryFn: () => fetchCategories(user?.role === "ADMIN"),
   });
 
-  // console.log(categories);
-
   const filteredProducts = products?.pages?.map((page) =>
     page.products.filter((product) => {
       const matchesSearch = debouncedSearchQuery
@@ -108,11 +107,6 @@ export default function Home() {
       return matchesSearch;
     })
   );
-
-  const handleCategoryChange = (e) => {
-    setSelectedCategory(e.target.value);
-    queryClient.invalidateQueries(["products", e.target.value, user?.role]);
-  };
 
   const { mutate: deleteMutate } = useMutation({
     mutationFn: deleteAll,
@@ -146,7 +140,7 @@ export default function Home() {
         <select
           name="categories"
           value={selectedCategory}
-          onChange={handleCategoryChange}
+          onChange={(e) => setSelectedCategory(e.target.value)}
           className="p-2 rounded outline-none bg-[#151B23] border border-gray-800 text-gray-400"
         >
           <option value="">All</option>
