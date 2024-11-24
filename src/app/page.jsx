@@ -13,6 +13,7 @@ import { FiAlertTriangle } from "react-icons/fi";
 import { Loading } from "../components/Loading";
 import { api } from "@/utils/api";
 import { useInView } from "react-intersection-observer";
+import { store } from "@/redux/store";
 
 const fetchProducts = async ({ pageParam, categoryId }, isAdmin) => {
   const url = isAdmin
