@@ -12,8 +12,10 @@ export const loadUser = createAsyncThunk(
   async (_, { dispatch }) => {
     try {
       const response = await api.get(`/api/auth/validate`);
+      console.log("response:", response.data);
       dispatch(setUser({ user: response.data.user }));
     } catch (error) {
+      console.error("Token validation failed:", error.message);
       dispatch(clearUser());
     }
   }
@@ -54,6 +56,6 @@ const userSlice = createSlice({
   },
 });
 
-export const { setUser, clearUser, setUsername, setEmail, setAvatar } = userSlice.actions;
+export const { setUser, clearUser, setUsername, setEmail, setAvatar } =
+  userSlice.actions;
 export default userSlice.reducer;
-
