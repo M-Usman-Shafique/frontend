@@ -1,10 +1,22 @@
 // redux/store.js
 import { configureStore } from "@reduxjs/toolkit";
-import storage from "redux-persist/lib/storage";
+import createWebStorage from "redux-persist/lib/storage/createWebStorage";
 import { persistStore, persistReducer } from "redux-persist";
 import { combineReducers } from "redux";
 import cartReducer from "./slices/cartSlice";
 import userReducer from "./slices/userSlice";
+
+const createNoopStorage = () => ({
+  getItem: () => Promise.resolve(null),
+  setItem: () => Promise.resolve(),
+  removeItem: () => Promise.resolve(),
+});
+
+// Handle storage based on environment
+const storage =
+  typeof window !== "undefined"
+    ? createWebStorage("local")
+    : createNoopStorage();
 
 const userPersistConfig = {
   key: "user",

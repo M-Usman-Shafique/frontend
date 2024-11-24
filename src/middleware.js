@@ -10,8 +10,12 @@ export async function middleware(req) {
   let user;
   if (token) {
     const secret = new TextEncoder().encode(process.env.JWT_SECRET);
-    const { payload } = await jwtVerify(token, secret);
-    user = payload;
+    try {
+      const { payload } = await jwtVerify(token, secret);
+      user = payload;
+    } catch (error) {
+      return NextResponse.redirect(new URL("/login", req.url));
+    }
   }
 
   const isAdmin = user?.role === "ADMIN";
@@ -28,13 +32,14 @@ export async function middleware(req) {
     return NextResponse.redirect(new URL("/login", req.url));
   }
 
-  if (req.nextUrl.pathname === "/addProduct" && (!token || !isAdmin)) {
+  if (req.nextUrl.pathname === "/addProduct" && !isAdmin) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 
   if (
-    req.nextUrl.pathname === "/cart" ||
-    (req.nextUrl.pathname === "/favorites" && isAdmin)
+    (req.nextUrl.pathname === "/cart" ||
+      req.nextUrl.pathname === "/favorites") &&
+    isAdmin
   ) {
     return NextResponse.redirect(new URL("/", req.url));
   }
