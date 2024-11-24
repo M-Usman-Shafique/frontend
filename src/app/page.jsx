@@ -44,6 +44,14 @@ export default function Home() {
   const searchQuery = watch("search");
 
   useEffect(() => {
+    if (process.env.NODE_ENV === "development") {
+      console.log("Dev Persist State:", store.getState());
+    } else if (process.env.NODE_ENV === "production") {
+      console.log("Production Persist State:", store.getState());
+    }
+  }, []);
+
+  useEffect(() => {
     fetchNextPage({ pageParam: 1 });
   }, [selectedCategory]);
 

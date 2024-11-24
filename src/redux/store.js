@@ -12,7 +12,6 @@ const createNoopStorage = () => ({
   removeItem: () => Promise.resolve(),
 });
 
-// Handle storage based on environment
 const storage =
   typeof window !== "undefined"
     ? createWebStorage("local")
