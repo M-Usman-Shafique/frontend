@@ -7,7 +7,7 @@ import { z } from "zod";
 import { useMutation } from "@tanstack/react-query";
 import { useDispatch } from "react-redux";
 import { setUser } from "../../../redux/slices/userSlice";
-import Cookies from "js-cookie";
+// import Cookies from "js-cookie";
 import { toast } from "sonner";
 import { api } from "@/utils/api";
 
@@ -48,7 +48,7 @@ export default function Register() {
     mutationFn: registerUser,
     onSuccess: (res) => {
       // console.log(res);
-      Cookies.set("token", res.token);
+      // Cookies.set("token", res.token);
       dispatch(setUser({ user: res.user }));
       // console.log(res.message);
       toast.success(res.message);

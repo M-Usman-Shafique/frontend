@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useDispatch } from "react-redux";
 import { setUser } from "../../../redux/slices/userSlice";
-import Cookies from "js-cookie";
+// import Cookies from "js-cookie";
 import { toast } from "sonner";
 import { api } from "@/utils/api";
 
@@ -48,7 +48,7 @@ export default function Login() {
     mutationFn: loginUser,
     onSuccess: (res) => {
       // console.log(res.token);
-      Cookies.set("token", res.token);
+      // Cookies.set("token", res.token);
       dispatch(
         setUser({
           user: res.user,
