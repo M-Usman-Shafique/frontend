@@ -47,7 +47,8 @@ export default function Login() {
   const { mutate, isLoading } = useMutation({
     mutationFn: loginUser,
     onSuccess: (res) => {
-      Cookies.set("token", res.token, { secure: true, sameSite: "None" });
+      // console.log(res.token);
+      Cookies.set("token", res.token);
       dispatch(
         setUser({
           user: res.user,
