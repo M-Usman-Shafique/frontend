@@ -15,7 +15,7 @@ export default function Lefbar() {
   const pathname = usePathname();
   const { username, email, avatar } = useAuth();
   const isActive = (path) => pathname === path;
-  avatar = avatar?.url?.trim() !== "" ? avatar.url : "/user.svg";
+  avatar = avatar?.url?.trim() !== "" ? avatar.url : "/user.jpg";
 
   return (
     <>
