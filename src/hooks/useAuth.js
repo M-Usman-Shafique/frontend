@@ -10,8 +10,6 @@ export const useAuth = () => {
   const isCustomer = role === "CUSTOMER";
   const isAuthentic = isAdmin || isCustomer;
 
-  // console.log("Auth hook User:", user);
-
   return {
     user,
     userId,
