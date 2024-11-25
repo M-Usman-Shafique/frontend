@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 
 export const useAuth = () => {
   const user = useSelector((state) => state.user.user);
-  const { userId, username, role, avatar } = user || {};
+  const { userId, username, email, role, avatar } = user || {};
 
   const isAdmin = role === "ADMIN";
   const isCustomer = role === "CUSTOMER";
@@ -14,6 +14,7 @@ export const useAuth = () => {
     user,
     userId,
     username,
+    email,
     role,
     avatar,
     isAdmin,
