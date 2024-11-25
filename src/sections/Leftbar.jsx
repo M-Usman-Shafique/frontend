@@ -13,12 +13,9 @@ import { useAuth } from "@/hooks/useAuth";
 export default function Lefbar() {
   const { logout } = useLogout();
   const pathname = usePathname();
-  const { user } = useAuth();
+  const { username, email, avatar } = useAuth();
   const isActive = (path) => pathname === path;
-  const avatar =
-    user?.avatar && user.avatar.url.trim() !== ""
-      ? user.avatar.url
-      : "/user.svg";
+  avatar = avatar?.url?.trim() !== "" ? avatar.url : "/user.svg";
 
   return (
     <>
@@ -29,15 +26,15 @@ export default function Lefbar() {
               <div className="avatar w-16 h-16 rounded-full cursor-pointer">
                 <Image
                   src={avatar}
-                  alt={user.username || "User Avatar"}
+                  alt={username || "User Avatar"}
                   width={200}
                   height={200}
                   className="object-cover"
                 />
               </div>
               <div className="flex flex-col items-center">
-                <p className="font-bold">{user?.username}</p>
-                <p className="text-slate-500 truncate">{user?.email}</p>
+                <p className="font-bold">{username}</p>
+                <p className="text-slate-500 truncate">{email}</p>
               </div>
             </div>
             <Link
