@@ -50,8 +50,13 @@ export default function EditAvatar({ userId, username, currentAvatar }) {
   const { mutate: mutateAvatar, isLoading: isUpdatingAvatar } = useMutation({
     mutationFn: updateAvatar,
     onSuccess: (res) => {
-      dispatch(setAvatar({ avatar: res?.user?.avatar.url }));
-      toast.success("Avatar updated successfully");
+      const newAvatarUrl = res?.user?.avatar.url;
+      if (newAvatarUrl) {
+        dispatch(setAvatar({ avatar: newAvatarUrl }));
+        toast.success("Avatar updated successfully");
+      } else {
+        toast.error("Avatar URL not found. Please try again.");
+      }
     },
     onError: (error) => {
       toast.error("Error updating avatar. Please try again.");
@@ -144,7 +149,7 @@ export default function EditAvatar({ userId, username, currentAvatar }) {
           >
             Select Photo
           </button>
-          {currentAvatar && (
+          {currentAvatar !== "/user.jpg" && (
             <button
               onClick={handleDeleteAvatar}
               className="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-gray-600/80"
