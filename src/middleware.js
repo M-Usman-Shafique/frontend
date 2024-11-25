@@ -5,6 +5,7 @@ export async function middleware(req) {
   const tokenObj = req.cookies.get("token");
   const token = tokenObj?.value;
 
+  console.log("All cookies in middleware:", req.cookies);
   console.log("Token from middleware:", token);
 
   let isAdmin = false;
