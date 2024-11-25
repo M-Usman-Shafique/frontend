@@ -12,7 +12,7 @@ export default function AvatarMenu() {
   const dropdownRef = useRef(null);
   const { logout } = useLogout();
 
-  avatar = avatar?.url?.trim() !== "" ? avatar.url : "/user.svg";
+  avatar = avatar?.url?.trim() !== "" ? avatar.url : "/user.jpg";
 
   useEffect(() => {
     document.addEventListener("mousedown", handleClickOutside);

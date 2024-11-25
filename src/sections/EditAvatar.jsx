@@ -31,7 +31,7 @@ export default function EditAvatar({ userId, username, currentAvatar }) {
   const [isAvatarMenuOpen, setAvatarMenuOpen] = useState(false);
   const [avatarFile, setAvatarFile] = useState(null);
   const [previewAvatar, setPreviewAvatar] = useState(
-    currentAvatar || "/user.svg"
+    currentAvatar || "/user.jpg"
   );
 
   useEffect(() => {
@@ -63,7 +63,7 @@ export default function EditAvatar({ userId, username, currentAvatar }) {
     useMutation({
       mutationFn: deleteAvatar,
       onSuccess: (res) => {
-        setPreviewAvatar("/user.svg");
+        setPreviewAvatar("/user.jpg");
         dispatch(setAvatar({ avatar: res?.user?.avatar.url }));
         toast.success("Avatar deleted successfully");
       },
@@ -90,7 +90,7 @@ export default function EditAvatar({ userId, username, currentAvatar }) {
   };
 
   const handleCancelAvatar = () => {
-    setPreviewAvatar(currentAvatar || "/user.svg");
+    setPreviewAvatar(currentAvatar || "/user.jpg");
     setAvatarFile(null);
 
     if (fileInputRef.current) {
