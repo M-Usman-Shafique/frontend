@@ -15,7 +15,8 @@ export default function Lefbar() {
   const pathname = usePathname();
   const { username, email, avatar } = useAuth();
   const isActive = (path) => pathname === path;
-  avatar = avatar?.url?.trim() !== "" ? avatar.url : "/user.jpg";
+
+  const avt = avatar?.url?.trim() !== "" ? avatar.url : "/user.jpg";
 
   return (
     <>
@@ -25,7 +26,7 @@ export default function Lefbar() {
             <div className="flex flex-col items-center gap-1 mb-3">
               <div className="avatar w-16 h-16 rounded-full cursor-pointer">
                 <Image
-                  src={avatar}
+                  src={avt}
                   alt={username || "User Avatar"}
                   width={200}
                   height={200}
