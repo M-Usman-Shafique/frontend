@@ -13,6 +13,7 @@ export default function AvatarMenu() {
   const { logout } = useLogout();
 
   const avt = avatar?.url?.trim() !== "" ? avatar.url : "/user.jpg";
+  console.log(avt);
 
   useEffect(() => {
     document.addEventListener("mousedown", handleClickOutside);
