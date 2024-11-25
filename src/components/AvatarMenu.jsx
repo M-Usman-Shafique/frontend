@@ -12,7 +12,7 @@ export default function AvatarMenu() {
   const dropdownRef = useRef(null);
   const { logout } = useLogout();
 
-  avatar = avatar?.url?.trim() !== "" ? avatar.url : "/user.jpg";
+  const avt = avatar?.url?.trim() !== "" ? avatar.url : "/user.jpg";
 
   useEffect(() => {
     document.addEventListener("mousedown", handleClickOutside);
@@ -34,7 +34,7 @@ export default function AvatarMenu() {
         className="avatar w-8 h-8 rounded-full overflow-hidden hover:bg-gray-600 cursor-pointer"
       >
         <Image
-          src={avatar}
+          src={avt}
           alt={username || "User Avatar"}
           width={200}
           height={200}
@@ -50,7 +50,7 @@ export default function AvatarMenu() {
           <div className="flex items-center gap-2 p-4 border-b border-gray-700/90">
             <div className="avatar w-12 h-12 rounded-full overflow-hidden border border-gray-500 cursor-pointer">
               <Image
-                src={avatar}
+                src={avt}
                 alt={username || "User Avatar"}
                 width={200}
                 height={200}
