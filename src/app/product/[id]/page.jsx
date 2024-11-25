@@ -74,7 +74,7 @@ export default function Product() {
 
   const { mutate, isLoading: isUpdating } = useMutation({
     mutationFn: updateProduct,
-    onSuccess: (res) => {
+    onSuccess: () => {
       toast.success("Product updated successfully");
     },
     onError: (error) => {
