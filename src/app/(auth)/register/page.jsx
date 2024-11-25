@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { api } from "@/utils/api";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { redirect } from "next/navigation";
 
 const schema = z.object({
   username: z.string().trim().min(3, "At least 3 characters required"),

@@ -12,6 +12,7 @@ import { CustomModal } from "../../../components/CustomModal";
 import { FiAlertTriangle } from "react-icons/fi";
 import { api } from "@/utils/api";
 import { useAuth } from "@/hooks/useAuth";
+import { Loading } from "@/components/Loading";
 
 const fetchProductById = async (id) => {
   const response = await api.get(`/api/products/${id}`);
@@ -103,7 +104,7 @@ export default function Product() {
     deleteMutate(id);
   };
 
-  if (isLoading) return <div>Loading product details...</div>;
+  if (isLoading) return <Loading />;
   if (error) return <div>Error loading product details.</div>;
 
   const mainImageUrl = selectedImage || product.images[0]?.url;
