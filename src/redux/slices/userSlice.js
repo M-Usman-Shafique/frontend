@@ -44,7 +44,11 @@ const userSlice = createSlice({
     },
     setAvatar(state, action) {
       if (state.user) {
-        state.user.avatar = action.payload.avatar;
+        // state.user.avatar = action.payload.avatar;
+        state.user.avatar = {
+          ...state.user.avatar,
+          url: action.payload.avatar,
+        };
       }
     },
     clearUser(state) {
