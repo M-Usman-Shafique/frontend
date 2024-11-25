@@ -1,3 +1,4 @@
+// src/hooks/useAuth.js
 "use client";
 import { useSelector } from "react-redux";
 
@@ -6,8 +7,10 @@ export const useAuth = () => {
   const { userId, username, role, avatar } = user || {};
 
   const isAdmin = role === "ADMIN";
-  const isCustomer = role === "Customer";
-  const isAuthentic = role === "Customer" || role === "ADMIN";
+  const isCustomer = role === "CUSTOMER";
+  const isAuthentic = isAdmin || isCustomer;
+
+  console.log("Auth hook User:", user);
 
   return {
     user,
