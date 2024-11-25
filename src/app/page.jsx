@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
-import { useSelector } from "react-redux";
 import AdminProducts from "../sections/AdminProducts";
 import { useCart } from "../hooks/useCart";
 import { CustomModal } from "../components/CustomModal";
@@ -13,7 +12,7 @@ import { FiAlertTriangle } from "react-icons/fi";
 import { Loading } from "../components/Loading";
 import { api } from "@/utils/api";
 import { useInView } from "react-intersection-observer";
-import { store } from "@/redux/store";
+import { useAuth } from "@/hooks/useAuth";
 
 const fetchProducts = async ({ pageParam, categoryId }, isAdmin) => {
   const url = isAdmin
@@ -38,7 +37,7 @@ const deleteAll = async () => {
 export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState("");
   const [isOpen, setIsOpen] = useState(false);
-  const user = useSelector((state) => state.user.user);
+  const { user, role, isAdmin } = useAuth;
   const { handleAddToCart, handleRemoveFromCart, isInCart } = useCart();
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState("");
   const { register, watch } = useForm();
@@ -64,12 +63,9 @@ export default function Home() {
     isFetchingNextPage,
     hasNextPage,
   } = useInfiniteQuery({
-    queryKey: ["products", user?.role, selectedCategory],
+    queryKey: ["products", role, selectedCategory],
     queryFn: ({ pageParam }) =>
-      fetchProducts(
-        { pageParam, categoryId: selectedCategory },
-        user?.role === "ADMIN"
-      ),
+      fetchProducts({ pageParam, categoryId: selectedCategory }, isAdmin),
     initialPageParam: 1,
     getNextPageParam: (lastPage, _allPages) => {
       if (lastPage.meta.currentPage < lastPage.meta.totalPages) {
@@ -94,8 +90,8 @@ export default function Home() {
     isLoading: isLoadingCategories,
     error: errorCategories,
   } = useQuery({
-    queryKey: ["categories", user?.role],
-    queryFn: () => fetchCategories(user?.role === "ADMIN"),
+    queryKey: ["categories", role],
+    queryFn: () => fetchCategories(isAdmin),
   });
 
   const filteredProducts = products?.pages?.map((page) =>
@@ -153,7 +149,7 @@ export default function Home() {
             );
           })}
         </select>
-        {user?.role === "ADMIN" && (
+        {isAdmin && (
           <button
             onClick={() => setIsOpen(true)}
             className="bg-[#151B23] border border-gray-800 text-red-700 hover:text-red-600 rounded p-2 font-semibold"
@@ -162,7 +158,7 @@ export default function Home() {
           </button>
         )}
       </div>
-      {user?.role === "ADMIN" ? (
+      {isAdmin ? (
         <AdminProducts filteredProducts={filteredProducts} />
       ) : (
         <Products

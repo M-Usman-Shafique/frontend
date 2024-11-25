@@ -7,9 +7,10 @@ import { z } from "zod";
 import { useMutation } from "@tanstack/react-query";
 import { useDispatch } from "react-redux";
 import { setUser } from "../../../redux/slices/userSlice";
-// import Cookies from "js-cookie";
 import { toast } from "sonner";
 import { api } from "@/utils/api";
+import { useEffect, useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
 
 const schema = z.object({
   username: z.string().trim().min(3, "At least 3 characters required"),
@@ -35,6 +36,8 @@ const registerUser = async (data) => {
 
 export default function Register() {
   const dispatch = useDispatch();
+  const { isAuthentic } = useAuth();
+  const [loading, setLoading] = useState(true);
 
   const {
     register,
@@ -44,13 +47,19 @@ export default function Register() {
     resolver: zodResolver(schema),
   });
 
+  useEffect(() => {
+    if (isAuthentic) {
+      redirect("/");
+    } else {
+      setLoading(false);
+    }
+  }, [isAuthentic]);
+
   const { mutate, isLoading } = useMutation({
     mutationFn: registerUser,
     onSuccess: (res) => {
       // console.log(res);
-      // Cookies.set("token", res.token);
       dispatch(setUser({ user: res.user }));
-      // console.log(res.message);
       toast.success(res.message);
     },
     onError: (error) => {
@@ -64,6 +73,8 @@ export default function Register() {
   const onSubmit = (data) => {
     mutate(data);
   };
+
+  if (loading) return null;
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center">

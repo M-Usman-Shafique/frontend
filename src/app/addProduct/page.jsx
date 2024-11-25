@@ -11,6 +11,8 @@ import { IoMdCloseCircle } from "react-icons/io";
 import { MdOutlineDone } from "react-icons/md";
 import { toast } from "sonner";
 import { api } from "@/utils/api";
+import { redirect } from "next/navigation";
+import { useAuth } from "@/hooks/useAuth";
 
 const productSchema = z.object({
   title: z.string().trim().min(1, "Title is required"),
@@ -45,6 +47,8 @@ const addProduct = (formData) => {
 };
 
 export default function AddProduct() {
+  const { isAdmin } = useAuth();
+  const [loading, setLoading] = useState(true);
   const {
     register,
     watch,
@@ -57,6 +61,14 @@ export default function AddProduct() {
   });
 
   const watchedFiles = watch("images");
+
+  useEffect(() => {
+    if (!isAdmin) {
+      redirect("/");
+    } else {
+      setLoading(false);
+    }
+  }, [isAdmin]);
 
   useEffect(() => {
     if (isSubmitSuccessful) {
@@ -112,6 +124,8 @@ export default function AddProduct() {
 
     mutate(formData);
   };
+
+  if (loading) return null;
 
   return (
     <div className="min-h-screen mx-10 py-8">

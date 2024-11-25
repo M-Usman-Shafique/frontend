@@ -5,19 +5,19 @@ import Link from "next/link";
 import { GoHome } from "react-icons/go";
 import { MdOutlineLibraryAdd } from "react-icons/md";
 import { RxDashboard } from "react-icons/rx";
-import { useSelector } from "react-redux";
 import Image from "next/image";
 import { useLogout } from "@/hooks/useLogout";
 import { LuLogOut } from "react-icons/lu";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function Lefbar() {
   const { logout } = useLogout();
   const pathname = usePathname();
-  const user = useSelector((state) => state.user.user);
+  const {username, avatar} = useAuth();
   const isActive = (path) => pathname === path;
-  const avatar =
-    user?.avatar && user.avatar.url.trim() !== ""
-      ? user.avatar.url
+  const avtPic =
+    avatar?.url.trim() !== ""
+      ? avatar.url
       : "/user.svg";
 
   return (
@@ -28,16 +28,16 @@ export default function Lefbar() {
             <div className="flex flex-col items-center gap-1 mb-3">
               <div className="avatar w-16 h-16 rounded-full cursor-pointer">
                 <Image
-                  src={avatar}
-                  alt={user.username || "User Avatar"}
+                  src={avtPic}
+                  alt={username || "User Avatar"}
                   width={200}
                   height={200}
                   className="object-cover"
                 />
               </div>
               <div className="flex flex-col items-center">
-                <p className="font-bold">{user?.username}</p>
-                <p className="text-slate-500 truncate">{user?.email}</p>
+                <p className="font-bold">{username}</p>
+                <p className="text-slate-500 truncate">{email}</p>
               </div>
             </div>
             <Link

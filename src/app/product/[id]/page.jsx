@@ -1,6 +1,5 @@
 // app/product/[id]/page.js
 "use client";
-import { useSelector } from "react-redux";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -12,6 +11,7 @@ import { toast } from "sonner";
 import { CustomModal } from "../../../components/CustomModal";
 import { FiAlertTriangle } from "react-icons/fi";
 import { api } from "@/utils/api";
+import { useAuth } from "@/hooks/useAuth";
 
 const fetchProductById = async (id) => {
   const response = await api.get(`/api/products/${id}`);
@@ -48,7 +48,7 @@ const deleteProduct = async (id) => {
 export default function Product() {
   const { handleAddToCart, handleRemoveFromCart, isInCart } = useCart();
   const [isOpen, setIsOpen] = useState(false);
-  const user = useSelector((state) => state.user.user);
+  const {user, isAdmin } = useAuth();
   const [editMode, setEditMode] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
   const params = useParams();
@@ -168,7 +168,7 @@ export default function Product() {
                   {product.categoryName}
                 </p>
               </div>
-              {user?.role === "ADMIN" ? (
+              {isAdmin ? (
                 <div className="flex justify-end items-center gap-1 mt-3">
                   <button
                     onClick={() => setEditMode(true)}
@@ -208,14 +208,6 @@ export default function Product() {
           </div>
         </div>
       )}
-      {/* <CustomModal
-        show={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onConfirm={handleDelete}
-        title="Are you sure you want to delete this product?"
-        confirmText="Yes, I'm sure"
-        cancelText="No, Cancel"
-      /> */}
       <CustomModal
         isOpen={isOpen}
         closeText="No, Close"

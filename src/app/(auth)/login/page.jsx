@@ -5,12 +5,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useMutation } from "@tanstack/react-query";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
 import { useDispatch } from "react-redux";
 import { setUser } from "../../../redux/slices/userSlice";
-// import Cookies from "js-cookie";
 import { toast } from "sonner";
 import { api } from "@/utils/api";
+import { useAuth } from "@/hooks/useAuth";
+import { useEffect, useState } from "react";
 
 const schema = z.object({
   role: z.enum(["CUSTOMER", "ADMIN"], { required_error: "Role is required" }),
@@ -32,8 +33,10 @@ const loginUser = async (data) => {
 };
 
 export default function Login() {
-  const router = useRouter();
+  const [loading, setLoading] = useState(true);
   const dispatch = useDispatch();
+  const router = useRouter();
+  const { isAuthentic } = useAuth();
 
   const {
     register,
@@ -44,11 +47,18 @@ export default function Login() {
     defaultValues: { role: "CUSTOMER" },
   });
 
+  useEffect(() => {
+    if (isAuthentic) {
+      redirect("/");
+    } else {
+      setLoading(false);
+    }
+  }, [isAuthentic]);
+
   const { mutate, isLoading } = useMutation({
     mutationFn: loginUser,
     onSuccess: (res) => {
-      // console.log(res.token);
-      // Cookies.set("token", res.token);
+      // console.log(res);
       dispatch(
         setUser({
           user: res.user,
@@ -59,7 +69,7 @@ export default function Login() {
       router.push("/");
     },
     onError: (error) => {
-      console.warn(error.message);
+      console.warn(error);
       toast.message("Login Failed:", {
         description: `${error?.response?.data}.`,
       });
@@ -69,6 +79,8 @@ export default function Login() {
   const onSubmit = (data) => {
     mutate(data);
   };
+
+  if (loading) return null;
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center">

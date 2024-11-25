@@ -26,13 +26,12 @@ const updateEmail = async ({ userId, newEmail }) => {
   return response.data;
 };
 
-export default function Profile({ user }) {
+export default function Profile({ userId, username, email, avatar }) {
   const dispatch = useDispatch();
   const [editMode, setEditMode] = useState({
     username: false,
     email: false,
   });
-  const { userId, username, email, avatar } = user || {};
 
   const { mutate: mutateUsername, isLoading: isUpdatingUser } = useMutation({
     mutationFn: updateUsername,

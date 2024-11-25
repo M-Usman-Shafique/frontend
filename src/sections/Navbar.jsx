@@ -9,12 +9,13 @@ import { HiOutlineShoppingCart } from "react-icons/hi2";
 import { BsStack } from "react-icons/bs";
 import { MdFavoriteBorder } from "react-icons/md";
 import { useFavorite } from "@/hooks/useFavorite";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function page() {
   const [totalCartItemCount, setTotalCartItemCount] = useState(0);
   const cartItems = useSelector(selectCartItems);
   const { favorites } = useFavorite();
-  const user = useSelector((state) => state.user.user);
+  const { isAdmin, isAuthentic } = useAuth();
 
   const totalCartItems = cartItems.reduce(
     (total, item) => total + item.quantity,
@@ -34,7 +35,7 @@ export default function page() {
         <h1 className="text-lg font-bold">E-store</h1>
       </Link>
       <div className="flex items-center gap-5">
-        {user?.role !== "ADMIN" && (
+        {isAdmin && (
           <>
             <Link href="/favorites" className="relative flex items-center">
               <MdFavoriteBorder className="w-[28px] h-[28px]" />
@@ -56,17 +57,17 @@ export default function page() {
             </Link>
           </>
         )}
-        {!user ? (
+        {isAuthentic ? (
+          <div className="flex items-center">
+            <AvatarMenu />
+          </div>
+        ) : (
           <Link
             href="/login"
             className="text-sm font-semibold rounded-full px-3 py-1.5 border border-gray-700 active:scale-95 ml-1"
           >
             Login
           </Link>
-        ) : (
-          <div className="flex items-center">
-            <AvatarMenu />
-          </div>
         )}
       </div>
     </div>
