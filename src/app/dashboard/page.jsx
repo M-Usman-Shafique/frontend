@@ -11,14 +11,15 @@ import { api } from "@/utils/api";
 import { redirect } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
 
-const getOrders = async (userId, role) => {
-  const endpoint = role === "ADMIN" ? "/api/orders" : `/api/orders/${userId}`;
+const getOrders = async (userId, isAdmin) => {
+  const endpoint = isAdmin ? "/api/orders" : `/api/orders/${userId}`;
   const { data } = await api.get(endpoint);
   return data.orders;
 };
 
 export default function Dashboard() {
-  const { userId, username, email, role, avatar, isAuthentic } = useAuth();
+  const { userId, username, email, role, avatar, isAuthentic, isAdmin } =
+    useAuth();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -36,8 +37,8 @@ export default function Dashboard() {
     error,
   } = useQuery({
     queryKey: ["orders", userId, role],
-    queryFn: () => getOrders(userId, role),
-    enabled: !!role && (role === "ADMIN" || !!userId),
+    queryFn: () => getOrders(userId, isAdmin),
+    enabled: !!role && (isAdmin || !!userId),
   });
 
   if (loading) return null;
@@ -50,7 +51,12 @@ export default function Dashboard() {
         <Header />
         <Stats orders={orders} />
         <div className="grid grid-cols-3 gap-4">
-          <Profile user={(userId, username, email, avatar)} />
+          <Profile
+            userId={userId}
+            username={username}
+            email={email}
+            avatar={avatar}
+          />
           <Orders orders={orders} isAdmin={isAdmin} />
         </div>
       </div>
