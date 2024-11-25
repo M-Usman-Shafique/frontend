@@ -94,7 +94,6 @@ export const useFavorite = () => {
     },
     onSuccess: (data) => {
       queryClient.setQueryData(["favorites"], data);
-      console.log("Favorites successfully cleared:", data);
       toast.success("All favorites are successfully removed.");
     },
     onError: (err, _, context) => {

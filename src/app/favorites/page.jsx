@@ -31,7 +31,7 @@ export default function Favorites() {
   }, [isCustomer]);
 
   const filteredFavorites = favorites.filter((product) =>
-    product.title.toLowerCase().includes(searchQuery)
+    product?.title?.toLowerCase().includes(searchQuery)
   );
 
   if (loading) return null;
