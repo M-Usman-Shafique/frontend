@@ -5,30 +5,32 @@ export async function middleware(req) {
   const tokenObj = req.cookies.get("token");
   const token = tokenObj?.value;
 
-  // console.log("Token:", token);
+  console.log("Token from middleware:", token);
 
-  let user;
+  let isAdmin = false;
+  let isCustomer = false;
+
   if (token) {
     const secret = new TextEncoder().encode(process.env.JWT_SECRET);
     try {
       const { payload } = await jwtVerify(token, secret);
-      user = payload;
+
+      isAdmin = payload?.role === "ADMIN";
+      isCustomer = payload?.role === "CUSTOMER";
     } catch (error) {
       return NextResponse.redirect(new URL("/login", req.url));
     }
   }
 
-  const isAdmin = user?.role === "ADMIN";
-
   if (
     (req.nextUrl.pathname === "/login" ||
       req.nextUrl.pathname === "/register") &&
-    token
+    (isAdmin || isCustomer)
   ) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 
-  if (req.nextUrl.pathname === "/dashboard" && !token) {
+  if (req.nextUrl.pathname === "/dashboard" && !(isAdmin || isCustomer)) {
     return NextResponse.redirect(new URL("/login", req.url));
   }
 
