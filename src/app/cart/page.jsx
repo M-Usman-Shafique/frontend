@@ -2,7 +2,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { redirect } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
 import { useCart } from "../../hooks/useCart";
 import { MdDeleteForever } from "react-icons/md";
 import { BsCartPlus, BsCartDash } from "react-icons/bs";
@@ -12,6 +12,7 @@ import { useAuth } from "@/hooks/useAuth";
 export default function Cart() {
   const { userId, isCustomer, isAdmin } = useAuth();
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
   const {
     cartItems,
     totalPrice,
