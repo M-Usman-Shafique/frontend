@@ -37,7 +37,7 @@ const deleteAll = async () => {
 export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState("");
   const [isOpen, setIsOpen] = useState(false);
-  const { user, role, isAdmin } = useAuth;
+  const { role, isAdmin } = useAuth();
   const { handleAddToCart, handleRemoveFromCart, isInCart } = useCart();
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState("");
   const { register, watch } = useForm();
