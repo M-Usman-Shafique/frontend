@@ -58,7 +58,7 @@ export default function AvatarMenu() {
               />
             </div>
             <div>
-              <p>{user?.username}</p>
+              <p>{username}</p>
               <p className="text-slate-400 truncate text-sm">{email}</p>
             </div>
           </div>
