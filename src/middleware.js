@@ -2,10 +2,10 @@ import { NextResponse } from "next/server";
 import { jwtVerify } from "jose";
 
 export async function middleware(req) {
-  const tokenObj = req.cookies.get("token");
-  const token = tokenObj?.value;
+  const token = req.cookies.get("token")?.value;
 
   console.log("All cookies in middleware:", req.cookies);
+  console.log("Request headers:", req.headers);
   console.log("Token from middleware:", token);
 
   let isAdmin = false;
