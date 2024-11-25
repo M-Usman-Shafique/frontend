@@ -35,7 +35,7 @@ export default function page() {
         <h1 className="text-lg font-bold">E-store</h1>
       </Link>
       <div className="flex items-center gap-5">
-        {isAdmin && (
+        {!isAdmin && (
           <>
             <Link href="/favorites" className="relative flex items-center">
               <MdFavoriteBorder className="w-[28px] h-[28px]" />
