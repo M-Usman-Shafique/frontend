@@ -2,7 +2,6 @@
 import { useDispatch } from "react-redux";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
-// import Cookies from "js-cookie";
 import { clearUser } from "../redux/slices/userSlice";
 import { api } from "@/utils/api";
 
@@ -17,9 +16,7 @@ export const useLogout = () => {
   const { mutate } = useMutation({
     mutationFn: logoutUser,
     onSuccess: (data) => {
-      // Cookies.set("token", "", { expires: 0 });
       dispatch(clearUser());
-      // Cookies.remove("token");
       toast.success(data.message);
     },
     onError: (error) => {

@@ -1,14 +1,15 @@
 // src/app/dashboard/page.jsx
 "use client";
-import { useSelector } from "react-redux";
 import { useQuery } from "@tanstack/react-query";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Loading } from "../../components/Loading";
 import Header from "@/sections/Header";
 import Stats from "@/sections/Stats";
 import Profile from "@/sections/Profile";
 import Orders from "@/sections/Orders";
 import { api } from "@/utils/api";
+import { redirect } from "next/navigation";
+import { useAuth } from "@/hooks/useAuth";
 
 const getOrders = async (userId, role) => {
   const endpoint = role === "ADMIN" ? "/api/orders" : `/api/orders/${userId}`;
@@ -17,9 +18,16 @@ const getOrders = async (userId, role) => {
 };
 
 export default function Dashboard() {
-  const user = useSelector((state) => state.user.user);
+  const { userId, username, email, role, avatar, isAuthentic } = useAuth();
+  const [loading, setLoading] = useState(true);
 
-  const { userId, role } = user || {};
+  useEffect(() => {
+    if (!isAuthentic) {
+      redirect("/login");
+    } else {
+      setLoading(false);
+    }
+  }, [isAuthentic]);
 
   const {
     data: orders,
@@ -32,6 +40,7 @@ export default function Dashboard() {
     enabled: !!role && (role === "ADMIN" || !!userId),
   });
 
+  if (loading) return null;
   if (isLoading) return <Loading />;
   if (isError) return <p>Error: {error.message || "Failed to fetch orders"}</p>;
 
@@ -41,8 +50,8 @@ export default function Dashboard() {
         <Header />
         <Stats orders={orders} />
         <div className="grid grid-cols-3 gap-4">
-          <Profile user={user} />
-          <Orders orders={orders} isAdmin={user.role === "ADMIN"}/>
+          <Profile user={(userId, username, email, avatar)} />
+          <Orders orders={orders} isAdmin={isAdmin} />
         </div>
       </div>
     </div>

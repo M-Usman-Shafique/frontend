@@ -8,19 +8,33 @@ import { useFavorite } from "@/hooks/useFavorite";
 import { useCart } from "@/hooks/useCart";
 import { CustomModal } from "@/components/CustomModal";
 import { useForm } from "react-hook-form";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiAlertTriangle } from "react-icons/fi";
+import { redirect } from "next/navigation";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function Favorites() {
+  const { isAdmin } = useAuth();
+  const [loading, setLoading] = useState(true);
   const { register, watch } = useForm();
   const searchQuery = watch("search")?.toLowerCase() || "";
   const [isOpen, setIsOpen] = useState(false);
   const { handleAddToCart, handleRemoveFromCart, isInCart } = useCart();
   const { favorites, removeFavorite, clearAllFavorites } = useFavorite();
 
+  useEffect(() => {
+    if (isAdmin) {
+      redirect("/");
+    } else {
+      setLoading(false);
+    }
+  }, [isAdmin]);
+
   const filteredFavorites = favorites.filter((product) =>
     product.title.toLowerCase().includes(searchQuery)
   );
+
+  if (loading) return null;
 
   return (
     <div className="min-h-screen pt-3 px-8">

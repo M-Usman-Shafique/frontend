@@ -1,26 +1,31 @@
 import { NextResponse } from "next/server";
-import { jwtVerify } from "jose";
+// import { jwtVerify } from "jose";
+import { useAuth } from "./hooks/useAuth";
 
 export async function middleware(req, res) {
-  const token = req.cookies.get("token");
+  // const token = req.cookies.get("token");
 
-  console.log("All cookies in middleware:", req.cookies);
-  console.log("Token from middleware:", token);
+  const { isAdmin, isCustomer, isAuthentic } = useAuth();
 
-  let isAdmin = false;
-  let isCustomer = false;
+  console.log("isAdmin:", isAdmin);
 
-  if (token) {
-    const secret = new TextEncoder().encode(process.env.JWT_SECRET);
-    try {
-      const { payload } = await jwtVerify(token, secret);
+  // console.log("All cookies in middleware:", req.cookies);
+  // console.log("Token from middleware:", token);
 
-      isAdmin = payload?.role === "ADMIN";
-      isCustomer = payload?.role === "CUSTOMER";
-    } catch (error) {
-      return NextResponse.redirect(new URL("/login", req.url));
-    }
-  }
+  // let isAdmin = false;
+  // let isCustomer = false;
+
+  // if (token) {
+  //   const secret = new TextEncoder().encode(process.env.JWT_SECRET);
+  //   try {
+  //     const { payload } = await jwtVerify(token, secret);
+
+  //     isAdmin = payload?.role === "ADMIN";
+  //     isCustomer = payload?.role === "CUSTOMER";
+  //   } catch (error) {
+  //     return NextResponse.redirect(new URL("/login", req.url));
+  //   }
+  // }
 
   if (
     (req.nextUrl.pathname === "/login" ||

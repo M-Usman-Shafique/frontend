@@ -6,12 +6,12 @@ import {
   removeFromFavorites,
   clearFavorites,
 } from "../utils/api";
-import { useSelector } from "react-redux";
 import { toast } from "sonner";
+import { useAuth } from "./useAuth";
 
 export const useFavorite = () => {
   const queryClient = useQueryClient();
-  const user = useSelector((state) => state.user.user);
+  const { user } = useAuth();
 
   const {
     data: favorites = [],

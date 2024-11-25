@@ -4,9 +4,9 @@ import { HiOutlineShoppingCart } from "react-icons/hi2";
 import { LuEye } from "react-icons/lu";
 import { MdFavoriteBorder } from "react-icons/md";
 import { useFavorite } from "@/hooks/useFavorite";
-import { useSelector } from "react-redux";
 import { toast } from "sonner";
 import React, { useMemo, useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
 
 const FavoriteButton = React.memo(({ isFavorite, onClick }) => (
   <button
@@ -23,7 +23,7 @@ export default function Products({
   removeFromCart,
   checkCart,
 }) {
-  const user = useSelector((state) => state.user.user);
+  const { user } = useAuth();
   const { favorites, addFavorite, removeFavorite } = useFavorite();
 
   const favoriteIds = useMemo(

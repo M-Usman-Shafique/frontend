@@ -5,16 +5,16 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Navbar from "@/sections/Navbar";
 import Leftbar from "@/sections/Leftbar";
 import { loadUser } from "../redux/slices/userSlice";
-import { useSelector, useDispatch } from "react-redux";
+import { useDispatch } from "react-redux";
 import { Toaster } from "sonner";
 import { usePathname } from "next/navigation";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function QueryProvider({ children }) {
   const pathname = usePathname();
   const dispatch = useDispatch();
-  const user = useSelector((state) => state.user.user);
+  const {isAdmin} = useAuth();
   const isDashboard = pathname === "/dashboard";
-  const isAdmin = user?.role === "ADMIN";
 
   const [queryClient] = useState(
     () =>
