@@ -10,6 +10,7 @@ import { BsStack } from "react-icons/bs";
 import { MdFavoriteBorder } from "react-icons/md";
 import { useFavorite } from "@/hooks/useFavorite";
 import { useAuth } from "@/hooks/useAuth";
+import { toast } from "sonner";
 
 export default function page() {
   const [totalCartItemCount, setTotalCartItemCount] = useState(0);
@@ -37,7 +38,19 @@ export default function page() {
       <div className="flex items-center gap-5">
         {!isAdmin && (
           <>
-            <Link href="/favorites" className="relative flex items-center">
+            <Link
+              href={isAuthentic ? "/favorites" : "#"}
+              onClick={(e) => {
+                if (!isAuthentic) {
+                  e.preventDefault();
+                  toast.message("You are not logged in.", {
+                    description:
+                      "Please log in to see collection of your favorite products.",
+                  });
+                }
+              }}
+              className="relative flex items-center"
+            >
               <MdFavoriteBorder className="w-[28px] h-[28px]" />
               {totalFavoriteItems >= 0 && (
                 <span className="absolute -top-1 -right-1 bg-red-600 text-xs rounded-full w-4 h-4 flex items-center justify-center text-white">

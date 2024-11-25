@@ -7,15 +7,12 @@ import Image from "next/image";
 import { useAuth } from "@/hooks/useAuth";
 
 export default function AvatarMenu() {
-  const { user } = useAuth();
+  const { username, email, avatar } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
   const { logout } = useLogout();
 
-  const avatar =
-    user?.avatar && user.avatar?.url.trim() !== ""
-      ? user.avatar.url
-      : "/user.svg";
+  avatar = avatar?.url?.trim() !== "" ? avatar.url : "/user.svg";
 
   useEffect(() => {
     document.addEventListener("mousedown", handleClickOutside);
@@ -38,7 +35,7 @@ export default function AvatarMenu() {
       >
         <Image
           src={avatar}
-          alt={user.username || "User Avatar"}
+          alt={username || "User Avatar"}
           width={200}
           height={200}
           className="object-cover"
@@ -54,7 +51,7 @@ export default function AvatarMenu() {
             <div className="avatar w-12 h-12 rounded-full overflow-hidden border border-gray-500 cursor-pointer">
               <Image
                 src={avatar}
-                alt={user.username || "User Avatar"}
+                alt={username || "User Avatar"}
                 width={200}
                 height={200}
                 className="object-cover"
@@ -62,7 +59,7 @@ export default function AvatarMenu() {
             </div>
             <div>
               <p>{user?.username}</p>
-              <p className="text-slate-400 truncate text-sm">{user?.email}</p>
+              <p className="text-slate-400 truncate text-sm">{email}</p>
             </div>
           </div>
 

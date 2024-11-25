@@ -14,7 +14,7 @@ import { redirect } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
 
 export default function Favorites() {
-  const { isAdmin } = useAuth();
+  const { isCustomer } = useAuth();
   const [loading, setLoading] = useState(true);
   const { register, watch } = useForm();
   const searchQuery = watch("search")?.toLowerCase() || "";
@@ -23,12 +23,12 @@ export default function Favorites() {
   const { favorites, removeFavorite, clearAllFavorites } = useFavorite();
 
   useEffect(() => {
-    if (isAdmin) {
+    if (!isCustomer) {
       redirect("/");
     } else {
       setLoading(false);
     }
-  }, [isAdmin]);
+  }, [isCustomer]);
 
   const filteredFavorites = favorites.filter((product) =>
     product.title.toLowerCase().includes(searchQuery)

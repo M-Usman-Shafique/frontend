@@ -23,7 +23,7 @@ export default function Products({
   removeFromCart,
   checkCart,
 }) {
-  const { user } = useAuth();
+  const { isAuthentic } = useAuth();
   const { favorites, addFavorite, removeFavorite } = useFavorite();
 
   const favoriteIds = useMemo(
@@ -40,7 +40,7 @@ export default function Products({
   }, [favoriteIds, optimisticFavorites]);
 
   const handleFavoriteClick = (product) => {
-    if (!user) {
+    if (!isAuthentic) {
       toast.message("You are not logged in.", {
         description: "Please log in to add favorites.",
       });
