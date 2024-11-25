@@ -4,16 +4,18 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useLogout } from "../hooks/useLogout";
 import Image from "next/image";
-import { useAuth } from "@/hooks/useAuth";
+import { useSelector } from "react-redux";
 
 export default function AvatarMenu() {
-  const { username, email, avatar } = useAuth();
+  const user = useSelector((state) => state.user.user);
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
   const { logout } = useLogout();
 
-  const avt = avatar?.url?.trim() !== "" ? avatar.url : "/user.jpg";
-  console.log("avt:", avt);
+  const avatar =
+    user?.avatar && user.avatar?.url?.trim() !== ""
+      ? user.avatar.url
+      : "/user.jpg";
 
   useEffect(() => {
     document.addEventListener("mousedown", handleClickOutside);
@@ -35,8 +37,8 @@ export default function AvatarMenu() {
         className="avatar w-8 h-8 rounded-full overflow-hidden hover:bg-gray-600 cursor-pointer"
       >
         <Image
-          src={avt}
-          alt={username || "User Avatar"}
+          src={avatar}
+          alt={user?.username || "User Avatar"}
           width={200}
           height={200}
           className="object-cover"
@@ -51,16 +53,16 @@ export default function AvatarMenu() {
           <div className="flex items-center gap-2 p-4 border-b border-gray-700/90">
             <div className="avatar w-12 h-12 rounded-full overflow-hidden border border-gray-500 cursor-pointer">
               <Image
-                src={avt}
-                alt={username || "User Avatar"}
+                src={avatar}
+                alt={user?.username || "User Avatar"}
                 width={200}
                 height={200}
                 className="object-cover"
               />
             </div>
             <div>
-              <p>{username}</p>
-              <p className="text-slate-400 truncate text-sm">{email}</p>
+              <p>{user?.username}</p>
+              <p className="text-slate-400 truncate text-sm">{user?.email}</p>
             </div>
           </div>
 
