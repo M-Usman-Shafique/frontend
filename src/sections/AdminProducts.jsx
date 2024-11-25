@@ -29,10 +29,10 @@ export default function Products({ filteredProducts }) {
                 <div className="flex items-center justify-between mt-2 text-sm">
                   <p className="font-semibold text-gray-400">Status:</p>
                   <p
-                    className={`${
+                    className={`text-white text-sm rounded-full p-1${
                       product.status === "Hidden"
-                        ? "text-yellow-400"
-                        : "text-red-500"
+                        ? "bg-green-400"
+                        : "bg-red-500"
                     }`}
                   >
                     {product.status}

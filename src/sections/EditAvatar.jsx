@@ -50,6 +50,7 @@ export default function EditAvatar({ userId, username, currentAvatar }) {
   const { mutate: mutateAvatar, isLoading: isUpdatingAvatar } = useMutation({
     mutationFn: updateAvatar,
     onSuccess: (res) => {
+      console.log(res?.user?.avatar);
       dispatch(setAvatar({ avatar: res?.user?.avatar.url }));
       toast.success("Avatar updated successfully");
     },
