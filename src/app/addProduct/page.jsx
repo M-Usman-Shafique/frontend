@@ -334,7 +334,6 @@ export default function AddProduct() {
           <MdOutlineDone className="text-xl" />
           {isLoading ? "Adding..." : "Add Product"}
         </button>
-        {/* <DevTool control={control} /> */}
       </form>
     </div>
   );
