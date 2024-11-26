@@ -35,8 +35,7 @@ export default function QueryProvider({ children }) {
   return (
     <QueryClientProvider client={queryClient}>
       <Toaster position="bottom-right" closeButton />
-      {/* {!isAdmin && !isDashboard && <Navbar />} */}
-      {!isAdmin && <Navbar />}
+      {!isAdmin && !isDashboard && <Navbar />}
       {isAdmin && !isDashboard && <Leftbar />}
       <main
         className={

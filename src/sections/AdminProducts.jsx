@@ -1,5 +1,6 @@
 // src/sections/AdminProducts.jsx
 import Link from "next/link";
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 
 export default function Products({ filteredProducts }) {
   return (
@@ -26,15 +27,20 @@ export default function Products({ filteredProducts }) {
                     ${product.price.toFixed(2)}
                   </p>
                 </div>
-                <div className="flex items-center justify-end mt-2 text-sm">
+                <div className="mt-3 flex justify-end">
                   <p
-                    className={`badge rounded-full px-1.5 text-[10px] shadow-2xl ${
+                    className={`inline-flex items-center gap-1 px-2 py-1 text-[10px] font-semibold rounded-full ${
                       product.status === "Hidden"
-                        ? "bg-yellow-900/40 text-yellow-400 border border-white/10"
-                        : "bg-blue-900/40 text-blue-400 border border-white/10"
+                        ? "bg-red-800/50 text-red-300 border border-red-600"
+                        : "bg-blue-800/50 text-blue-300 border border-blue-700"
                     }`}
                   >
-                    {product.status}
+                    {product.status === "Hidden" ? (
+                      <AiOutlineEyeInvisible className="text-red-300 text-[16px]" />
+                    ) : (
+                      <AiOutlineEye className="text-blue-400 text-[16px]" />
+                    )}
+                    <span>{product.status}</span>
                   </p>
                 </div>
               </div>
