@@ -26,13 +26,12 @@ export default function Products({ filteredProducts }) {
                     ${product.price.toFixed(2)}
                   </p>
                 </div>
-                <div className="flex items-center justify-between mt-2 text-sm">
-                  <p className="font-semibold text-gray-400">Status:</p>
+                <div className="flex items-center justify-end mt-2 text-sm">
                   <p
-                    className={`text-white text-sm rounded-full p-1${
+                    className={`badge rounded-full px-1.5 text-[10px] shadow-2xl ${
                       product.status === "Hidden"
-                        ? "bg-green-400"
-                        : "bg-red-500"
+                        ? "bg-yellow-900/40 text-yellow-400 border border-white/10"
+                        : "bg-blue-900/40 text-blue-400 border border-white/10"
                     }`}
                   >
                     {product.status}

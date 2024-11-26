@@ -84,58 +84,45 @@ export default function Login() {
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center">
-      <div className="w-full max-w-md bg-[#161b22] p-6 rounded-lg border border-gray-800 shadow-md">
+      <div className="w-full max-w-md p-6 rounded-lg shadow-xl bg-white/5 border border-white/10">
         <h1 className="text-2xl font-bold text-gray-300 mb-6 text-center">
           Login
         </h1>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="block text-gray-400 font-semibold mb-1">
-              Email
-            </label>
+            <label className="auth-labels">Email</label>
             <input
               type="email"
               {...register("email")}
-              className="w-full bg-[#0D1117] text-gray-200 border border-gray-700 rounded-lg py-2 px-3 placeholder-gray-500 focus:outline-none focus:border-gray-500"
+              className="auth-inputs"
               placeholder="Enter your email"
             />
             {errors.email && (
-              <p className="text-sm text-red-500 mt-1">
-                {errors.email.message}
-              </p>
+              <p className="auth-errors">{errors.email.message}</p>
             )}
           </div>
 
           <div>
-            <label className="block text-gray-400 font-semibold mb-1">
-              Password
-            </label>
+            <label className="auth-labels">Password</label>
             <input
               type="password"
               {...register("password")}
-              className="w-full bg-[#0D1117] text-gray-200 border border-gray-700 rounded-lg py-2 px-3 placeholder-gray-500 focus:outline-none focus:border-gray-500"
+              className="auth-inputs"
               placeholder="Enter your password"
             />
             {errors.password && (
-              <p className="text-sm text-red-500 mt-1">
-                {errors.password.message}
-              </p>
+              <p className="auth-errors">{errors.password.message}</p>
             )}
           </div>
           <div>
-            <label className="block text-gray-400 font-semibold mb-1">
-              Select Role
-            </label>
-            <select
-              {...register("role")}
-              className="w-full bg-[#0D1117] text-gray-200 border border-gray-700 rounded-lg py-2 px-3 focus:outline-none focus:border-gray-500"
-            >
+            <label className="auth-labels">Select Role</label>
+            <select {...register("role")} className="auth-inputs">
               <option value="CUSTOMER">Customer</option>
               <option value="ADMIN">Admin</option>
             </select>
             {errors.role && (
-              <p className="text-sm text-red-500 mt-1">{errors.role.message}</p>
+              <p className="auth-errors">{errors.role.message}</p>
             )}
           </div>
 
