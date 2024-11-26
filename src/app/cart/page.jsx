@@ -60,7 +60,7 @@ export default function Cart() {
   if (loading) return null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-slate-700 to-gray-900">
+    <div className="min-h-screen">
       <div className="mx-auto px-4 ml-5 py-8">
         {cartItems.length === 0 ? (
           <div className="min-h-[90vh] flex flex-col items-center justify-center gap-12 rounded-2xl p-8">
@@ -191,14 +191,14 @@ export default function Cart() {
                   Continue Shopping
                 </button>
                 <button
-                  className="w-full text-center bg-red-500 text-white px-4 py-3 rounded-lg font-semibold hover:bg-red-500/90 active:opacity-70"
+                  className="w-full text-center bg-red-700 text-white px-4 py-3 rounded-lg font-semibold hover:bg-red-600 active:opacity-70"
                   onClick={handleClearCart}
                 >
                   Clear Cart
                 </button>
                 <button
                   onClick={handleCheckout}
-                  className="w-full text-center bg-blue-600 text-white px-4 py-3 rounded-lg font-semibold hover:bg-blue-600/90 active:opacity-70"
+                  className="w-full text-center bg-blue-800 text-white px-4 py-3 rounded-lg font-semibold hover:bg-blue-700 active:opacity-70"
                 >
                   Checkout
                 </button>
