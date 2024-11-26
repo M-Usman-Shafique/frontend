@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { api } from "@/utils/api";
 import { useAuth } from "@/hooks/useAuth";
 import { useEffect, useState } from "react";
+import Cookies from "js-cookie";
 
 const schema = z.object({
   role: z.enum(["CUSTOMER", "ADMIN"], { required_error: "Role is required" }),
@@ -59,6 +60,9 @@ export default function Login() {
     mutationFn: loginUser,
     onSuccess: (res) => {
       // console.log(res);
+      if (process.env.NODE_ENV === "development") {
+        Cookies.set("token", res.token);
+      }
       dispatch(
         setUser({
           user: res.user,

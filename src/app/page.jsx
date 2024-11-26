@@ -131,8 +131,8 @@ export default function Home() {
     );
 
   return (
-    <div className="min-h-screen px-8 pt-[0.1px]">
-      <div className="w-full mt-2 rounded-md flex items-center gap-3 mb-4 flex-nowrap">
+    <div className={`min-h-screen pt-[0.1px] ${isAdmin ? "pl-12 pr-6" : "px-8"}`}>
+      <div className="w-full mt-2 rounded-md flex items-center gap-3 mb-4 flex-nowrap ">
         <input
           type="text"
           name="search"
