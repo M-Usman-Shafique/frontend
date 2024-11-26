@@ -54,6 +54,7 @@ export default function Product() {
   const { handleAddToCart, handleRemoveFromCart, isInCart } = useCart();
   const [isOpen, setIsOpen] = useState(false);
   const user = useSelector((state) => state.user.user);
+  const isAdmin = user?.role === "ADMIN";
   const [editMode, setEditMode] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
   const params = useParams();
@@ -77,6 +78,7 @@ export default function Product() {
   });
 
   const { favorites, addFavorite, removeFavorite } = useFavorite();
+
   const favoriteIds = useMemo(
     () => new Set(favorites.map((fav) => fav._id)),
     [favorites]
@@ -150,7 +152,7 @@ export default function Product() {
           isUpdating={isUpdating}
         />
       ) : (
-        <div className="flex justify-center pt-14">
+        <div className={`flex justify-center ${isAdmin ? "pt-14" : "pt-4"}`}>
           <div className="product-card flex rounded-lg shadow-xl overflow-hidden bg-[#0D1117] border border-gray-800 max-w-2xl w-full">
             {/* Left section */}
             <div className="img-box flex flex-col gap-2 p-4">

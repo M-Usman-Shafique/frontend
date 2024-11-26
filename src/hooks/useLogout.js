@@ -4,6 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { clearUser } from "../redux/slices/userSlice";
 import { api } from "@/utils/api";
+import Cookies from "js-cookie";
 
 const logoutUser = async () => {
   const response = await api.post(`/api/auth/logout`);
@@ -17,6 +18,10 @@ export const useLogout = () => {
     mutationFn: logoutUser,
     onSuccess: (data) => {
       dispatch(clearUser());
+      if (process.env.NODE_ENV === "development") {
+        Cookies.set("token", "", { expires: 0 });
+        Cookies.remove("token");
+      }
       toast.success(data.message);
     },
     onError: (error) => {

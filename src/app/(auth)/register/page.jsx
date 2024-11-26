@@ -12,6 +12,7 @@ import { api } from "@/utils/api";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { redirect } from "next/navigation";
+import Cookies from "js-cookie";
 
 const schema = z.object({
   username: z.string().trim().min(3, "At least 3 characters required"),
@@ -60,6 +61,9 @@ export default function Register() {
     mutationFn: registerUser,
     onSuccess: (res) => {
       // console.log(res);
+      if (process.env.NODE_ENV === "development") {
+        Cookies.set("token", res.token);
+      }
       dispatch(setUser({ user: res.user }));
       toast.success(res.message);
     },
