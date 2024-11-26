@@ -11,8 +11,10 @@ import { toast } from "sonner";
 import { CustomModal } from "../../../components/CustomModal";
 import { FiAlertTriangle } from "react-icons/fi";
 import { api } from "@/utils/api";
-import { useAuth } from "@/hooks/useAuth";
 import { Loading } from "@/components/Loading";
+import { useSelector } from "react-redux";
+import { useFavorite } from "@/hooks/useFavorite";
+import { isFavoriteHelper, handleFavoriteClick } from "@/utils/favorites";
 
 const fetchProductById = async (id) => {
   const response = await api.get(`/api/products/${id}`);
@@ -49,7 +51,7 @@ const deleteProduct = async (id) => {
 export default function Product() {
   const { handleAddToCart, handleRemoveFromCart, isInCart } = useCart();
   const [isOpen, setIsOpen] = useState(false);
-  const {user, isAdmin } = useAuth();
+  const user = useSelector((state) => state.user.user);
   const [editMode, setEditMode] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
   const params = useParams();
@@ -71,6 +73,29 @@ export default function Product() {
     queryFn: () => fetchProductById(id),
     enabled: !!id,
   });
+
+  const { favorites, addFavorite, removeFavorite } = useFavorite();
+  const favoriteIds = useMemo(
+    () => new Set(favorites.map((fav) => fav._id)),
+    [favorites]
+  );
+  const [optimisticFavorites, setOptimisticFavorites] = useState(new Set());
+
+  const isFavorite = useMemo(
+    () => isFavoriteHelper(favoriteIds, optimisticFavorites),
+    [favoriteIds, optimisticFavorites]
+  );
+
+  const handleFavorite = () =>
+    handleFavoriteClick({
+      product,
+      user,
+      favoriteIds,
+      setOptimisticFavorites,
+      addFavorite,
+      removeFavorite,
+      toast,
+    });
 
   const { mutate, isLoading: isUpdating } = useMutation({
     mutationFn: updateProduct,
@@ -169,7 +194,7 @@ export default function Product() {
                   {product.categoryName}
                 </p>
               </div>
-              {isAdmin ? (
+              {user?.role === "ADMIN" ? (
                 <div className="flex justify-end items-center gap-1 mt-3">
                   <button
                     onClick={() => setEditMode(true)}
@@ -185,7 +210,20 @@ export default function Product() {
                   </button>
                 </div>
               ) : (
-                <div className="w-full mt-3">
+                <div className="flex items-center justify-between gap-4 mt-3">
+                  <button
+                    onClick={handleFavorite}
+                    className={`flex flex-1 items-center justify-center gap-1 p-2 rounded bg-white/5 border border-white/10 font-semibold text-sm ${
+                      isFavorite(product._id)
+                        ? "text-red-500"
+                        : "text-gray-400 hover:text-gray-300"
+                    }`}
+                  >
+                    <MdFavoriteBorder className="text-xl" />
+                    {isFavorite(product._id)
+                      ? "REMOVE FROM FAVORITES"
+                      : "ADD TO FAVORITES"}
+                  </button>
                   {isInCart(product._id) ? (
                     <button
                       className="flex text-sm font-semibold items-center justify-center rounded gap-2 p-2 bg-[#262C36] border border-gray-700 text-red-600 hover:text-red-500"

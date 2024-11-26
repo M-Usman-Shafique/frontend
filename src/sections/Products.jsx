@@ -6,7 +6,8 @@ import { MdFavoriteBorder } from "react-icons/md";
 import { useFavorite } from "@/hooks/useFavorite";
 import { toast } from "sonner";
 import React, { useMemo, useState } from "react";
-import { useAuth } from "@/hooks/useAuth";
+import { isFavoriteHelper, handleFavoriteClick } from "@/utils/favorites";
+import { useSelector } from "react-redux";
 
 const FavoriteButton = React.memo(({ isFavorite, onClick }) => (
   <button
@@ -23,7 +24,7 @@ export default function Products({
   removeFromCart,
   checkCart,
 }) {
-  const { isAuthentic } = useAuth();
+  const user = useSelector((state) => state.user.user);
   const { favorites, addFavorite, removeFavorite } = useFavorite();
 
   const favoriteIds = useMemo(
@@ -34,36 +35,10 @@ export default function Products({
   const [optimisticFavorites, setOptimisticFavorites] = useState(new Set());
 
   // Combine server favorites and optimistic favorites
-  const isFavorite = useMemo(() => {
-    const combinedFavorites = new Set([...favoriteIds, ...optimisticFavorites]);
-    return (productId) => combinedFavorites.has(productId);
-  }, [favoriteIds, optimisticFavorites]);
-
-  const handleFavoriteClick = (product) => {
-    if (!isAuthentic) {
-      toast.message("You are not logged in.", {
-        description: "Please log in to add favorites.",
-      });
-      return;
-    }
-
-    const isFav = favoriteIds.has(product._id);
-    if (isFav) {
-      setOptimisticFavorites((prev) => {
-        const updated = new Set(prev);
-        updated.delete(product._id);
-        return updated;
-      });
-      removeFavorite(product._id);
-    } else {
-      setOptimisticFavorites((prev) => {
-        const updated = new Set(prev);
-        updated.add(product._id);
-        return updated;
-      });
-      addFavorite(product);
-    }
-  };
+  const isFavorite = useMemo(
+    () => isFavoriteHelper(favoriteIds, optimisticFavorites),
+    [favoriteIds, optimisticFavorites]
+  );
 
   return (
     <div className="container mx-auto grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
@@ -91,7 +66,17 @@ export default function Products({
                 <div className="w-full flex mb-2 px-3 gap-1">
                   <FavoriteButton
                     isFavorite={isFavorite(product._id)}
-                    onClick={() => handleFavoriteClick(product)}
+                    onClick={() =>
+                      handleFavoriteClick({
+                        product,
+                        user,
+                        favoriteIds,
+                        setOptimisticFavorites,
+                        addFavorite,
+                        removeFavorite,
+                        toast,
+                      })
+                    }
                   />
                   {checkCart(product._id) ? (
                     <button
