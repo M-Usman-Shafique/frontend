@@ -84,7 +84,7 @@ export default function Login() {
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center">
-      <div className="w-full max-w-md p-6 rounded-lg shadow-xl bg-white/5 border border-white/10">
+      <div className="w-full max-w-md p-6 rounded-xl shadow-xl bg-white/5 border border-white/10">
         <h1 className="text-2xl font-bold text-gray-300 mb-6 text-center">
           Login
         </h1>

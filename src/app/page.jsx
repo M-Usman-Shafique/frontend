@@ -13,6 +13,7 @@ import { Loading } from "../components/Loading";
 import { api } from "@/utils/api";
 import { useInView } from "react-intersection-observer";
 import { useAuth } from "@/hooks/useAuth";
+import { TbFaceIdError } from "react-icons/tb";
 
 const fetchProducts = async ({ pageParam, categoryId }, isAdmin) => {
   const url = isAdmin
@@ -122,7 +123,12 @@ export default function Home() {
 
   if (isLoadingProducts || isLoadingCategories) return <Loading />;
   if (errorProducts || errorCategories)
-    return <div>Failed to load products.</div>;
+    return (
+      <div className="min-h-[85vh] flex flex-col gap-2 items-center justify-center text-gray-500">
+        <TbFaceIdError className="text-8xl" />
+        Failed to load products
+      </div>
+    );
 
   return (
     <div className="min-h-screen px-8 pt-[0.1px]">

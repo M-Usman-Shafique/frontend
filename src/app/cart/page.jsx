@@ -61,9 +61,9 @@ export default function Cart() {
 
   return (
     <div className="min-h-screen">
-      <div className="mx-auto px-4 ml-5 py-8">
+      <div>
         {cartItems.length === 0 ? (
-          <div className="min-h-[90vh] flex flex-col items-center justify-center gap-12 rounded-2xl p-8">
+          <div className="min-h-screen flex flex-col items-center justify-center gap-12">
             <img
               src={"/empti.png"}
               alt="Empty Cart"
@@ -73,16 +73,13 @@ export default function Cart() {
               <h2 className="text-xl md:text-2xl font-bold text-white/80">
                 Cart is empty 🥺
               </h2>
-              <Link
-                href="/"
-                className="text-blue-400 hover:text-blue-300 transition-colors"
-              >
-                Go back to Products
+              <Link href="/" className="text-blue-400 hover:underline">
+                {/* Continue Shopping */}
               </Link>
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 p-6">
             {/* Item's Table */}
             <div className="lg:col-span-2">
               {/* <h2 className="text-2xl font-semibold mb-4 text-center md:text-left text-white/90">
@@ -158,7 +155,7 @@ export default function Cart() {
             </div>
 
             {/* Order Summary */}
-            <div className="backdrop-blur-md bg-white/10 border border-white/20 rounded-lg shadow-xl p-6">
+            <div className="fixed top-18 right-6 max-w-sm backdrop-blur-md bg-white/10 border border-white/20 rounded-lg shadow-xl p-6 pb-12">
               <h2 className="text-2xl font-semibold mb-6 text-center md:text-left text-white/90">
                 Order Summary
               </h2>

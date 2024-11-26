@@ -2,14 +2,15 @@
 "use client";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import EditProduct from "../../../sections/EditProduct";
 import { useCart } from "../../../hooks/useCart";
-import { IoSettingsOutline } from "react-icons/io5";
-import { HiOutlineTrash, HiOutlineShoppingCart } from "react-icons/hi2";
 import { toast } from "sonner";
 import { CustomModal } from "../../../components/CustomModal";
+import { HiOutlineTrash, HiOutlineShoppingCart } from "react-icons/hi2";
 import { FiAlertTriangle } from "react-icons/fi";
+import { MdFavoriteBorder } from "react-icons/md";
+import { IoSettingsOutline } from "react-icons/io5";
 import { api } from "@/utils/api";
 import { Loading } from "@/components/Loading";
 import { useSelector } from "react-redux";
@@ -226,7 +227,7 @@ export default function Product() {
                   </button>
                   {isInCart(product._id) ? (
                     <button
-                      className="flex text-sm font-semibold items-center justify-center rounded gap-2 p-2 bg-[#262C36] border border-gray-700 text-red-600 hover:text-red-500"
+                      className="flex flex-1 text-sm font-semibold items-center justify-center rounded gap-2 p-2 bg-white/5 border border-white/10 text-red-600 hover:text-red-500"
                       onClick={() =>
                         handleRemoveFromCart(product._id, product.title)
                       }
@@ -236,7 +237,7 @@ export default function Product() {
                   ) : (
                     <button
                       onClick={() => handleAddToCart(product)}
-                      className="flex text-sm font-semibold items-center justify-center rounded gap-1 p-2 bg-[#262C36] border border-gray-700 text-gray-400 hover:text-gray-300"
+                      className="flex flex-1 text-sm font-semibold items-center justify-center rounded gap-1 p-2 bg-white/5 border border-white/10 text-gray-400 hover:text-gray-300"
                     >
                       <HiOutlineShoppingCart className="text-xl" /> ADD TO CART
                     </button>
