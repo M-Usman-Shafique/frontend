@@ -79,16 +79,14 @@ export default function Register() {
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center">
-      <div className="w-full max-w-md p-6 rounded-lg shadow-xl bg-white/5 border border-white/10">
+      <div className="w-full max-w-md p-6 rounded-xl shadow-xl bg-white/5 border border-white/10">
         <h1 className="text-2xl font-bold text-gray-300 mb-6 text-center">
           Create New Account
         </h1>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="auth-labels">
-              Username
-            </label>
+            <label className="auth-labels">Username</label>
             <input
               type="text"
               {...register("username")}
@@ -96,16 +94,12 @@ export default function Register() {
               placeholder="Enter your username"
             />
             {errors.username && (
-              <p className="auth-errors">
-                {errors.username.message}
-              </p>
+              <p className="auth-errors">{errors.username.message}</p>
             )}
           </div>
 
           <div>
-            <label className="auth-labels">
-              Email
-            </label>
+            <label className="auth-labels">Email</label>
             <input
               type="email"
               {...register("email")}
@@ -113,16 +107,12 @@ export default function Register() {
               placeholder="Enter your email"
             />
             {errors.email && (
-              <p className="auth-errors">
-                {errors.email.message}
-              </p>
+              <p className="auth-errors">{errors.email.message}</p>
             )}
           </div>
 
           <div>
-            <label className="auth-labels">
-              Password
-            </label>
+            <label className="auth-labels">Password</label>
             <input
               type="password"
               {...register("password")}
@@ -130,9 +120,7 @@ export default function Register() {
               placeholder="Enter your password"
             />
             {errors.password && (
-              <p className="auth-errors">
-                {errors.password.message}
-              </p>
+              <p className="auth-errors">{errors.password.message}</p>
             )}
           </div>
 

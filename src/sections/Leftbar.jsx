@@ -21,7 +21,7 @@ export default function Lefbar() {
   return (
     <>
       <div className="hidden sm:block">
-        <div className="bg-[#0D1117] rounded-r border border-gray-800 border-l-0 fixed left-0 top-0 h-screen overflow-y-auto hide-scroll p-4 min-w-56">
+        <div className="bg-white/5 rounded-r border border-white/10 border-l-0 fixed left-0 top-0 h-screen overflow-y-auto hide-scroll p-4 min-w-56">
           <nav className="flex flex-col space-y-3 text-gray-300 text-sm h-full">
             <div className="flex flex-col items-center gap-1 mb-3">
               <div className="avatar w-16 h-16 rounded-full cursor-pointer">
@@ -40,8 +40,8 @@ export default function Lefbar() {
             </div>
             <Link
               href="/"
-              className={`flex items-center gap-2 px-2 py-2 rounded-sm ${
-                isActive("/") ? "bg-[#1f2733]" : "hover:bg-[#1f2733]"
+              className={`flex items-center gap-2 px-2 py-2 rounded ${
+                isActive("/") ? "bg-white/5" : "hover:bg-white/5"
               } group font-semibold`}
             >
               <GoHome
@@ -53,8 +53,10 @@ export default function Lefbar() {
             </Link>
             <Link
               href="/addProduct"
-              className={`flex items-center gap-2 px-2 py-2 rounded-sm ${
-                isActive("/addProduct") ? "bg-[#1f2733]" : "hover:bg-[#1f2733]"
+              className={`flex items-center gap-2 px-2 py-2 rounded ${
+                isActive("/addProduct")
+                  ? "bg-white/5"
+                  : "hover:bg-white/5"
               } group font-semibold`}
             >
               <MdOutlineLibraryAdd
@@ -66,8 +68,8 @@ export default function Lefbar() {
             </Link>
             <Link
               href="/dashboard"
-              className={`flex items-center gap-2 px-2 py-2 rounded-sm ${
-                isActive("/dashbord") ? "bg-[#1f2733]" : "hover:bg-[#1f2733]"
+              className={`flex items-center gap-2 px-2 py-2 rounded ${
+                isActive("/dashbord") ? "bg-white/5" : "hover:bg-white/5"
               } group font-semibold`}
             >
               <RxDashboard
@@ -80,7 +82,7 @@ export default function Lefbar() {
             <div className="flex-grow" />
             <button
               onClick={() => logout()}
-              className="flex items-center gap-2 font-semibold hover:text-red-600 px-2 py-2 rounded-sm"
+              className="flex items-center gap-2 font-semibold hover:text-red-600 px-2 py-2 rounded"
             >
               <LuLogOut className="text-xl" />
               Logout

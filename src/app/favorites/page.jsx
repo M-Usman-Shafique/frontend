@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import { FiAlertTriangle } from "react-icons/fi";
 import { redirect } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
+import { TbFaceIdError } from "react-icons/tb";
 
 export default function Favorites() {
   const { isCustomer } = useAuth();
@@ -109,7 +110,8 @@ export default function Favorites() {
             </div>
           ))
         ) : (
-          <div className="text-gray-400 text-center col-span-full">
+          <div className="text-gray-500 text-center col-span-full min-h-[70vh] flex flex-col items-center justify-center">
+            <TbFaceIdError className="text-8xl" />
             No favorites
           </div>
         )}
