@@ -16,6 +16,7 @@ import { Loading } from "@/components/Loading";
 import { useSelector } from "react-redux";
 import { useFavorite } from "@/hooks/useFavorite";
 import { isFavoriteHelper, handleFavoriteClick } from "@/utils/favorites";
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 
 const fetchProductById = async (id) => {
   const response = await api.get(`/api/products/${id}`);
@@ -197,6 +198,13 @@ export default function Product() {
               </div>
               {user?.role === "ADMIN" ? (
                 <div className="flex justify-end items-center gap-1 mt-3">
+                  <div className="p-2 bg-gray-700/50 rounded-lg">
+                    {product.status === "Hidden" ? (
+                      <AiOutlineEyeInvisible className="text-[20px] opacity-50" />
+                    ) : (
+                      <AiOutlineEye className="text-[20px] opacity-50" />
+                    )}
+                  </div>
                   <button
                     onClick={() => setEditMode(true)}
                     className="p-2 text-lg bg-gray-700/50 rounded-lg group"
