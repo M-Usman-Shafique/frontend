@@ -15,7 +15,7 @@ import { useEffect, useState } from "react";
 import Cookies from "js-cookie";
 
 const schema = z.object({
-  role: z.enum(["CUSTOMER", "ADMIN"], { required_error: "Role is required" }),
+  role: z.enum(["Customer", "Admin"], { required_error: "Role is required" }),
   email: z.string().email("Invalid email"),
   password: z.string().min(6, "At least 6 characters required"),
 });
@@ -45,7 +45,7 @@ export default function Login() {
     formState: { errors },
   } = useForm({
     resolver: zodResolver(schema),
-    defaultValues: { role: "CUSTOMER" },
+    defaultValues: { role: "Customer" },
   });
 
   useEffect(() => {
@@ -122,8 +122,8 @@ export default function Login() {
           <div>
             <label className="auth-labels">Select Role</label>
             <select {...register("role")} className="auth-inputs">
-              <option value="CUSTOMER">Customer</option>
-              <option value="ADMIN">Admin</option>
+              <option value="Customer">Customer</option>
+              <option value="Admin">Admin</option>
             </select>
             {errors.role && (
               <p className="auth-errors">{errors.role.message}</p>
