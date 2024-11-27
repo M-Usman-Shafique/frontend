@@ -95,11 +95,11 @@ export default function Lefbar() {
         <Link
           href="/"
           className={`flex flex-col items-center gap-2 px-2 py-2 group font-semibold text-xs
-            ${isActive("/") ? "text-indigo-700" : ""}`}
+            ${isActive("/") ? "text-indigo-600" : ""}`}
         >
           <GoHome
             className={`text-3xl ${
-              isActive("/") ? "text-indigo-700" : "group-hover:text-indigo-700"
+              isActive("/") ? "text-indigo-600" : "group-hover:text-indigo-600"
             }`}
           />
           Home
@@ -107,13 +107,13 @@ export default function Lefbar() {
         <Link
           href="/addProduct"
           className={`flex flex-col items-center gap-2 px-2 py-2 group font-semibold text-xs
-            ${isActive("/addProduct") ? "text-indigo-700" : ""}`}
+            ${isActive("/addProduct") ? "text-indigo-600" : ""}`}
         >
           <MdOutlineLibraryAdd
             className={`text-[28px] ${
               isActive("/addProduct")
-                ? "text-indigo-700"
-                : "group-hover:text-indigo-700"
+                ? "text-indigo-600"
+                : "group-hover:text-indigo-600"
             }`}
           />
           Add Product
@@ -121,13 +121,13 @@ export default function Lefbar() {
         <Link
           href="/dashboard"
           className={`flex flex-col items-center gap-2 px-2 pb-2 pt-3 group font-semibold text-xs
-            ${isActive("/dashboard") ? "text-indigo-700" : ""}`}
+            ${isActive("/dashboard") ? "text-indigo-600" : ""}`}
         >
           <RxDashboard
             className={`text-[26px] ${
               isActive("/dashboard")
-                ? "text-indigo-700"
-                : "group-hover:text-indigo-700"
+                ? "text-indigo-600"
+                : "group-hover:text-indigo-600"
             }`}
           />
           Dashboard
@@ -147,7 +147,7 @@ export default function Lefbar() {
           </div>
           <p className="text-xs font-semibold text-center">{username}</p>
           {dropdownOpen && (
-            <div className="fixed z-40 bottom-14 right-4 bg-gray-800 border border-gray-600 rounded-lg shadow-md mt-2 p-2 w-64">
+            <div className="fixed z-40 bottom-20 right-4 bg-gray-800 border border-gray-600 rounded-lg shadow-md mt-2 p-2 w-64">
               <div className="flex items-center gap-1 border-b border-gray-700/90 pb-4">
                 <div className="avatar rounded-full overflow-hidden">
                   <Image
@@ -159,7 +159,7 @@ export default function Lefbar() {
                   />
                 </div>
                 <div>
-                  <p className="font-semibold">{username}</p>
+                  <p className="font-semibold text-gray-300">{username}</p>
                   <p className="text-slate-400 truncate text-sm">{email}</p>
                 </div>
               </div>
