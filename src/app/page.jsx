@@ -132,7 +132,7 @@ export default function Home() {
 
   return (
     <div className={`min-h-screen pt-[0.1px] ${isAdmin ? "px-4" : "px-8"}`}>
-      <div className="w-full mt-2 rounded-md flex flex-col gap-3 md:gap-2 mb-4 md:flex-row md:items-center">
+      <div className="w-full mt-2 rounded-md flex flex-col gap-2 mb-4 md:flex-row md:items-center">
         <input
           type="text"
           name="search"
