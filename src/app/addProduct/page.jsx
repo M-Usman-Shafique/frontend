@@ -6,9 +6,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import Image from "next/image";
-import { MdOutlineLibraryAdd } from "react-icons/md";
+import { MdOutlineLibraryAdd, MdOutlineCloudDone } from "react-icons/md";
 import { IoMdCloseCircle } from "react-icons/io";
-import { MdOutlineDone } from "react-icons/md";
+import { IoCloudDoneOutline } from "react-icons/io5";
 import { toast } from "sonner";
 import { api } from "@/utils/api";
 import { redirect } from "next/navigation";
@@ -329,9 +329,9 @@ export default function AddProduct() {
         <button
           type="submit"
           disabled={!isDirty || isSubmitting || isLoading}
-          className="flex items-center gap-1 py-2 px-4 text-gray-400 font-semibold rounded-md bg-[#0D1117] border border-gray-800 hover:opacity-90 active:opacity-70"
+          className="flex items-center gap-2 py-2 px-4 text-gray-400 font-semibold rounded-md bg-[#0D1117] border border-gray-800 hover:opacity-90 active:opacity-70"
         >
-          <MdOutlineDone className="text-xl" />
+          <MdOutlineCloudDone className="text-2xl" />
           {isLoading ? "Adding..." : "Add Product"}
         </button>
       </form>

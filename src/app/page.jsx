@@ -131,39 +131,38 @@ export default function Home() {
     );
 
   return (
-    <div className={`min-h-screen pt-[0.1px] ${isAdmin ? "pl-12 pr-6" : "px-8"}`}>
-      <div className="w-full mt-2 rounded-md flex items-center gap-3 mb-4 flex-nowrap ">
+    <div className={`min-h-screen pt-[0.1px] ${isAdmin ? "px-4" : "px-8"}`}>
+      <div className="w-full mt-2 rounded-md flex flex-col gap-3 md:gap-2 mb-4 md:flex-row md:items-center">
         <input
           type="text"
           name="search"
           {...register("search")}
-          className="flex-1 bg-[#151B23] border border-gray-800 rounded py-1.5 pl-3 placeholder:text-gray-500 outline-none"
+          className="w-full bg-[#151B23] border border-gray-800 rounded py-1.5 pl-3 placeholder:text-gray-500 outline-none"
           placeholder="Search..."
         />
         <select
           name="categories"
           value={selectedCategory}
           onChange={(e) => setSelectedCategory(e.target.value)}
-          className="p-2 rounded outline-none bg-[#151B23] border border-gray-800 text-gray-400"
+          className="w-full p-2 rounded outline-none bg-[#151B23] border border-gray-800 text-gray-400 md:w-auto"
         >
           <option value="">All</option>
-          {categories?.data?.map((category) => {
-            return (
-              <option key={category._id} value={category._id}>
-                {category.name}
-              </option>
-            );
-          })}
+          {categories?.data?.map((category) => (
+            <option key={category._id} value={category._id}>
+              {category.name}
+            </option>
+          ))}
         </select>
         {isAdmin && (
           <button
             onClick={() => setIsOpen(true)}
-            className="bg-[#151B23] border border-gray-800 text-red-700 hover:text-red-600 rounded p-2 font-semibold"
+            className="w-full bg-[#151B23] border border-gray-800 text-red-700 hover:text-red-600 rounded p-2 font-semibold md:w-auto whitespace-nowrap"
           >
             Delete All
           </button>
         )}
       </div>
+
       {isAdmin ? (
         <AdminProducts filteredProducts={filteredProducts} />
       ) : (
