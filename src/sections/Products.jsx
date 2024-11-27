@@ -48,12 +48,12 @@ export default function Products({
             return (
               <div
                 key={product._id}
-                className="bg-[#151B23] border border-gray-800 shadow-xl rounded-lg overflow-hidden transition-transform transform hover:scale-100"
+                className="bg-[#151B23] border border-gray-800 shadow-xl rounded-lg overflow-hidden group"
               >
                 <img
                   src={product?.images[0]?.url}
                   alt={product.title}
-                  className="h-48 w-full object-cover"
+                  className="h-48 w-full object-cover transition-all duration-700 group-hover:scale-110"
                 />
                 <div className="p-4 flex justify-between items-center">
                   <h3 className="text-lg font-semibold text-gray-300">
