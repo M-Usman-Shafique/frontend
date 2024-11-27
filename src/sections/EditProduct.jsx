@@ -109,7 +109,7 @@ export default function EditProduct({
   };
 
   return (
-    <div className="flex-col max-w-full px-2 py-4 mt-6 mx-24 rounded-lg bg-white/5 border border-white/10">
+    <div className="flex-col max-w-full px-2 py-4 mt-6 mx-24 rounded-lg bg-white/10 border border-white/15">
       {/* <div className="flex items-center gap-1 text-3xl text-gray-300">
         <TbPhotoEdit />
         <h1 className="text-2xl font-bold">Edit Product</h1>
@@ -255,7 +255,7 @@ export default function EditProduct({
                 />
                 <label
                   htmlFor="radio2"
-                  className="radio-button__label font-semibold"
+                  className="radio-button__label font-bold"
                 >
                   <span className="radio-button__custom"></span>
                   Visible
@@ -309,10 +309,10 @@ export default function EditProduct({
             </div>
           )}
 
-          <div className="mb-2">
+          <div>
             <label
               htmlFor="file"
-              className="flex flex-col items-center justify-center border border-white/10 rounded-lg cursor-pointer"
+              className="flex flex-col items-center justify-center border border-white/10 rounded rounded-b-none border-b-0 cursor-pointer"
             >
               <div className="flex flex-col items-center justify-center pt-5 pb-6">
                 <Image
@@ -340,17 +340,17 @@ export default function EditProduct({
             )}
           </div>
 
-          <div className="flex justify-between items-center gap-2">
+          <div className="flex justify-between items-center">
             <button
               type="button"
               onClick={onCancel}
-              className="flex-1 border border-white/10 text-red-800 hover:text-red-700 font-semibold p-2 text-sm rounded-lg active:opacity-70"
+              className="flex-1 border border-white/10 text-red-800 hover:text-red-700 font-semibold p-2 text-sm rounded-bl-lg active:opacity-70 border-r-0"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="flex-1 border border-white/10 text-gray-400 hover:text-gray-300 font-semibold p-2 text-sm rounded-lg active:opacity-70"
+              className="flex-1 border border-white/10 text-gray-400 hover:text-gray-300 font-semibold p-2 text-sm rounded-br-lg active:opacity-70"
             >
               {isUpdating ? "Updating..." : "Done"}
             </button>
