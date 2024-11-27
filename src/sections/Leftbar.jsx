@@ -9,8 +9,10 @@ import Image from "next/image";
 import { useLogout } from "@/hooks/useLogout";
 import { LuLogOut } from "react-icons/lu";
 import { useAuth } from "@/hooks/useAuth";
+import { useState } from "react";
 
 export default function Lefbar() {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const { logout } = useLogout();
   const pathname = usePathname();
   const { username, email, avatar } = useAuth();
@@ -20,7 +22,7 @@ export default function Lefbar() {
 
   return (
     <>
-      <div className="hidden sm:block">
+      <div className="hidden md:block">
         <div className="bg-white/5 rounded-r border border-white/10 border-l-0 fixed left-0 top-0 h-screen overflow-y-auto hide-scroll p-4 min-w-56">
           <nav className="flex flex-col space-y-3 text-gray-300 text-sm h-full">
             <div className="flex flex-col items-center gap-1 mb-3">
@@ -54,9 +56,7 @@ export default function Lefbar() {
             <Link
               href="/addProduct"
               className={`flex items-center gap-2 px-2 py-2 rounded ${
-                isActive("/addProduct")
-                  ? "bg-white/5"
-                  : "hover:bg-white/5"
+                isActive("/addProduct") ? "bg-white/5" : "hover:bg-white/5"
               } group font-semibold`}
             >
               <MdOutlineLibraryAdd
@@ -90,6 +90,90 @@ export default function Lefbar() {
           </nav>
         </div>
       </div>
+      {/* Footer menu for small screens */}
+      <footer className="md:hidden bg-black/90 fixed text-gray-400 bottom-0 left-0 w-full flex overflow-x-auto justify-around items-center p-2 z-10">
+        <Link
+          href="/"
+          className={`flex flex-col items-center gap-2 px-2 py-2 group font-semibold text-xs
+            ${isActive("/") ? "text-indigo-700" : ""}`}
+        >
+          <GoHome
+            className={`text-3xl ${
+              isActive("/") ? "text-indigo-700" : "group-hover:text-indigo-700"
+            }`}
+          />
+          Home
+        </Link>
+        <Link
+          href="/addProduct"
+          className={`flex flex-col items-center gap-2 px-2 py-2 group font-semibold text-xs
+            ${isActive("/addProduct") ? "text-indigo-700" : ""}`}
+        >
+          <MdOutlineLibraryAdd
+            className={`text-[28px] ${
+              isActive("/addProduct")
+                ? "text-indigo-700"
+                : "group-hover:text-indigo-700"
+            }`}
+          />
+          Add Product
+        </Link>
+        <Link
+          href="/dashboard"
+          className={`flex flex-col items-center gap-2 px-2 pb-2 pt-3 group font-semibold text-xs
+            ${isActive("/dashboard") ? "text-indigo-700" : ""}`}
+        >
+          <RxDashboard
+            className={`text-[26px] ${
+              isActive("/dashboard")
+                ? "text-indigo-700"
+                : "group-hover:text-indigo-700"
+            }`}
+          />
+          Dashboard
+        </Link>
+        <div className="relative">
+          <div
+            onClick={() => setDropdownOpen(!dropdownOpen)}
+            className="avatar w-12 h-12 rounded-full cursor-pointer"
+          >
+            <Image
+              src={avt}
+              alt={username || "User Avatar"}
+              width={200}
+              height={200}
+              className="object-cover"
+            />
+          </div>
+          <p className="text-xs font-semibold text-center">{username}</p>
+          {dropdownOpen && (
+            <div className="fixed z-40 bottom-14 right-4 bg-gray-800 border border-gray-600 rounded-lg shadow-md mt-2 p-2 w-64">
+              <div className="flex items-center gap-1 border-b border-gray-700/90 pb-4">
+                <div className="avatar rounded-full overflow-hidden">
+                  <Image
+                    src={avt}
+                    alt={username || "User Avatar"}
+                    width={200}
+                    height={200}
+                    className="object-cover h-16 w-16"
+                  />
+                </div>
+                <div>
+                  <p className="font-semibold">{username}</p>
+                  <p className="text-slate-400 truncate text-sm">{email}</p>
+                </div>
+              </div>
+              <button
+                onClick={() => logout()}
+                className="flex items-center gap-2 font-semibold text-red-600 hover:text-red-400 px-2 py-3"
+              >
+                <LuLogOut className="text-lg" />
+                Logout
+              </button>
+            </div>
+          )}
+        </div>
+      </footer>
     </>
   );
 }

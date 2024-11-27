@@ -31,14 +31,14 @@ export default function Products({ filteredProducts }) {
                   <p
                     className={`inline-flex items-center gap-1 px-2 py-1 text-[10px] font-semibold rounded-full ${
                       product.status === "Hidden"
-                        ? "bg-red-800/50 text-red-300 border border-red-600"
-                        : "bg-blue-800/50 text-blue-300 border border-blue-700"
+                        ? "bg-[#8A57E8]"
+                        : "bg-indigo-800"
                     }`}
                   >
                     {product.status === "Hidden" ? (
-                      <AiOutlineEyeInvisible className="text-red-300 text-[16px]" />
+                      <AiOutlineEyeInvisible className="text-[16px]" />
                     ) : (
-                      <AiOutlineEye className="text-blue-400 text-[16px]" />
+                      <AiOutlineEye className=" text-[16px]" />
                     )}
                     <span>{product.status}</span>
                   </p>
