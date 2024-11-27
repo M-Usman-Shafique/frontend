@@ -143,7 +143,7 @@ export default function Product() {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen ">
       {editMode ? (
         <EditProduct
           product={product}
@@ -153,9 +153,9 @@ export default function Product() {
         />
       ) : (
         <div className={`flex justify-center ${isAdmin ? "pt-14" : "pt-4"}`}>
-          <div className="product-card flex rounded-lg shadow-xl overflow-hidden bg-[#0D1117] border border-gray-800 max-w-2xl w-full">
+          <div className="product-card flex flex-col md:flex-row rounded-lg shadow-xl overflow-hidden bg-[#0D1117] border border-gray-800 max-w-full md:max-w-2xl lg:max-w-3xl w-full">
             {/* Left section */}
-            <div className="img-box flex flex-col gap-2 p-4">
+            <div className="img-box flex md:flex-col gap-3 md:gap-2 p-4">
               {product?.images?.slice(0, 3).map((image, index) => (
                 <div
                   key={image._id}
@@ -172,8 +172,8 @@ export default function Product() {
             </div>
 
             {/* Right section */}
-            <div className="card flex-col w-full py-4 pl-1 pr-4 min-h-full">
-              <div className="img-container h-80 mb-3">
+            <div className="card flex-col w-full md:py-4 pl-1 pr-4 min-h-full">
+              <div className="img-container h-56 md:h-80 mb-3">
                 <img
                   src={mainImageUrl}
                   alt={product.title}
@@ -192,7 +192,6 @@ export default function Product() {
                 <p className="text-gray-400 text-sm">
                   <span className="font-semibold">Brand:</span> {product.brand}
                 </p>
-                {/* <p className="text-gray-400 text-sm">{product.description}</p> */}
                 <p className="text-gray-400 text-sm">
                   <span className="font-semibold">Category:</span>{" "}
                   {product.categoryName}
