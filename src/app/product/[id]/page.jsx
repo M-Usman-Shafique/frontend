@@ -54,7 +54,7 @@ export default function Product() {
   const { handleAddToCart, handleRemoveFromCart, isInCart } = useCart();
   const [isOpen, setIsOpen] = useState(false);
   const user = useSelector((state) => state.user.user);
-  const isAdmin = user?.role === "ADMIN";
+  const isAdmin = user?.role === "Admin";
   const [editMode, setEditMode] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
   const params = useParams();
@@ -197,7 +197,7 @@ export default function Product() {
                   {product.categoryName}
                 </p>
               </div>
-              {user?.role === "ADMIN" ? (
+              {user?.role === "Admin" ? (
                 <div className="flex justify-end items-center gap-1 mt-3">
                   <div className="p-2 bg-gray-700/50 rounded-lg">
                     {product.status === "Hidden" ? (

@@ -6,8 +6,8 @@ export const useAuth = () => {
   const user = useSelector((state) => state.user.user);
   const { userId, username, email, role, avatar } = user || {};
 
-  const isAdmin = role === "ADMIN";
-  const isCustomer = role === "CUSTOMER";
+  const isAdmin = role === "Admin";
+  const isCustomer = role === "Customer";
   const isAuthentic = isAdmin || isCustomer;
 
   return {
