@@ -39,7 +39,7 @@ export default function QueryProvider({ children }) {
       {isAdmin && !isDashboard && <Leftbar />}
       <main
         className={
-          isAdmin && !isDashboard ? "ml-[230px]" : isDashboard ? "" : "mt-12"
+          isAdmin && !isDashboard ? "md:ml-[230px]" : isDashboard ? "" : "mt-12"
         }
       >
         {children}

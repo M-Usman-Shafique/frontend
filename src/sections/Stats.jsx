@@ -1,4 +1,8 @@
+import { useAuth } from "@/hooks/useAuth";
+
 export default function Stats({ orders }) {
+  const { isAdmin } = useAuth();
+
   const totalOrderCost =
     orders?.reduce((sum, order) => sum + order.totalPrice, 0).toFixed(2) ||
     "0.00";
@@ -18,7 +22,7 @@ export default function Stats({ orders }) {
   return (
     <div className="grid grid-cols-5 gap-3 mb-8">
       {Object.entries({
-        "Total Cost": `$${totalOrderCost}`,
+        [isAdmin ? "Total Sales" : "Total Cost"]: `$${totalOrderCost}`,
         "Total Orders": `${totalOrders}`,
         Processing: statusCounts.processing,
         Completed: statusCounts.completed,
