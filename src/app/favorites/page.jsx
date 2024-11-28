@@ -40,17 +40,17 @@ export default function Favorites() {
   return (
     <div className="min-h-screen pt-3 px-8">
       {filteredFavorites?.length > 0 && (
-        <div className="w-full mt-2 rounded-md flex items-center gap-3 mb-4 flex-nowrap">
+        <div className="w-full mt-2 rounded-md flex items-center gap-1 md:gap-2 mb-4 flex-nowrap">
           <input
             type="text"
             name="search"
             {...register("search")}
-            className="flex-1 bg-[#151B23] border border-gray-800 rounded py-1.5 pl-3 placeholder:text-gray-500 outline-none"
+            className="flex-1 bg-[#151B23] border border-gray-800 rounded py-2 px-2.5 placeholder:text-gray-500 outline-none"
             placeholder="Search..."
           />
           <button
             onClick={() => setIsOpen(true)}
-            className="bg-[#151B23] border border-gray-800 text-red-700 hover:text-red-600 rounded p-2 font-semibold"
+            className="bg-[#151B23] border border-gray-800 text-red-700 hover:text-red-600 rounded p-2 font-semibold whitespace-nowrap"
           >
             Delete All
           </button>

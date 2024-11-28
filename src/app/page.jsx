@@ -137,7 +137,7 @@ export default function Home() {
           type="text"
           name="search"
           {...register("search")}
-          className="w-full bg-[#151B23] border border-gray-800 rounded py-1.5 pl-3 placeholder:text-gray-500 outline-none"
+          className="w-full bg-[#151B23] border border-gray-800 rounded py-2 px-2.5 placeholder:text-gray-500 outline-none"
           placeholder="Search..."
         />
         <select

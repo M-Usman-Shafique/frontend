@@ -82,7 +82,7 @@ export default function Register() {
   if (loading) return null;
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center">
+    <div className="min-h-[85vh] flex items-center justify-center px-4 md:px-0">
       <div className="w-full max-w-md p-6 rounded-xl shadow-xl bg-white/5 border border-white/10">
         <h1 className="text-2xl font-bold text-gray-300 mb-6 text-center">
           Create New Account
