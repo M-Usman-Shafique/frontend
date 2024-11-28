@@ -8,6 +8,8 @@ import { MdDeleteForever } from "react-icons/md";
 import { BsCartPlus, BsCartDash } from "react-icons/bs";
 import { api } from "@/utils/api";
 import { useAuth } from "@/hooks/useAuth";
+import Lottie from "lottie-react";
+import cartLottie from "../../../public/lottie.json";
 
 export default function Cart() {
   const { userId, isCustomer, isAdmin } = useAuth();
@@ -64,13 +66,14 @@ export default function Cart() {
       <div>
         {cartItems.length === 0 ? (
           <div className="min-h-screen flex flex-col items-center justify-center gap-12">
-            <img
+            {/* <img
               src={"/empti.png"}
               alt="Empty Cart"
               className="w-40 md:w-64 h-auto opacity-40 rotate-12 z-10"
-            />
+            /> */}
+            <Lottie animationData={cartLottie} loop={true} className="w-56 h-56"/>
             <div className="flex flex-col items-center justify-center gap-2">
-              <h2 className="text-xl md:text-2xl font-bold text-white/80">
+              <h2 className="text-xl md:text-2xl font-bold text-gray-400">
                 Cart is empty 🥺
               </h2>
               <Link href="/" className="text-blue-400 hover:underline">
