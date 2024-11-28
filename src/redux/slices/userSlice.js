@@ -14,7 +14,7 @@ export const loadUser = createAsyncThunk(
       const response = await api.get(`/api/auth/validate`);
       dispatch(setUser({ user: response.data.user }));
     } catch (error) {
-      console.error("Token validation failed:", error.message);
+      console.warn("Token validation failed:", error.message);
       dispatch(clearUser());
     }
   }
@@ -44,7 +44,6 @@ const userSlice = createSlice({
     },
     setAvatar(state, action) {
       if (state.user) {
-        // state.user.avatar = action.payload.avatar;
         state.user.avatar = {
           ...state.user.avatar,
           url: action.payload.avatar,
