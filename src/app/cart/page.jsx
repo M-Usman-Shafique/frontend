@@ -10,6 +10,7 @@ import { api } from "@/utils/api";
 import { useAuth } from "@/hooks/useAuth";
 import Lottie from "lottie-react";
 import cartLottie from "../../../public/lottie.json";
+import { IoClose } from "react-icons/io5";
 
 export default function Cart() {
   const { userId, isCustomer, isAdmin } = useAuth();
@@ -66,29 +67,24 @@ export default function Cart() {
       <div>
         {cartItems.length === 0 ? (
           <div className="min-h-screen flex flex-col items-center justify-center gap-12">
-            {/* <img
-              src={"/empti.png"}
-              alt="Empty Cart"
-              className="w-40 md:w-64 h-auto opacity-40 rotate-12 z-10"
-            /> */}
-            <Lottie animationData={cartLottie} loop={true} className="w-56 h-56"/>
+            <Lottie
+              animationData={cartLottie}
+              loop={true}
+              className="w-56 h-56"
+            />
             <div className="flex flex-col items-center justify-center gap-2">
               <h2 className="text-xl md:text-2xl font-bold text-gray-400">
                 Cart is empty 🥺
               </h2>
-              <Link href="/" className="text-blue-400 hover:underline">
-                {/* Continue Shopping */}
-              </Link>
+              {/* <Link href="/" className="text-blue-400 hover:underline">
+                Continue Shopping
+              </Link> */}
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 p-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 px-6 py-2 md:p-6">
             {/* Item's Table */}
             <div className="lg:col-span-2">
-              {/* <h2 className="text-2xl font-semibold mb-4 text-center md:text-left text-white/90">
-                Shopping Cart
-              </h2> */}
-
               <div className="backdrop-blur-md bg-white/10 border border-white/20 rounded-lg shadow-xl overflow-x-auto hidden md:block">
                 <table className="w-full table-auto">
                   <thead className="bg-white/5">
@@ -157,8 +153,65 @@ export default function Cart() {
               </div>
             </div>
 
+            {/* Mobile View*/}
+            <div className="block md:hidden">
+              {cartItems.map((item) => (
+                <div
+                  key={item._id}
+                  className="product-card bg-white/10 border border-white/15 rounded-lg shadow-lg p-4 flex flex-col items-center justify-center gap-4 mb-4"
+                >
+                  {/* <div className="flex flex-col items-center"> */}
+                  <img
+                    src={item.images[0]?.url}
+                    alt={item.title}
+                    className="h-48 w-full object-cover rounded-lg"
+                  />
+                  <div className="flex flex-col gap-1 items-center justify-center">
+                    <span className="text-lg font-semibold text-gray-200">
+                      {item.title}
+                    </span>
+                    <span className="text-lg font-semibold text-green-500">
+                      ${(item.price * item.quantity).toFixed(2)}
+                    </span>
+                  </div>
+                  {/* </div> */}
+                  {/* <div className="flex flex-col justify-between items-center gap-3"> */}
+                  <div className="qty-box flex items-center justify-center gap-2">
+                    <button
+                      onClick={() => handleDecreaseQuantity(item._id)}
+                      className="bg-white/5 border border-white/10 p-2 rounded"
+                    >
+                      <BsCartDash className="text-xl text-gray-300" />
+                    </button>
+                    <div className="bg-white/5 border border-white/10 px-4 py-2 rounded text-center text-gray-300">
+                      {item.quantity}
+                    </div>
+                    <button
+                      onClick={() => handleIncreaseQuantity(item._id)}
+                      className="bg-white/5 border border-white/10 p-2 rounded"
+                    >
+                      <BsCartPlus className="text-xl text-gray-300" />
+                    </button>
+                  </div>
+                  <button
+                    onClick={() => handleRemoveFromCart(item._id)}
+                    className="bg-white/5 border border-white/10 text-red-600 font-semibold rounded-lg hover:bg-red-700 hover:text-gray-300 px-14 py-1 text-sm"
+                  >
+                    Remove
+                  </button>
+                  {/* <button
+                      onClick={() => handleRemoveFromCart(item._id)}
+                      className="text-red-600 bg-white/5 hover:bg-white/10 rounded-full p-1 font-semibold text-xl hover:underline"
+                    >
+                      <IoClose />
+                    </button> */}
+                  {/* </div> */}
+                </div>
+              ))}
+            </div>
+
             {/* Order Summary */}
-            <div className="fixed top-18 right-6 max-w-sm backdrop-blur-md bg-white/10 border border-white/20 rounded-lg shadow-xl p-6 pb-12">
+            <div className="lg:fixed lg:top-18 lg:right-6 lg:max-w-sm backdrop-blur-md bg-white/10 border border-white/20 rounded-lg shadow-xl p-6 pb-12">
               <h2 className="text-2xl font-semibold mb-6 text-center md:text-left text-white/90">
                 Order Summary
               </h2>
@@ -186,21 +239,21 @@ export default function Cart() {
               <div className="mt-8 space-y-2">
                 <button
                   onClick={() => router.push("/")}
-                  className="w-full text-center bg-gray-300 text-black px-4 py-3 rounded-lg font-semibold hover:bg-gray-300/90 active:opacity-70"
+                  className="w-full text-center bg-gray-300 text-black px-4 py-2 md:py-3 rounded-lg font-semibold hover:bg-gray-300/90 active:opacity-70"
                 >
                   Continue Shopping
                 </button>
                 <button
-                  className="w-full text-center bg-red-700 text-white px-4 py-3 rounded-lg font-semibold hover:bg-red-600 active:opacity-70"
+                  onClick={handleCheckout}
+                  className="w-full text-center bg-blue-800 text-white px-4 py-2 md:py-3 rounded-lg font-semibold hover:bg-blue-700 active:opacity-70"
+                >
+                  Checkout
+                </button>
+                <button
+                  className="w-full text-center bg-red-700 text-white px-4 py-2 md:py-3 rounded-lg font-semibold hover:bg-red-600 active:opacity-70"
                   onClick={handleClearCart}
                 >
                   Clear Cart
-                </button>
-                <button
-                  onClick={handleCheckout}
-                  className="w-full text-center bg-blue-800 text-white px-4 py-3 rounded-lg font-semibold hover:bg-blue-700 active:opacity-70"
-                >
-                  Checkout
                 </button>
               </div>
             </div>
