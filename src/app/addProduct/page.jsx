@@ -6,9 +6,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import Image from "next/image";
-import { MdOutlineLibraryAdd, MdOutlineCloudDone } from "react-icons/md";
+import { MdOutlineLibraryAdd } from "react-icons/md";
 import { IoMdCloseCircle } from "react-icons/io";
-import { IoCloudDoneOutline } from "react-icons/io5";
+import { TfiPlus } from "react-icons/tfi";
 import { toast } from "sonner";
 import { api } from "@/utils/api";
 import { redirect } from "next/navigation";
@@ -128,16 +128,13 @@ export default function AddProduct() {
   if (loading) return null;
 
   return (
-    <div className="min-h-screen mx-10 py-8">
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="flex-col w-full max-w-5xl"
-      >
+    <div className="min-h-screen mx-4 md:mx-10 pt-4 pb-24 md:py-8">
+      <form onSubmit={handleSubmit(onSubmit)} className="flex-col">
         <div className="flex gap-2 text-gray-300 mb-4 mt-2">
           <MdOutlineLibraryAdd className="text-3xl" />
           <h1 className="text-2xl font-bold">Add New Product</h1>
         </div>
-        <div className="flex items-center gap-3 mb-3">
+        <div className="flex flex-col md:flex-row md:items-center gap-3 mb-3">
           <div className="flex-1">
             <label htmlFor="title" className="create-labels">
               Title
@@ -169,7 +166,7 @@ export default function AddProduct() {
             )}
           </div>
         </div>
-        <div className="flex items-center gap-3 mb-3">
+        <div className="flex flex-col md:flex-row md:items-center gap-3 mb-3">
           <div className="flex-1">
             <label htmlFor="brand" className="create-labels">
               Brand
@@ -202,7 +199,7 @@ export default function AddProduct() {
           </div>
         </div>
 
-        <div className="flex items-center gap-3 mb-3">
+        <div className="flex flex-col md:flex-row md:items-center gap-3 mb-3">
           <div className="flex-1">
             <label htmlFor="price" className="create-labels">
               Price
@@ -329,9 +326,9 @@ export default function AddProduct() {
         <button
           type="submit"
           disabled={!isDirty || isSubmitting || isLoading}
-          className="flex items-center gap-2 py-2 px-4 text-gray-400 font-semibold rounded-md bg-[#0D1117] border border-gray-800 hover:opacity-90 active:opacity-70"
+          className="flex w-full md:w-auto items-center justify-center md:justify-start gap-2 py-2 px-4 text-gray-400 font-semibold rounded-md bg-[#0D1117] border border-gray-800 hover:opacity-90 active:opacity-70"
         >
-          <MdOutlineCloudDone className="text-2xl" />
+          <TfiPlus className="text-xl" />
           {isLoading ? "Adding..." : "Add Product"}
         </button>
       </form>

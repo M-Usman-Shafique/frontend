@@ -153,7 +153,7 @@ export default function Product() {
         />
       ) : (
         <div className={`flex justify-center ${isAdmin ? "pt-14" : "pt-4"}`}>
-          <div className="product-card flex flex-col md:flex-row rounded-lg shadow-xl overflow-hidden bg-[#0D1117] border border-gray-800 max-w-full md:max-w-2xl lg:max-w-3xl w-full">
+          <div className="product-card flex flex-col md:flex-row rounded-lg shadow-xl overflow-hidden md:bg-white/5 md:border md:border-white/10 max-w-full md:max-w-2xl lg:max-w-3xl w-full">
             {/* Left section */}
             <div className="img-box flex md:flex-col gap-3 md:gap-2 p-4">
               {product?.images?.slice(0, 3).map((image, index) => (
@@ -172,7 +172,7 @@ export default function Product() {
             </div>
 
             {/* Right section */}
-            <div className="card flex-col w-full md:py-4 pl-1 pr-4 min-h-full">
+            <div className="card flex-col w-full md:py-4 px-4 md:pl-1 md:pr-4 min-h-full">
               <div className="img-container h-56 md:h-80 mb-3">
                 <img
                   src={mainImageUrl}
@@ -180,7 +180,7 @@ export default function Product() {
                   className="main-img object-cover w-full h-full rounded-lg"
                 />
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between mt-4">
                 <h1 className="text-gray-200 text-xl font-bold">
                   {product.title}
                 </h1>
@@ -198,32 +198,41 @@ export default function Product() {
                 </p>
               </div>
               {user?.role === "Admin" ? (
-                <div className="flex justify-end items-center gap-1 mt-3">
-                  <div className="p-2 bg-gray-700/50 rounded-lg">
+                <div className="flex justify-between items-center gap-1 mt-3">
+                  <div
+                    className={`flex items-center text-xs md:font-semibold gap-1 px-2 py-1 rounded-full ${
+                      product.status === "Hidden"
+                        ? "bg-[#8A57E8]"
+                        : "bg-indigo-800"
+                    }`}
+                  >
                     {product.status === "Hidden" ? (
-                      <AiOutlineEyeInvisible className="text-[20px] opacity-50" />
+                      <AiOutlineEyeInvisible className="text-lg" />
                     ) : (
-                      <AiOutlineEye className="text-[20px] opacity-50" />
+                      <AiOutlineEye className="text-lg" />
                     )}
+                    <span>{product.status}</span>
                   </div>
-                  <button
-                    onClick={() => setEditMode(true)}
-                    className="p-2 text-lg bg-gray-700/50 rounded-lg group"
-                  >
-                    <IoSettingsOutline className="opacity-50 group-hover:opacity-70" />
-                  </button>
-                  <button
-                    onClick={() => setIsOpen(true)}
-                    className="p-2 text-lg bg-gray-700/50 rounded-lg group"
-                  >
-                    <HiOutlineTrash className="delete-icon opacity-50 group-hover:opacity-70" />
-                  </button>
+                  <div className="flex items-center gap-1">
+                    <button
+                      onClick={() => setEditMode(true)}
+                      className="p-2 text-lg bg-gray-700/50 rounded-lg group"
+                    >
+                      <IoSettingsOutline className="opacity-50 group-hover:opacity-70" />
+                    </button>
+                    <button
+                      onClick={() => setIsOpen(true)}
+                      className="p-2 text-lg bg-gray-700/50 rounded-lg group"
+                    >
+                      <HiOutlineTrash className="delete-icon opacity-50 group-hover:opacity-70" />
+                    </button>
+                  </div>
                 </div>
               ) : (
-                <div className="flex items-center justify-between gap-4 mt-3">
+                <div className="flex flex-col-reverse md:flex-row w-full items-center justify-between gap-1 md:gap-3 mt-4">
                   <button
                     onClick={handleFavorite}
-                    className={`flex flex-1 items-center justify-center gap-1 p-2 rounded bg-white/5 border border-white/10 font-semibold text-sm ${
+                    className={`flex flex-1 w-full items-center justify-center gap-1 p-2 rounded-lg md:rounded bg-white/5 border border-white/10 font-semibold ${
                       isFavorite(product._id)
                         ? "text-red-500"
                         : "text-gray-400 hover:text-gray-300"
@@ -236,7 +245,7 @@ export default function Product() {
                   </button>
                   {isInCart(product._id) ? (
                     <button
-                      className="flex flex-1 text-sm font-semibold items-center justify-center rounded gap-2 p-2 bg-white/5 border border-white/10 text-red-600 hover:text-red-500"
+                      className="flex flex-1 w-full items-center justify-center rounded-lg md:rounded gap-2 p-2 bg-white/5 border border-white/10 text-red-600 hover:text-red-500 font-semibold"
                       onClick={() =>
                         handleRemoveFromCart(product._id, product.title)
                       }
@@ -246,7 +255,7 @@ export default function Product() {
                   ) : (
                     <button
                       onClick={() => handleAddToCart(product)}
-                      className="flex flex-1 text-sm font-semibold items-center justify-center rounded gap-1 p-2 bg-white/5 border border-white/10 text-gray-400 hover:text-gray-300"
+                      className="flex flex-1 w-full items-center justify-center rounded-lg md:rounded gap-1 p-2 bg-white/5 border border-white/10 text-gray-400 hover:text-gray-300 font-semibold"
                     >
                       <HiOutlineShoppingCart className="text-xl" /> ADD TO CART
                     </button>
