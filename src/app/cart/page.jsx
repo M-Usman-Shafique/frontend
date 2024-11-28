@@ -234,7 +234,7 @@ export default function Cart() {
                 </button>
                 <button
                   onClick={handleCheckout}
-                  className="w-full text-center bg-blue-800 text-white px-4 py-2 md:py-3 rounded-lg font-semibold hover:bg-blue-700 active:opacity-70"
+                  className="w-full text-center bg-blue-800 hover:bg-blue-900 text-white px-4 py-2 md:py-3 rounded-lg font-semibold active:opacity-70"
                 >
                   Checkout
                 </button>
