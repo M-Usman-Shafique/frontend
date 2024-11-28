@@ -109,17 +109,17 @@ export default function EditProduct({
   };
 
   return (
-    <div className="flex-col max-w-full px-2 py-4 mt-6 mx-24 rounded-lg bg-white/10 border border-white/15">
+    <div className="flex-col max-w-full px-2 pt-2 pb-24 md:py-4 mt-6 md:mt-8 md:mx-24 rounded-lg md:bg-white/10 md:border md:border-white/15">
       {/* <div className="flex items-center gap-1 text-3xl text-gray-300">
         <TbPhotoEdit />
         <h1 className="text-2xl font-bold">Edit Product</h1>
       </div> */}
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="product-card flex overflow-hidden bg-transparent w-full"
+        className="product-card flex flex-col md:flex-row overflow-hidden bg-transparent w-full"
       >
         {/* Old Images Preview */}
-        <div className="old-images-preview flex flex-col gap-2 p-4">
+        <div className="old-images-preview flex md:flex-col gap-2 p-4">
           {watchedImages.map((image, index) => (
             <div
               key={image._id}
@@ -141,7 +141,7 @@ export default function EditProduct({
         </div>
 
         {/* Right section with input fields */}
-        <div className="card flex-col w-full pt-2 pl-1 pr-4 min-h-full">
+        <div className="card flex flex-col w-full pt-2 px-4 md:pl-1 md:pr-4 min-h-full">
           <div className="pairs-container">
             <div className="container-inputs">
               <label htmlFor="title" className="edit-label">
@@ -312,7 +312,7 @@ export default function EditProduct({
           <div>
             <label
               htmlFor="file"
-              className="flex flex-col items-center justify-center border border-white/10 rounded rounded-b-none border-b-0 cursor-pointer"
+              className="flex flex-col items-center justify-center border border-white/15 rounded rounded-b-none border-b-0 cursor-pointer"
             >
               <div className="flex flex-col items-center justify-center pt-5 pb-6">
                 <Image
@@ -344,13 +344,13 @@ export default function EditProduct({
             <button
               type="button"
               onClick={onCancel}
-              className="flex-1 border border-white/10 text-red-800 hover:text-red-700 font-semibold p-2 text-sm rounded-bl-lg active:opacity-70 border-r-0"
+              className="flex-1 border border-white/15 text-gray-400 hover:text-gray-300 font-semibold p-2 text-sm rounded-bl-lg active:opacity-70 border-r-0"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="flex-1 border border-white/10 text-gray-400 hover:text-gray-300 font-semibold p-2 text-sm rounded-br-lg active:opacity-70"
+              className="flex-1 border border-white/15 text-gray-400 hover:text-gray-300 font-semibold p-2 text-sm rounded-br-lg active:opacity-70"
             >
               {isUpdating ? "Updating..." : "Done"}
             </button>

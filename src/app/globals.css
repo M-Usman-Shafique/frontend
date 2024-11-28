@@ -121,7 +121,7 @@ input[type="number"] {
     @apply w-full p-2 bg-[#0D1117] border border-gray-800 text-gray-300 placeholder-neutral-600 outline-none rounded;
   }
   .pairs-container {
-    @apply flex gap-3 mb-3;
+    @apply flex flex-col md:flex-row gap-3 mb-3;
   }
   .container-inputs {
     @apply flex-1;
@@ -130,7 +130,7 @@ input[type="number"] {
     @apply text-gray-400 text-sm font-semibold my-2;
   }
   .edit-inputs {
-    @apply flex-1 w-full bg-transparent border border-white/10 text-gray-300 placeholder-neutral-600 outline-none rounded-lg p-2 pl-2;
+    @apply flex-1 w-full bg-transparent border border-white/15 text-gray-300 placeholder-neutral-600 outline-none rounded-lg p-2 pl-2;
   }
   .auth-inputs {
     @apply w-full bg-[#0D1117] text-gray-200 border border-white/15 rounded-lg py-2 px-3 placeholder-gray-500 focus:outline-none focus:border-gray-500;
