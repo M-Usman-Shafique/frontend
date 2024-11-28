@@ -82,8 +82,8 @@ export default function Register() {
   if (loading) return null;
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center px-4 md:px-0">
-      <div className="w-full max-w-md p-6 rounded-xl shadow-xl bg-white/5 border border-white/10">
+    <div className="min-h-[90vh] flex items-center justify-center px-4 md:px-0">
+      <div className="w-full max-w-md p-6 rounded-lg shadow-xl bg-white/10 border border-white/15">
         <h1 className="text-2xl font-bold text-gray-300 mb-6 text-center">
           Create New Account
         </h1>
@@ -131,7 +131,7 @@ export default function Register() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-gray-800 text-gray-200 font-semibold py-2 rounded-lg hover:bg-gray-700 transition-opacity duration-150 active:opacity-80"
+            className="w-full bg-gray-800 text-gray-200 font-semibold py-2 rounded-lg active:opacity-70"
           >
             {isLoading ? "Signing Up..." : "Sign Up"}
           </button>
@@ -139,7 +139,10 @@ export default function Register() {
 
         <div className="mt-4 text-center text-gray-400">
           <span>Already have an account?</span>{" "}
-          <Link href="/login" className="text-gray-300 hover:underline">
+          <Link
+            href="/login"
+            className="text-gray-300 text-sm font-semibold hover:underline"
+          >
             Login
           </Link>
         </div>

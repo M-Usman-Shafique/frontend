@@ -14,6 +14,7 @@ import { api } from "@/utils/api";
 import { useInView } from "react-intersection-observer";
 import { useAuth } from "@/hooks/useAuth";
 import { TbFaceIdError } from "react-icons/tb";
+import SkeletonCard from "@/components/SkeletonCard";
 
 const fetchProducts = async ({ pageParam, categoryId }, isAdmin) => {
   const url = isAdmin
@@ -121,7 +122,14 @@ export default function Home() {
     deleteMutate();
   };
 
-  if (isLoadingProducts || isLoadingCategories) return <Loading />;
+  if (isLoadingProducts || isLoadingCategories)
+    return (
+      <div className="container mx-auto grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        {Array.from({ length: 8 }).map((_, index) => (
+          <SkeletonCard key={index} />
+        ))}
+      </div>
+    );
   if (errorProducts || errorCategories)
     return (
       <div className="min-h-[85vh] flex flex-col gap-2 items-center justify-center text-gray-500">
@@ -174,7 +182,13 @@ export default function Home() {
         />
       )}
       <div ref={observerRef} className="h-10 w-full">
-        {isFetchingNextPage && <Loading />}
+        {isFetchingNextPage && (
+          <div className="container mx-auto grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {Array.from({ length: 8 }).map((_, index) => (
+              <SkeletonCard key={index} />
+            ))}
+          </div>
+        )}
       </div>
       <CustomModal
         isOpen={isOpen}

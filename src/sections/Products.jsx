@@ -48,7 +48,7 @@ export default function Products({
             return (
               <div
                 key={product._id}
-                className="bg-[#151B23] border border-gray-800 shadow-xl rounded-lg overflow-hidden group"
+                className="product-card bg-[#151B23] border border-gray-800 shadow-xl rounded-lg overflow-hidden group"
               >
                 <img
                   src={product?.images[0]?.url}
