@@ -243,23 +243,31 @@ export default function Product() {
                       ? "REMOVE FROM FAVORITES"
                       : "ADD TO FAVORITES"}
                   </button>
-                  {isInCart(product._id) ? (
-                    <button
-                      className="flex flex-1 w-full items-center justify-center rounded-lg md:rounded gap-2 p-2 bg-white/5 border border-white/10 text-red-600 hover:text-red-500 font-semibold"
-                      onClick={() =>
-                        handleRemoveFromCart(product._id, product.title)
+                  <button
+                    className={`flex flex-1 w-full items-center justify-center rounded-lg md:rounded gap-2 p-2 bg-white/5 border border-white/10 font-semibold 
+    ${
+      isInCart(product._id)
+        ? "text-red-600 hover:text-red-500"
+        : "text-gray-400 hover:text-gray-300"
+    }
+  `}
+                    onClick={() => {
+                      if (isInCart(product._id)) {
+                        handleRemoveFromCart(product._id, product.title);
+                      } else {
+                        handleAddToCart(product);
                       }
-                    >
-                      REMOVE FROM CART
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => handleAddToCart(product)}
-                      className="flex flex-1 w-full items-center justify-center rounded-lg md:rounded gap-1 p-2 bg-white/5 border border-white/10 text-gray-400 hover:text-gray-300 font-semibold"
-                    >
-                      <HiOutlineShoppingCart className="text-xl" /> ADD TO CART
-                    </button>
-                  )}
+                    }}
+                  >
+                    {isInCart(product._id) ? (
+                      <>REMOVE FROM CART</>
+                    ) : (
+                      <>
+                        <HiOutlineShoppingCart className="text-xl" /> ADD TO
+                        CART
+                      </>
+                    )}
+                  </button>
                 </div>
               )}
             </div>

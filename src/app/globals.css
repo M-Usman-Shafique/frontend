@@ -133,12 +133,12 @@ input[type="number"] {
     @apply flex-1 w-full bg-transparent border border-white/15 text-gray-300 placeholder-neutral-600 outline-none rounded-lg p-2 pl-2;
   }
   .auth-inputs {
-    @apply w-full bg-transparent text-gray-200 border border-white/15 rounded-lg py-2 px-3 placeholder-gray-500 focus:outline-none focus:border-gray-500;
+    @apply w-full bg-[#101010] rounded py-2 px-3 placeholder-gray-600 focus:outline-none focus:border-gray-500;
   }
   .auth-labels {
-    @apply block text-gray-400 font-semibold mb-1;
+    @apply block text-gray-500 font-semibold mb-1 text-sm;
   }
   .auth-errors {
-    @apply text-sm text-red-500 mt-1;
+    @apply text-sm text-red-700 mt-1;
   }
 }

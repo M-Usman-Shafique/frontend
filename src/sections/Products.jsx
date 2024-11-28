@@ -78,21 +78,32 @@ export default function Products({
                       })
                     }
                   />
-                  {checkCart(product._id) ? (
-                    <button
-                      className="flex flex-1 text-sm font-semibold items-center justify-center gap-2 p-2 bg-[#262C36] border border-gray-700 text-red-600 hover:text-red-500"
-                      onClick={() => removeFromCart(product._id, product.title)}
-                    >
-                      REMOVE FROM CART
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => addToCart(product)}
-                      className="flex flex-1 text-sm font-semibold items-center justify-center gap-2 p-2 bg-[#262C36] border border-gray-700 text-gray-400 hover:text-gray-300"
-                    >
-                      <HiOutlineShoppingCart className="text-xl" /> ADD TO CART
-                    </button>
-                  )}
+                  <button
+                    className={`flex flex-1 text-sm font-semibold items-center justify-center gap-2 p-2 bg-[#262C36] border border-gray-700 
+                    ${
+                      checkCart(product._id)
+                        ? "text-red-600 hover:text-red-500"
+                        : "text-gray-400 hover:text-gray-300"
+                    }
+                     `}
+                    onClick={() => {
+                      if (checkCart(product._id)) {
+                        removeFromCart(product._id, product.title);
+                      } else {
+                        addToCart(product);
+                      }
+                    }}
+                  >
+                    {checkCart(product._id) ? (
+                      <>REMOVE FROM CART</>
+                    ) : (
+                      <>
+                        <HiOutlineShoppingCart className="text-xl" /> ADD TO
+                        CART
+                      </>
+                    )}
+                  </button>
+
                   <Link
                     href={`/product/${product._id}`}
                     className="bg-[#262C36] text-gray-400 hover:text-gray-300 rounded-r p-2 border border-gray-700"

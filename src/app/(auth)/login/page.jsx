@@ -88,8 +88,8 @@ export default function Login() {
 
   return (
     <div className="min-h-[90vh] flex items-center justify-center px-4 md:px-0">
-      <div className="w-full max-w-md p-6 rounded-lg shadow-xl bg-white/10 border border-white/15">
-        <h1 className="text-2xl font-bold text-gray-300 mb-6 text-center">
+      <div className="w-full max-w-md p-6 rounded-lg shadow-xl">
+        <h1 className="text-2xl font-bold text-indigo-900 mb-6 text-center">
           Login
         </h1>
 
@@ -121,7 +121,7 @@ export default function Login() {
           </div>
           <div>
             <label className="auth-labels">Select Role</label>
-            <select {...register("role")} className="auth-inputs">
+            <select {...register("role")} className="auth-inputs text-gray-500">
               <option value="Customer" className="bg-[#0D1117]">
                 Customer
               </option>
@@ -137,17 +137,17 @@ export default function Login() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-gray-800 text-gray-200 font-semibold py-2 rounded-lg active:opacity-70"
+            className="w-full bg-indigo-900 text-gray-300 font-semibold py-2 rounded-lg active:opacity-70"
           >
             {isLoading ? "Logging in..." : "Login"}
           </button>
         </form>
 
-        <div className="mt-4 text-center text-gray-400">
+        <div className="mt-4 text-center text-sm text-gray-400">
           <span>Don't have an account?</span>{" "}
           <Link
             href="/register"
-            className="text-gray-300 font-semibold text-sm hover:underline"
+            className="text-indigo-800 font-semibold hover:underline"
           >
             Sign Up
           </Link>
