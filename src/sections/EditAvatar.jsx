@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { api } from "@/utils/api";
 import { useDispatch } from "react-redux";
 import { setAvatar } from "@/redux/slices/userSlice";
+import useClickOutside from "@/hooks/useClickOutside";
 
 const updateAvatar = async (formData) => {
   const response = await api.patch("/api/users/avatar", formData, {
@@ -34,18 +35,7 @@ export default function EditAvatar({ userId, username, currentAvatar }) {
     currentAvatar || "/user.jpg"
   );
 
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (avatarMenuRef.current && !avatarMenuRef.current.contains(e.target)) {
-        setAvatarMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
+  useClickOutside(avatarMenuRef, () => setAvatarMenuOpen(false));
 
   const { mutate: mutateAvatar, isLoading: isUpdatingAvatar } = useMutation({
     mutationFn: updateAvatar,
