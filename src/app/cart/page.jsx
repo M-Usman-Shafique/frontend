@@ -10,7 +10,6 @@ import { api } from "@/utils/api";
 import { useAuth } from "@/hooks/useAuth";
 import Lottie from "lottie-react";
 import cartLottie from "../../../public/lottie.json";
-import { IoClose } from "react-icons/io5";
 
 export default function Cart() {
   const { userId, isCustomer, isAdmin } = useAuth();
@@ -28,7 +27,6 @@ export default function Cart() {
   const tax = 5;
 
   const grandTotal = (totalPrice + shipping + tax).toFixed(2);
-  console.log(grandTotal);
 
   useEffect(() => {
     if (isAdmin) {
@@ -66,20 +64,21 @@ export default function Cart() {
     <div className="min-h-screen">
       <div>
         {cartItems.length === 0 ? (
-          <div className="min-h-screen flex flex-col items-center justify-center gap-12">
-            <Lottie
-              animationData={cartLottie}
-              loop={true}
-              className="w-56 h-56"
-            />
-            <div className="flex flex-col items-center justify-center gap-2">
-              <h2 className="text-xl md:text-2xl font-bold text-gray-400">
+          <div className="min-h-[92vh] flex flex-col justify-center items-center gap-8">
+            <h2 className="text-xl md:text-2xl font-bold text-gray-400">
                 Cart is empty 🥺
               </h2>
-              {/* <Link href="/" className="text-blue-400 hover:underline">
-                Continue Shopping
-              </Link> */}
-            </div>
+            <Lottie
+              animationData={cartLottie}
+              loop={false}
+              className="w-h-52 h-52"
+            />
+            <Link
+              href="/"
+              className="mt-4 bg-white/10 hover:bg-white/15 p-2 rounded-lg ring-2 ring-white/15 text-gray-400"
+            >
+              Continue Shopping
+            </Link>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 px-6 py-2 md:p-6">
@@ -160,7 +159,6 @@ export default function Cart() {
                   key={item._id}
                   className="product-card bg-white/10 border border-white/15 rounded-lg shadow-lg p-4 flex flex-col items-center justify-center gap-4 mb-4"
                 >
-                  {/* <div className="flex flex-col items-center"> */}
                   <img
                     src={item.images[0]?.url}
                     alt={item.title}
@@ -174,8 +172,6 @@ export default function Cart() {
                       ${(item.price * item.quantity).toFixed(2)}
                     </span>
                   </div>
-                  {/* </div> */}
-                  {/* <div className="flex flex-col justify-between items-center gap-3"> */}
                   <div className="qty-box flex items-center justify-center gap-2">
                     <button
                       onClick={() => handleDecreaseQuantity(item._id)}
@@ -199,20 +195,13 @@ export default function Cart() {
                   >
                     Remove
                   </button>
-                  {/* <button
-                      onClick={() => handleRemoveFromCart(item._id)}
-                      className="text-red-600 bg-white/5 hover:bg-white/10 rounded-full p-1 font-semibold text-xl hover:underline"
-                    >
-                      <IoClose />
-                    </button> */}
-                  {/* </div> */}
                 </div>
               ))}
             </div>
 
             {/* Order Summary */}
             <div className="lg:fixed lg:top-18 lg:right-6 lg:max-w-sm backdrop-blur-md bg-white/10 border border-white/20 rounded-lg shadow-xl p-6 pb-12">
-              <h2 className="text-2xl font-semibold mb-6 text-center md:text-left text-white/90">
+              <h2 className="text-2xl font-semibold mb-6 text-left text-white/90">
                 Order Summary
               </h2>
 
