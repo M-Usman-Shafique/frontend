@@ -6,6 +6,7 @@ import { useLogout } from "../hooks/useLogout";
 import Image from "next/image";
 import { useSelector } from "react-redux";
 import { LuLogOut } from "react-icons/lu";
+import useClickOutside from "@/hooks/useClickOutside";
 
 export default function AvatarMenu() {
   const user = useSelector((state) => state.user.user);
@@ -18,18 +19,7 @@ export default function AvatarMenu() {
       ? user.avatar.url
       : "/user.jpg";
 
-  useEffect(() => {
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
-
-  const handleClickOutside = (e) => {
-    if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-      setIsOpen(false);
-    }
-  };
+  useClickOutside(dropdownRef, () => setIsOpen(false));
 
   return (
     <div className="relative inline-block">

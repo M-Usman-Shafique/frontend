@@ -9,16 +9,20 @@ import Image from "next/image";
 import { useLogout } from "@/hooks/useLogout";
 import { LuLogOut } from "react-icons/lu";
 import { useAuth } from "@/hooks/useAuth";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import useClickOutside from "@/hooks/useClickOutside";
 
 export default function Lefbar() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const { logout } = useLogout();
   const pathname = usePathname();
+  const dropdownRef = useRef(null);
   const { username, email, avatar } = useAuth();
   const isActive = (path) => pathname === path;
 
   const avt = avatar?.url?.trim() !== "" ? avatar.url : "/user.jpg";
+
+  useClickOutside(dropdownRef, () => setDropdownOpen(false));
 
   return (
     <>
@@ -147,7 +151,10 @@ export default function Lefbar() {
           </div>
           <p className="text-xs font-semibold text-center">{username}</p>
           {dropdownOpen && (
-            <div className="fixed z-40 bottom-20 right-4 bg-gray-800 border border-gray-600 rounded-lg shadow-md mt-2 p-2 w-64">
+            <div
+              ref={dropdownRef}
+              className="fixed z-40 bottom-20 right-4 bg-gray-800 border border-gray-600 rounded-lg shadow-md mt-2 p-2 w-64"
+            >
               <div className="flex items-center gap-1 border-b border-gray-700/90 pb-4">
                 <div className="avatar rounded-full overflow-hidden">
                   <Image
