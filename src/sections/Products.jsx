@@ -1,13 +1,14 @@
 // src/sections/Products.jsx
-import Link from "next/link";
 import { HiOutlineShoppingCart } from "react-icons/hi2";
 import { LuEye } from "react-icons/lu";
 import { MdFavoriteBorder } from "react-icons/md";
 import { useFavorite } from "@/hooks/useFavorite";
 import { toast } from "sonner";
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useTransition } from "react";
 import { isFavoriteHelper, handleFavoriteClick } from "@/utils/favorites";
 import { useSelector } from "react-redux";
+import { useRouter } from "next/navigation";
+import Pending from "@/components/Pending";
 
 const FavoriteButton = React.memo(({ isFavorite, onClick }) => (
   <button
@@ -26,6 +27,18 @@ export default function Products({
 }) {
   const user = useSelector((state) => state.user.user);
   const { favorites, addFavorite, removeFavorite } = useFavorite();
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition(); // Global transition state
+  const [selectedProduct, setSelectedProduct] = useState(null); // Per-product loading state
+
+  const handleProductClick = (productId) => {
+    setSelectedProduct(productId); // Mark the clicked product as loading
+    startTransition(() => {
+      router.push(`/product/${productId}`).finally(() => {
+        setSelectedProduct(null); // Reset loading state after navigation
+      });
+    });
+  };
 
   const favoriteIds = useMemo(
     () => new Set(favorites.map((fav) => fav._id)),
@@ -103,13 +116,16 @@ export default function Products({
                       </>
                     )}
                   </button>
-
-                  <Link
-                    href={`/product/${product._id}`}
-                    className="bg-[#262C36] text-gray-400 hover:text-gray-300 rounded-r p-2 border border-gray-700"
+                  <button
+                    onClick={() => handleProductClick(product._id)}
+                    className="see-product bg-[#262C36] text-gray-400 hover:text-gray-300 rounded-r p-2 border border-gray-700 flex justify-center items-center"
                   >
-                    <LuEye className="text-xl" />
-                  </Link>
+                    {selectedProduct === product._id ? (
+                      <Pending />
+                    ) : (
+                      <LuEye className="text-xl" />
+                    )}
+                  </button>
                 </div>
               </div>
             );
