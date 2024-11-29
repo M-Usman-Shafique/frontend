@@ -50,7 +50,7 @@ export default function Dashboard() {
       <div className="max-w-7xl mx-auto">
         <Header />
         <Stats orders={orders} />
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
           <Profile
             userId={userId}
             username={username}

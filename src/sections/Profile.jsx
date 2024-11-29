@@ -75,7 +75,7 @@ export default function Profile({ userId, username, email, avatar }) {
   };
 
   return (
-    <div className="col-span-1 space-y-4">
+    <div className="col-span-2 lg:col-span-1 space-y-4">
       <div className="backdrop-blur-md bg-white/10 rounded-lg border border-white/20 p-4">
         <h2 className="text-lg font-semibold text-white mb-4">
           Customer Information

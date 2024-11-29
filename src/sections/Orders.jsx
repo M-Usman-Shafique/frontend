@@ -34,7 +34,7 @@ export default function Orders({ orders, isAdmin }) {
   return (
     <div className="col-span-2">
       <div className="backdrop-blur-md bg-white/10 rounded-lg border border-white/20 p-4">
-        <div className="flex items-center gap-4 mb-4">
+        <div className="flex flex-wrap gap-2 md:gap-4 mb-4">
           {["all", "processing", "completed", "cancelled"].map((status) => (
             <button
               key={status}
@@ -52,66 +52,74 @@ export default function Orders({ orders, isAdmin }) {
           ))}
         </div>
 
-        <table className="w-full">
-          <thead>
-            <tr className="text-left text-sm text-gray-400">
-              <th className="p-2">{!isAdmin && "Sr."}</th>
-              <th className="p-2">{isAdmin ? "Order ID" : "ID"}</th>
-              {isAdmin && <th className="p-2">Customer</th>}
-              <th className="p-2">Products</th>
-              <th className="p-2">Date</th>
-              <th className="p-2">Status</th>
-              <th className="p-2">Total Price</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredOrders?.length > 0 ? (
-              filteredOrders?.map((order, index) => (
-                <React.Fragment key={order._id}>
-                  <tr
-                    onClick={() => setSelectedOrder(order)}
-                    className="border-t border-white/10 cursor-pointer"
-                  >
-                    <td className="p-2 text-sm">{index + 1}.</td>
-                    <td className="p-2 text-sm text-white">
-                      #{truncateText(order._id, 5)}
-                    </td>
-                    {isAdmin && (
-                      <td className="p-2 text-sm text-white">
-                        {order.user?.username}
-                      </td>
-                    )}
-                    <td className="p-2 text-sm text-white">
-                      {truncateText(
-                        order.products
-                          .map((product) => product.title)
-                          .join(", "),
-                        15
-                      )}
-                    </td>
-                    <td className="p-2 text-sm text-white">
-                      {new Date(order.createdAt).toLocaleDateString()}
-                    </td>
-                    <td
-                      className={`p-2 text-sm ${getStatusColor(order.status)}`}
-                    >
-                      {order.status}
-                    </td>
-                    <td className="p-2 text-sm text-white">
-                      ${order.totalPrice.toFixed(2)}
-                    </td>
-                  </tr>
-                </React.Fragment>
-              ))
-            ) : (
-              <tr className="border-t border-white/20">
-                <td colSpan="6" className="p-4 text-center text-gray-400">
-                  No orders.
-                </td>
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr className="text-left text-sm text-gray-400">
+                <th className={`p-2 ${isAdmin && "hidden"}`}>Sr.</th>
+                <th className="p-2 whitespace-nowrap">
+                  {isAdmin ? "Order ID" : "ID"}
+                </th>
+                {isAdmin && <th className="p-2">Customer</th>}
+                <th className="p-2">Products</th>
+                <th className="p-2 hidden sm:table-cell">Date</th>
+                <th className="p-2">Status</th>
+                <th className="p-2 whitespace-nowrap">Total Price</th>
               </tr>
-            )}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {filteredOrders?.length > 0 ? (
+                filteredOrders?.map((order, index) => (
+                  <React.Fragment key={order._id}>
+                    <tr
+                      onClick={() => setSelectedOrder(order)}
+                      className="border-t border-white/10 cursor-pointer hover:bg-gray-900/10"
+                    >
+                      <td className={`p-2 text-sm ${isAdmin && "hidden"}`}>
+                        {index + 1}.
+                      </td>
+                      <td className="p-2 text-sm text-white">
+                        #{truncateText(order._id, 5)}
+                      </td>
+                      {isAdmin && (
+                        <td className="p-2 text-sm text-white">
+                          {order.user?.username}
+                        </td>
+                      )}
+                      <td className="p-2 text-sm text-white">
+                        {truncateText(
+                          order.products
+                            .map((product) => product.title)
+                            .join(", "),
+                          15
+                        )}
+                      </td>
+                      <td className="p-2 text-sm text-white hidden sm:table-cell">
+                        {new Date(order.createdAt).toLocaleDateString()}
+                      </td>
+                      <td
+                        className={`p-2 text-sm ${getStatusColor(
+                          order.status
+                        )}`}
+                      >
+                        {order.status}
+                      </td>
+                      <td className="p-2 text-sm text-white">
+                        ${order.totalPrice.toFixed(2)}
+                      </td>
+                    </tr>
+                  </React.Fragment>
+                ))
+              ) : (
+                <tr className="border-t border-white/20">
+                  <td colSpan="6" className="p-4 text-center text-gray-400">
+                    No orders.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
       <OrderModal
         order={selectedOrder}

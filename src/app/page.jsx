@@ -121,7 +121,7 @@ export default function Home() {
     deleteMutate();
   };
 
-  if (!isLoadingProducts || !isLoadingCategories) {
+  if (isLoadingProducts || isLoadingCategories) {
     return (
       <div className={`py-4 ${isAdmin ? "px-4" : "px-8"}`}>
         <div className="container mx-auto grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
