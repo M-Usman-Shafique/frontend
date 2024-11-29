@@ -1,7 +1,11 @@
+import SkeletonCard from "@/components/SkeletonCard";
+
 export default function Loading() {
   return (
-    <div className="max-w-full min-h-[85vh] flex items-center justify-center">
-      <span className="loader"></span>
+    <div className="min-h-screen ">
+      <div className={`flex justify-center ${isAdmin ? "pt-14" : "pt-4"}`}>
+        <SkeletonCard />
+      </div>
     </div>
   );
 }

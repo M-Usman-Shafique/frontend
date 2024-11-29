@@ -2,7 +2,7 @@
 "use client";
 import Link from "next/link";
 import { HiOutlineShoppingCart } from "react-icons/hi2";
-import { LuEye } from "react-icons/lu";
+import { LuEye, LuSearch } from "react-icons/lu";
 import { MdFavoriteBorder } from "react-icons/md";
 import { useFavorite } from "@/hooks/useFavorite";
 import { useCart } from "@/hooks/useCart";
@@ -41,13 +41,16 @@ export default function Favorites() {
     <div className="min-h-screen pt-3 px-8">
       {filteredFavorites?.length > 0 && (
         <div className="w-full mt-2 rounded-md flex items-center gap-1 md:gap-2 mb-4 flex-nowrap">
-          <input
-            type="text"
-            name="search"
-            {...register("search")}
-            className="flex-1 bg-[#151B23] border border-gray-800 rounded py-2 px-2.5 placeholder:text-gray-500 outline-none"
-            placeholder="Search..."
-          />
+          <div className="relative w-full ">
+            <LuSearch className="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" />
+            <input
+              type="text"
+              name="search"
+              {...register("search")}
+              className="w-full bg-[#151B23] border border-gray-800 rounded py-2 px-10 placeholder:text-gray-500 outline-none"
+              placeholder="Search..."
+            />
+          </div>
           <button
             onClick={() => setIsOpen(true)}
             className="bg-[#151B23] border border-gray-800 text-red-700 hover:text-red-600 rounded p-2 font-semibold whitespace-nowrap"
@@ -110,8 +113,8 @@ export default function Favorites() {
             </div>
           ))
         ) : (
-          <div className="text-gray-500 text-center col-span-full min-h-[70vh] flex flex-col items-center justify-center">
-            <TbFaceIdError className="text-8xl" />
+          <div className="text-gray-600 text-center col-span-full min-h-[70vh] flex flex-col items-center justify-center">
+            <TbFaceIdError className="text-8xl text-gray-700" />
             No favorites
           </div>
         )}

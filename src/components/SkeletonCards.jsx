@@ -1,4 +1,4 @@
-export default function SkeletonCard() {
+export default function SkeletonCards() {
   return (
     <div className="product-card bg-[#151B23] border border-gray-500 shadow-xl rounded-lg overflow-hidden animate-pulse">
       {/* Image Skeleton */}

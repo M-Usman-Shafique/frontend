@@ -14,6 +14,7 @@ import { useInView } from "react-intersection-observer";
 import { useAuth } from "@/hooks/useAuth";
 import { TbFaceIdError } from "react-icons/tb";
 import SkeletonCards from "@/components/SkeletonCards";
+import { LuSearch } from "react-icons/lu";
 
 const fetchProducts = async ({ pageParam, categoryId }, isAdmin) => {
   const url = isAdmin
@@ -145,13 +146,16 @@ export default function Home() {
   return (
     <div className={`min-h-screen pt-[0.1px] ${isAdmin ? "px-4" : "px-8"}`}>
       <div className="w-full mt-2 rounded-md flex flex-col gap-2 mb-4 md:flex-row md:items-center">
-        <input
-          type="text"
-          name="search"
-          {...register("search")}
-          className="w-full bg-[#151B23] border border-gray-800 rounded py-2 px-2.5 placeholder:text-gray-500 outline-none"
-          placeholder="Search..."
-        />
+        <div className="relative w-full ">
+          <LuSearch className="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" />
+          <input
+            type="text"
+            name="search"
+            {...register("search")}
+            className="w-full bg-[#151B23] border border-gray-800 rounded py-2 px-10 placeholder:text-gray-500 outline-none"
+            placeholder="Search..."
+          />
+        </div>
         <select
           name="categories"
           value={selectedCategory}

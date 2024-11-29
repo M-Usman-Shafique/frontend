@@ -20,7 +20,7 @@ export default function Stats({ orders }) {
   ) || { processing: 0, completed: 0, cancelled: 0 };
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 mb-8">
+    <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
       {Object.entries({
         [isAdmin ? "Total Sales" : "Total Cost"]: `$${totalOrderCost}`,
         "Total Orders": `${totalOrders}`,
