@@ -9,12 +9,11 @@ import { CustomModal } from "../components/CustomModal";
 import Products from "../sections/Products";
 import { toast } from "sonner";
 import { FiAlertTriangle } from "react-icons/fi";
-import { Loading } from "../components/Loading";
 import { api } from "@/utils/api";
 import { useInView } from "react-intersection-observer";
 import { useAuth } from "@/hooks/useAuth";
 import { TbFaceIdError } from "react-icons/tb";
-import SkeletonCard from "@/components/SkeletonCard";
+import SkeletonCards from "@/components/SkeletonCards";
 
 const fetchProducts = async ({ pageParam, categoryId }, isAdmin) => {
   const url = isAdmin
@@ -122,23 +121,26 @@ export default function Home() {
     deleteMutate();
   };
 
-  if (isLoadingProducts || isLoadingCategories)
+  if (!isLoadingProducts || !isLoadingCategories) {
     return (
       <div className={`py-4 ${isAdmin ? "px-4" : "px-8"}`}>
         <div className="container mx-auto grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {Array.from({ length: 8 }).map((_, index) => (
-            <SkeletonCard key={index} />
+            <SkeletonCards key={index} />
           ))}
         </div>
       </div>
     );
-  if (errorProducts || errorCategories)
+  }
+
+  if (errorProducts || errorCategories) {
     return (
       <div className="min-h-[85vh] flex flex-col gap-2 items-center justify-center text-gray-500">
         <TbFaceIdError className="text-8xl" />
         Failed to load products
       </div>
     );
+  }
 
   return (
     <div className={`min-h-screen pt-[0.1px] ${isAdmin ? "px-4" : "px-8"}`}>
@@ -188,7 +190,7 @@ export default function Home() {
           <div className="pt-4">
             <div className="container mx-auto grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {Array.from({ length: 8 }).map((_, index) => (
-                <SkeletonCard key={index} />
+                <SkeletonCards key={index} />
               ))}
             </div>
           </div>
