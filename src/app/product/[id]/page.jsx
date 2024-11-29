@@ -17,6 +17,7 @@ import { useSelector } from "react-redux";
 import { useFavorite } from "@/hooks/useFavorite";
 import { isFavoriteHelper, handleFavoriteClick } from "@/utils/favorites";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+import SkeletonCard from "@/components/SkeletonCard";
 
 const fetchProductById = async (id) => {
   const response = await api.get(`/api/products/${id}`);
@@ -133,7 +134,14 @@ export default function Product() {
     deleteMutate(id);
   };
 
-  if (isLoading) return <Loading />;
+  if (isLoading)
+    return (
+      <div className="min-h-screen ">
+        <div className={`flex justify-center ${isAdmin ? "pt-14" : "pt-4"}`}>
+          <SkeletonCard />
+        </div>
+      </div>
+    );
   if (error) return <div>Error loading product details.</div>;
 
   const mainImageUrl = selectedImage || product.images[0]?.url;
@@ -172,7 +180,7 @@ export default function Product() {
             </div>
 
             {/* Right section */}
-            <div className="card flex-col w-full md:py-4 px-4 md:pl-1 md:pr-4 min-h-full">
+            <div className="flex-col w-full md:py-4 px-4 md:pl-1 md:pr-4 min-h-full">
               <div className="img-container h-56 md:h-80 mb-3">
                 <img
                   src={mainImageUrl}
