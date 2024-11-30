@@ -1,7 +1,7 @@
 // app/addProduct/page.jsx
 "use client";
 import { useEffect, useState } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -47,6 +47,7 @@ const addProduct = (formData) => {
 };
 
 export default function AddProduct() {
+  const queryClient = useQueryClient();
   const { isAdmin } = useAuth();
   const [loading, setLoading] = useState(true);
   const {
@@ -100,7 +101,15 @@ export default function AddProduct() {
 
   const { mutate, isLoading } = useMutation({
     mutationFn: addProduct,
-    onSuccess: (res) => {
+    onSuccess: async (res) => {
+      await queryClient.invalidateQueries({
+        queryKey: ["products"],
+        exact: false,
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ["categories"],
+        exact: false,
+      });
       toast.success("Product added successfully");
     },
     onError: (error) => {

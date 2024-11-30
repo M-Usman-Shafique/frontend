@@ -1,6 +1,6 @@
 // app/product/[id]/page.js
 "use client";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import EditProduct from "../../../sections/EditProduct";
@@ -52,6 +52,7 @@ const deleteProduct = async (id) => {
 };
 
 export default function Product() {
+  const queryClient = useQueryClient();
   const { handleAddToCart, handleRemoveFromCart, isInCart } = useCart();
   const [isOpen, setIsOpen] = useState(false);
   const user = useSelector((state) => state.user.user);
@@ -104,7 +105,16 @@ export default function Product() {
 
   const { mutate, isLoading: isUpdating } = useMutation({
     mutationFn: updateProduct,
-    onSuccess: () => {
+    onSuccess: async (data) => {
+      console.log(data);
+      await queryClient.invalidateQueries({
+        queryKey: ["products"],
+        exact: false,
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ["categories"],
+        exact: false,
+      });
       toast.success("Product updated successfully");
     },
     onError: (error) => {
@@ -120,7 +130,16 @@ export default function Product() {
 
   const { mutate: deleteMutate } = useMutation({
     mutationFn: deleteProduct,
-    onSuccess: () => {
+    onSuccess: async (data) => {
+      console.log(data);
+      await queryClient.invalidateQueries({
+        queryKey: ["products"],
+        exact: false,
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ["categories"],
+        exact: false,
+      });
       toast.success("Product deleted successfully");
       router.push("/");
     },

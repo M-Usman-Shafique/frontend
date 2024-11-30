@@ -1,7 +1,12 @@
 // app/page.jsx
 "use client";
 import { useEffect, useState } from "react";
-import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import AdminProducts from "../sections/AdminProducts";
 import { useCart } from "../hooks/useCart";
@@ -37,6 +42,7 @@ const deleteAll = async () => {
 };
 
 export default function Home() {
+  const queryClient = useQueryClient();
   const [selectedCategory, setSelectedCategory] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const { role, isAdmin } = useAuth();
@@ -109,7 +115,15 @@ export default function Home() {
 
   const { mutate: deleteMutate } = useMutation({
     mutationFn: deleteAll,
-    onSuccess: () => {
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["products"],
+        exact: false,
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ["categories"],
+        exact: false,
+      });
       toast.success("All Products are successfully deleted");
     },
     onError: (error) => {
@@ -146,7 +160,7 @@ export default function Home() {
   return (
     <div className={`min-h-screen pt-[0.1px] ${isAdmin ? "px-4" : "px-8"}`}>
       <div className="w-full mt-2 rounded-md flex flex-col gap-2 mb-4 md:flex-row md:items-center">
-        <div className="relative w-full ">
+        <div className="relative w-full">
           <LuSearch className="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" />
           <input
             type="text"
