@@ -12,12 +12,12 @@ import { FiAlertTriangle } from "react-icons/fi";
 import { MdFavoriteBorder } from "react-icons/md";
 import { IoSettingsOutline } from "react-icons/io5";
 import { api } from "@/utils/api";
-import { Loading } from "@/components/Loading";
 import { useSelector } from "react-redux";
 import { useFavorite } from "@/hooks/useFavorite";
 import { isFavoriteHelper, handleFavoriteClick } from "@/utils/favorites";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import SkeletonCard from "@/components/SkeletonCard";
+import { TbFaceIdError } from "react-icons/tb";
 
 const fetchProductById = async (id) => {
   const response = await api.get(`/api/products/${id}`);
@@ -142,7 +142,13 @@ export default function Product() {
         </div>
       </div>
     );
-  if (error) return <div>Error loading product details.</div>;
+  if (error)
+    return (
+      <div className="min-h-screen flex flex-col gap-2 items-center justify-center text-gray-500">
+        <TbFaceIdError className="text-8xl text-gray-600" />
+        Failed to load product
+      </div>
+    );
 
   const mainImageUrl = selectedImage || product.images[0]?.url;
 
