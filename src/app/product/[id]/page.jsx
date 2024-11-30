@@ -105,8 +105,7 @@ export default function Product() {
 
   const { mutate, isLoading: isUpdating } = useMutation({
     mutationFn: updateProduct,
-    onSuccess: async (data) => {
-      console.log(data);
+    onSuccess: async () => {
       await queryClient.invalidateQueries({
         queryKey: ["products"],
         exact: false,
@@ -130,8 +129,7 @@ export default function Product() {
 
   const { mutate: deleteMutate } = useMutation({
     mutationFn: deleteProduct,
-    onSuccess: async (data) => {
-      console.log(data);
+    onSuccess: async () => {
       await queryClient.invalidateQueries({
         queryKey: ["products"],
         exact: false,

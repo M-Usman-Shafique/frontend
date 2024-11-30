@@ -101,7 +101,7 @@ export default function AddProduct() {
 
   const { mutate, isLoading } = useMutation({
     mutationFn: addProduct,
-    onSuccess: async (res) => {
+    onSuccess: async () => {
       await queryClient.invalidateQueries({
         queryKey: ["products"],
         exact: false,
