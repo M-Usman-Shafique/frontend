@@ -72,7 +72,7 @@ export default function Success() {
         {orderDetails.products.map((product) => (
           <div
             key={product.productId}
-            className="flex bg-white/10 border border-white/10 p-4 rounded-lg shadow-sm"
+            className="flex bg-white/5 border border-white/10 p-4 rounded-lg shadow-sm"
           >
             <img
               src={product.imageUrl}
