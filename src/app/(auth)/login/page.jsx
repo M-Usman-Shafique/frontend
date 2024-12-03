@@ -1,17 +1,17 @@
 // src/auth/login/page.jsx
 "use client";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { useMutation } from "@tanstack/react-query";
-import Link from "next/link";
 import { redirect, useRouter } from "next/navigation";
 import { useDispatch } from "react-redux";
+import { useMutation } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/useAuth";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import Link from "next/link";
 import { setUser } from "../../../redux/slices/userSlice";
 import { toast } from "sonner";
 import { api } from "@/utils/api";
-import { useAuth } from "@/hooks/useAuth";
-import { useEffect, useState } from "react";
 import Cookies from "js-cookie";
 import { AiOutlineEyeInvisible } from "react-icons/ai";
 

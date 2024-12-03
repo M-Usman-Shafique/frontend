@@ -5,7 +5,6 @@ import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { selectCartItems } from "../redux/slices/cartSlice";
 import AvatarMenu from "../components/AvatarMenu";
-import { HiOutlineShoppingCart } from "react-icons/hi2";
 import { BsStack } from "react-icons/bs";
 import { MdFavoriteBorder } from "react-icons/md";
 import { useFavorite } from "@/hooks/useFavorite";
@@ -33,7 +32,7 @@ export default function page() {
   }, [totalCartItems]);
 
   return (
-    <div className="glass-nav fixed top-0 flex items-center justify-between px-4 py-3 z-50 w-full max-w-full text-zinc-400">
+    <div className="glass-nav fixed top-0 flex items-center justify-between px-4 md:px-8 py-3 z-50 w-full max-w-full text-zinc-400">
       <Link href="/" className="flex items-center gap-2">
         <BsStack className="text-xl" />
         <h1 className="text-lg font-bold">E-store</h1>
