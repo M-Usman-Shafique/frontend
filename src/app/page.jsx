@@ -158,7 +158,7 @@ export default function Home() {
   }
 
   return (
-    <div className={`min-h-screen pt-[0.1px] ${isAdmin ? "px-4" : "px-8"}`}>
+    <div className={`min-h-screen pt-[0.1px] ${isAdmin ? "px-4" : "px-4 md:px-8"}`}>
       <div className="w-full mt-2 rounded-md flex flex-col gap-2 mb-4 md:flex-row md:items-center">
         <div className="relative w-full">
           <LuSearch className="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" />
