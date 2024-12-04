@@ -1,7 +1,13 @@
-import { NextResponse } from "next/server";
+// src/middleware.js
 import { jwtVerify } from "jose";
+import { parse } from "cookie";
 
 export async function middleware(req, res) {
+  if (process.env.NODE_ENV === "production") {
+    const cookieHeader = req.headers.get("cookie");
+    const cookies = cookieHeader ? parse(cookieHeader) : {};
+    console.log("cookies:", cookies);
+  }
   const tokenObj = req.cookies.get("token");
   const token = tokenObj?.value || null;
   console.log("token:", token);
@@ -11,14 +17,10 @@ export async function middleware(req, res) {
 
   if (token) {
     const secret = new TextEncoder().encode(process.env.JWT_SECRET);
-    // try {
     const { payload } = await jwtVerify(token, secret);
 
     isAdmin = payload?.role === "Admin";
     isCustomer = payload?.role === "Customer";
-    // } catch (error) {
-    //   return NextResponse.redirect(new URL("/login", req.url));
-    // }
   }
 
   console.log("isAdmin:", isAdmin);
