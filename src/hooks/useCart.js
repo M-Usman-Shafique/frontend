@@ -23,7 +23,7 @@ export const useCart = () => {
 
   const handleRemoveFromCart = (id, title) => {
     dispatch(removeFromCart(id));
-    toast.success(`${title} is removed from Cart`);
+    toast.success(`${title} is removed from cart`);
   };
 
   const isInCart = (id) => {
