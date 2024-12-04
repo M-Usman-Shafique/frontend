@@ -263,19 +263,19 @@ export default function Product() {
                 <div className="flex flex-col-reverse md:flex-row w-full items-center justify-between gap-1 md:gap-3 mt-4">
                   <button
                     onClick={handleFavorite}
-                    className={`flex flex-1 w-full items-center justify-center gap-1 p-2 rounded-lg md:rounded bg-white/5 border border-white/10 font-semibold ${
+                    className={`flex flex-1 w-full items-center justify-center gap-1 p-2 rounded-lg md:rounded bg-white/5 border border-white/10 font-semibold text-sm ${
                       isFavorite(product._id)
                         ? "text-red-500"
                         : "text-gray-400 hover:text-gray-300"
                     }`}
                   >
-                    <MdFavoriteBorder className="text-xl" />
+                    <MdFavoriteBorder className="text-lg" />
                     {isFavorite(product._id)
                       ? "REMOVE FROM FAVORITES"
                       : "ADD TO FAVORITES"}
                   </button>
                   <button
-                    className={`flex flex-1 w-full items-center justify-center rounded-lg md:rounded gap-2 p-2 bg-white/5 border border-white/10 font-semibold 
+                    className={`flex flex-1 w-full items-center justify-center rounded-lg md:rounded gap-2 p-2 bg-white/5 border border-white/10 font-semibold text-sm 
     ${
       isInCart(product._id)
         ? "text-red-600 hover:text-red-500"
