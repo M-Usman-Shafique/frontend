@@ -9,7 +9,6 @@ import { useDispatch } from "react-redux";
 import { Toaster } from "sonner";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
 export default function QueryProvider({ children }) {
   const pathname = usePathname();
@@ -45,7 +44,6 @@ export default function QueryProvider({ children }) {
       >
         {children}
       </main>
-      <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   );
 }
