@@ -44,9 +44,11 @@ export default function Login() {
     register,
     handleSubmit,
     formState: { errors },
+    setValue,
+    watch,
   } = useForm({
     resolver: zodResolver(schema),
-    defaultValues: { role: "Customer" },
+    defaultValues: { role: "Customer", email: "", password: "" },
   });
 
   useEffect(() => {
@@ -85,6 +87,15 @@ export default function Login() {
     mutate(data);
   };
 
+  const role = watch("role");
+
+  useEffect(() => {
+    if (role === "Admin") {
+      setValue("email", process.env.NEXT_PUBLIC_ADMIN_EMAIL);
+      setValue("password", process.env.NEXT_PUBLIC_ADMIN_PASSWORD);
+    }
+  }, [role, setValue]);
+
   if (loading) return null;
 
   return (
@@ -110,7 +121,7 @@ export default function Login() {
 
           <div className="relative">
             <label className="auth-labels">Password</label>
-            <AiOutlineEyeInvisible className="absolute right-3 bottom-2.5 text-gray-700 text-lg"/>
+            <AiOutlineEyeInvisible className="absolute right-3 bottom-2.5 text-gray-700 text-lg" />
             <input
               type="password"
               {...register("password")}
