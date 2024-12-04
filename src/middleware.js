@@ -1,13 +1,8 @@
 // src/middleware.js
 import { jwtVerify } from "jose";
-import { parse } from "cookie";
 
 export async function middleware(req, res) {
-  if (process.env.NODE_ENV === "production") {
-    const cookieHeader = req.headers.get("cookie");
-    const cookies = cookieHeader ? parse(cookieHeader) : {};
-    console.log("cookies:", cookies);
-  }
+  console.log(req.cookies);
   const tokenObj = req.cookies.get("token");
   const token = tokenObj?.value || null;
   console.log("token:", token);
