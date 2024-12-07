@@ -53,7 +53,7 @@ export default function page() {
               className="relative flex items-center active:scale-95"
             >
               <MdFavoriteBorder className="text-2xl" />
-              {totalFavoriteItems >= 0 && (
+              {totalFavoriteItems > 0 && (
                 <span className="absolute -top-1 -right-2 bg-red-700 text-[10px] rounded-full w-4 h-4 flex items-center justify-center text-white">
                   {totalFavoriteItems}
                   <span className="sr-only">items in favorites</span>
@@ -65,7 +65,7 @@ export default function page() {
               className="relative flex items-center active:scale-95"
             >
               <RiShoppingCart2Line className="text-2xl" />
-              {totalCartItemCount >= 0 && (
+              {totalCartItemCount > 0 && (
                 <span className="absolute -top-1 -right-2 bg-red-700 text-[10px] rounded-full w-4 h-4 flex items-center justify-center text-white">
                   {totalCartItemCount}
                   <span className="sr-only">items in cart</span>
