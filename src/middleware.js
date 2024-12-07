@@ -1,4 +1,4 @@
-export async function middleware(req, res) {
-  const token = await req.cookies.get("token")?.value;
+export function middleware(req, res) {
+  const token = req.cookies.get("token")?.value;
   console.log("Token:", token);
 }
