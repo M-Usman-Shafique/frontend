@@ -100,7 +100,7 @@ export default function Login() {
 
   return (
     <div className="min-h-[90vh] flex items-center justify-center px-4 md:px-0">
-      <div className="w-full max-w-md p-6">
+      <div className="w-full max-w-md px-6 py-8 bg-white/5 border border-white/10 rounded-xl shadow-xl">
         <h1 className="text-2xl font-bold text-gray-400 mb-6 text-center">
           Login
         </h1>
