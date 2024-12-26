@@ -12,16 +12,21 @@ import { api } from "@/utils/api";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { redirect } from "next/navigation";
-import { AiOutlineEyeInvisible } from "react-icons/ai";
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { ImSpinner3 } from "react-icons/im";
+import { FaEnvelope, FaLock, FaUser } from "react-icons/fa";
 
 const schema = z.object({
-  username: z.string().trim().min(3, "At least 3 characters required"),
-  email: z.string().trim().email("Invalid email"),
+  username: z.string().trim().min(3, "Username must be atleast 3 letters"),
+  email: z
+    .string()
+    .trim()
+    .min(1, { message: "Email address is required" })
+    .email("Invalid email address"),
   password: z
     .string()
     .trim()
-    .min(6, "Password must be at least 6 characters long"),
+    .min(6, "Password must be at least 6 characters"),
 });
 
 const registerUser = async (data) => {
@@ -40,6 +45,7 @@ const registerUser = async (data) => {
 export default function Register() {
   const dispatch = useDispatch();
   const { isAuthentic } = useAuth();
+  const [isVisible, setIsVisible] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const {
@@ -57,6 +63,10 @@ export default function Register() {
       setLoading(false);
     }
   }, [isAuthentic]);
+
+  const toggleVisibility = () => {
+    setIsVisible((prevState) => !prevState);
+  };
 
   const { mutate, isPending } = useMutation({
     mutationFn: registerUser,
@@ -89,44 +99,67 @@ export default function Register() {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
             <label className="auth-labels">Username</label>
-            <input
-              type="text"
-              {...register("username")}
-              className="auth-inputs"
-              placeholder="John Doe"
-            />
+            <div className="relative">
+              <FaUser className="auth-icons" />
+              <input
+                type="text"
+                {...register("username")}
+                className="auth-inputs"
+                placeholder="John Doe"
+              />
+            </div>
             {errors.username && (
               <p className="auth-errors">{errors.username.message}</p>
             )}
           </div>
 
           <div>
-            <label className="auth-labels">Email</label>
-            <input
-              type="email"
-              {...register("email")}
-              className="auth-inputs"
-              placeholder="john@example.com"
-            />
+            <label htmlFor="email" className="auth-labels">
+              Email
+            </label>
+            <div className="relative">
+              <FaEnvelope className="auth-icons" />
+              <input
+                type="email"
+                {...register("email")}
+                className="auth-inputs"
+                placeholder="john@example.com"
+              />
+            </div>
             {errors.email && (
               <p className="auth-errors">{errors.email.message}</p>
             )}
           </div>
 
-          <div className="relative">
-            <label className="auth-labels">Password</label>
-            <AiOutlineEyeInvisible className="absolute right-3 bottom-2.5 text-gray-700 text-lg" />
-            <input
-              type="password"
-              {...register("password")}
-              className="auth-inputs"
-              placeholder="••••••••"
-            />
+          <div>
+            <label htmlFor="password" className="auth-labels">
+              Password
+            </label>
+            <div className="relative">
+              <FaLock className="auth-icons" />
+              {isVisible ? (
+                <AiOutlineEye
+                  onClick={toggleVisibility}
+                  className="absolute right-3 bottom-2.5 text-gray-600 text-xl cursor-pointer"
+                />
+              ) : (
+                <AiOutlineEyeInvisible
+                  onClick={toggleVisibility}
+                  className="absolute right-3 bottom-2.5 text-gray-600 text-xl cursor-pointer"
+                />
+              )}
+              <input
+                type={isVisible ? "text" : "password"}
+                {...register("password")}
+                id="password"
+                className="auth-inputs pr-11"
+                placeholder="••••••••••••"
+              />
+            </div>
             {errors.password && (
               <p className="auth-errors">{errors.password.message}</p>
             )}
           </div>
-
           <button
             type="submit"
             disabled={isPending}

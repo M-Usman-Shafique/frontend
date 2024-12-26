@@ -12,13 +12,18 @@ import Link from "next/link";
 import { setUser } from "../../../redux/slices/userSlice";
 import { toast } from "sonner";
 import { api } from "@/utils/api";
-import { AiOutlineEyeInvisible } from "react-icons/ai";
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { ImSpinner3 } from "react-icons/im";
+import { FaEnvelope, FaLock, FaUser } from "react-icons/fa";
 
 const schema = z.object({
   role: z.enum(["Customer", "Admin"], { required_error: "Role is required" }),
-  email: z.string().email("Invalid email"),
-  password: z.string().min(6, "At least 6 characters required"),
+  email: z
+    .string()
+    .trim()
+    .min(1, { message: "Email address is required" })
+    .email("Invalid email address"),
+  password: z.string().trim().min(6, "Password must be at least 6 characters"),
 });
 
 const loginUser = async (data) => {
@@ -39,6 +44,7 @@ export default function Login() {
   const dispatch = useDispatch();
   const router = useRouter();
   const { isAuthentic } = useAuth();
+  const [isVisible, setIsVisible] = useState(false);
 
   const {
     register,
@@ -58,6 +64,10 @@ export default function Login() {
       setLoading(false);
     }
   }, [isAuthentic]);
+
+  const toggleVisibility = () => {
+    setIsVisible((prevState) => !prevState);
+  };
 
   const { mutate, isPending } = useMutation({
     mutationFn: loginUser,
@@ -104,46 +114,73 @@ export default function Login() {
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="auth-labels">Email</label>
-            <input
-              type="email"
-              {...register("email")}
-              className="auth-inputs"
-              placeholder="john@example.com"
-            />
+            <label htmlFor="email" className="auth-labels">
+              Email
+            </label>
+            <div className="relative">
+              <FaEnvelope className="auth-icons" />
+              <input
+                type="email"
+                id="email"
+                {...register("email")}
+                className="auth-inputs"
+                placeholder="john@example.com"
+              />
+            </div>
             {errors.email && (
               <p className="auth-errors">{errors.email.message}</p>
             )}
           </div>
 
-          <div className="relative">
-            <label className="auth-labels">Password</label>
-            <AiOutlineEyeInvisible className="absolute right-3 bottom-2.5 text-gray-700 text-lg" />
-            <input
-              type="password"
-              {...register("password")}
-              className="auth-inputs pr-11"
-              placeholder="••••••••"
-            />
+          <div>
+            <label htmlFor="password" className="auth-labels">
+              Password
+            </label>
+            <div className="relative">
+              <FaLock className="auth-icons" />
+              {isVisible ? (
+                <AiOutlineEye
+                  onClick={toggleVisibility}
+                  className="absolute right-3 bottom-2.5 text-gray-600 text-xl cursor-pointer"
+                />
+              ) : (
+                <AiOutlineEyeInvisible
+                  onClick={toggleVisibility}
+                  className="absolute right-3 bottom-2.5 text-gray-600 text-xl cursor-pointer"
+                />
+              )}
+              <input
+                type={isVisible ? "text" : "password"}
+                {...register("password")}
+                id="password"
+                className="auth-inputs pr-11"
+                placeholder="••••••••••••"
+              />
+            </div>
             {errors.password && (
               <p className="auth-errors">{errors.password.message}</p>
             )}
           </div>
           <div>
             <label className="auth-labels">Select Role</label>
-            <select {...register("role")} className="auth-inputs text-gray-400">
-              <option value="Customer" className="bg-[#0D1117]">
-                Customer
-              </option>
-              <option value="Admin" className="bg-[#0D1117]">
-                Admin
-              </option>
-            </select>
+            <div className="relative">
+              <FaUser className="auth-icons" />
+              <select
+                {...register("role")}
+                className="auth-inputs pl-9 text-gray-400 cursor-pointer"
+              >
+                <option value="Customer" className="bg-[#0D1117]">
+                  Customer
+                </option>
+                <option value="Admin" className="bg-[#0D1117]">
+                  Admin
+                </option>
+              </select>
+            </div>
             {errors.role && (
               <p className="auth-errors">{errors.role.message}</p>
             )}
           </div>
-
           <button
             type="submit"
             disabled={isPending}
