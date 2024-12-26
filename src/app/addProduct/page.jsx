@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { api } from "@/utils/api";
 import { redirect } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
+import { ImSpinner3 } from "react-icons/im";
 
 const productSchema = z.object({
   title: z.string().trim().min(1, "Title is required"),
@@ -56,7 +57,7 @@ export default function AddProduct() {
     setValue,
     handleSubmit,
     reset,
-    formState: { errors, isDirty, isSubmitting, isSubmitSuccessful },
+    formState: { errors, isSubmitSuccessful },
   } = useForm({
     resolver: zodResolver(productSchema),
   });
@@ -99,7 +100,7 @@ export default function AddProduct() {
     setValue("images", dataTransfer.files);
   };
 
-  const { mutate, isLoading } = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: addProduct,
     onSuccess: async () => {
       await queryClient.invalidateQueries({
@@ -334,11 +335,20 @@ export default function AddProduct() {
         </div>
         <button
           type="submit"
-          disabled={!isDirty || isSubmitting || isLoading}
+          disabled={isPending}
           className="flex w-full md:w-auto items-center justify-center md:justify-start gap-2 py-2 px-4 text-gray-400 font-semibold rounded-md bg-[#0D1117] border border-gray-800 hover:opacity-90 active:opacity-70"
         >
-          <TfiPlus className="text-xl" />
-          {isLoading ? "Adding..." : "Add Product"}
+          {isPending ? (
+            <span className="flex items-center justify-center gap-2">
+              <ImSpinner3 className="animate-spin text-lg" />
+              Adding...
+            </span>
+          ) : (
+            <span className="flex items-center justify-center gap-2">
+              <TfiPlus className="text-xl" />
+              Add Product
+            </span>
+          )}
         </button>
       </form>
     </div>

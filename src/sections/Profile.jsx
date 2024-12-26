@@ -33,7 +33,7 @@ export default function Profile({ userId, username, email, avatar }) {
     email: false,
   });
 
-  const { mutate: mutateUsername, isLoading: isUpdatingUser } = useMutation({
+  const { mutate: mutateUsername, isPending: isUpdatingUser } = useMutation({
     mutationFn: updateUsername,
     onSuccess: (res) => {
       dispatch(setUsername({ username: res?.user?.username }));
@@ -45,7 +45,7 @@ export default function Profile({ userId, username, email, avatar }) {
     },
   });
 
-  const { mutate: mutateEmail, isLoading: isUpdatingEmail } = useMutation({
+  const { mutate: mutateEmail, isPending: isUpdatingEmail } = useMutation({
     mutationFn: updateEmail,
     onSuccess: (res) => {
       dispatch(setEmail({ email: res?.user?.email }));

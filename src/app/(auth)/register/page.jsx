@@ -12,7 +12,6 @@ import { api } from "@/utils/api";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { redirect } from "next/navigation";
-import Cookies from "js-cookie";
 import { AiOutlineEyeInvisible } from "react-icons/ai";
 import { ImSpinner3 } from "react-icons/im";
 
@@ -59,13 +58,10 @@ export default function Register() {
     }
   }, [isAuthentic]);
 
-  const { mutate, isLoading } = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: registerUser,
     onSuccess: (res) => {
       // console.log(res);
-      if (process.env.NODE_ENV === "development") {
-        Cookies.set("token", res.token);
-      }
       dispatch(setUser({ user: res.user }));
       toast.success(res.message);
     },
@@ -133,10 +129,10 @@ export default function Register() {
 
           <button
             type="submit"
-            disabled={isLoading}
+            disabled={isPending}
             className="w-full bg-gray-800 text-gray-300 font-semibold py-2 rounded-lg active:opacity-70"
           >
-            {isLoading ? (
+            {isPending ? (
               <span className="flex items-center justify-center gap-2">
                 <ImSpinner3 className="animate-spin text-lg" />
                 Signing up...

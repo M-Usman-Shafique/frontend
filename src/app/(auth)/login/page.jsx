@@ -12,7 +12,6 @@ import Link from "next/link";
 import { setUser } from "../../../redux/slices/userSlice";
 import { toast } from "sonner";
 import { api } from "@/utils/api";
-import Cookies from "js-cookie";
 import { AiOutlineEyeInvisible } from "react-icons/ai";
 import { ImSpinner3 } from "react-icons/im";
 
@@ -60,13 +59,10 @@ export default function Login() {
     }
   }, [isAuthentic]);
 
-  const { mutate, isLoading } = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: loginUser,
     onSuccess: (res) => {
       // console.log(res);
-      if (process.env.NODE_ENV === "development") {
-        Cookies.set("token", res.token);
-      }
       dispatch(
         setUser({
           user: res.user,
@@ -150,10 +146,10 @@ export default function Login() {
 
           <button
             type="submit"
-            disabled={isLoading}
+            disabled={isPending}
             className="w-full bg-gray-800 text-gray-300 font-semibold py-2 rounded-lg active:opacity-70"
           >
-            {isLoading ? (
+            {isPending ? (
               <span className="flex items-center justify-center gap-2">
                 <ImSpinner3 className="animate-spin text-lg" />
                 Logging in...
@@ -170,7 +166,7 @@ export default function Login() {
             href="/register"
             className="text-gray-400 font-semibold hover:underline"
           >
-            Sign Up
+            Create account
           </Link>
         </div>
       </div>

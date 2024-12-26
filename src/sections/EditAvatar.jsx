@@ -37,7 +37,7 @@ export default function EditAvatar({ userId, username, currentAvatar }) {
 
   useClickOutside(avatarMenuRef, () => setAvatarMenuOpen(false));
 
-  const { mutate: mutateAvatar, isLoading: isUpdatingAvatar } = useMutation({
+  const { mutate: mutateAvatar, isPending: isUpdatingAvatar } = useMutation({
     mutationFn: updateAvatar,
     onSuccess: (res) => {
       const newAvatarUrl = res?.user?.avatar.url;
@@ -54,7 +54,7 @@ export default function EditAvatar({ userId, username, currentAvatar }) {
     },
   });
 
-  const { mutate: mutateDeleteAvatar, isLoading: isDeletingAvatar } =
+  const { mutate: mutateDeleteAvatar, isPending: isDeletingAvatar } =
     useMutation({
       mutationFn: deleteAvatar,
       onSuccess: (res) => {

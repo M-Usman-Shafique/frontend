@@ -103,7 +103,7 @@ export default function Product() {
       toast,
     });
 
-  const { mutate, isLoading: isUpdating } = useMutation({
+  const { mutate, isPending: isUpdating } = useMutation({
     mutationFn: updateProduct,
     onSuccess: async () => {
       await queryClient.invalidateQueries({
