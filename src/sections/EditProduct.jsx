@@ -110,10 +110,6 @@ export default function EditProduct({
 
   return (
     <div className="flex-col max-w-full px-2 pt-2 pb-24 md:py-4 mt-6 md:mt-8 md:mx-24 rounded-lg md:bg-white/10 md:border md:border-white/15">
-      {/* <div className="flex items-center gap-1 text-3xl text-gray-300">
-        <TbPhotoEdit />
-        <h1 className="text-2xl font-bold">Edit Product</h1>
-      </div> */}
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="product-card flex flex-col md:flex-row overflow-hidden bg-transparent w-full"

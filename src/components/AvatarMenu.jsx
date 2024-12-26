@@ -42,7 +42,7 @@ export default function AvatarMenu() {
           className="absolute right-0 m-2 w-56 bg-gray-800 text-white border border-gray-700 rounded-xl shadow-2xl z-50 overflow-hidden"
         >
           <div className="flex items-center gap-2 p-4 border-b border-gray-700/90">
-            <div className="avatar w-12 h-12 rounded-full overflow-hidden border border-gray-500 cursor-pointer">
+            <div className="avatar w-12 h-12 rounded-full overflow-hidden border border-gray-500">
               <Image
                 src={avatar}
                 alt={user?.username || "User Avatar"}
