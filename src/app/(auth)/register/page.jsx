@@ -23,10 +23,7 @@ const schema = z.object({
     .trim()
     .min(1, { message: "Email address is required" })
     .email("Invalid email address"),
-  password: z
-    .string()
-    .trim()
-    .min(6, "Password must be at least 6 characters"),
+  password: z.string().trim().min(6, "Password must be at least 6 characters"),
 });
 
 const registerUser = async (data) => {
