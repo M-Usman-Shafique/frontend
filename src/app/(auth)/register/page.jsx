@@ -14,6 +14,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { redirect } from "next/navigation";
 import Cookies from "js-cookie";
 import { AiOutlineEyeInvisible } from "react-icons/ai";
+import { ImSpinner3 } from "react-icons/im";
 
 const schema = z.object({
   username: z.string().trim().min(3, "At least 3 characters required"),
@@ -96,7 +97,7 @@ export default function Register() {
               type="text"
               {...register("username")}
               className="auth-inputs"
-              placeholder="Enter your username"
+              placeholder="John Doe"
             />
             {errors.username && (
               <p className="auth-errors">{errors.username.message}</p>
@@ -109,7 +110,7 @@ export default function Register() {
               type="email"
               {...register("email")}
               className="auth-inputs"
-              placeholder="Enter your email"
+              placeholder="john@example.com"
             />
             {errors.email && (
               <p className="auth-errors">{errors.email.message}</p>
@@ -123,7 +124,7 @@ export default function Register() {
               type="password"
               {...register("password")}
               className="auth-inputs"
-              placeholder="Enter your password"
+              placeholder="••••••••"
             />
             {errors.password && (
               <p className="auth-errors">{errors.password.message}</p>
@@ -135,7 +136,14 @@ export default function Register() {
             disabled={isLoading}
             className="w-full bg-gray-800 text-gray-300 font-semibold py-2 rounded-lg active:opacity-70"
           >
-            {isLoading ? "Signing Up..." : "Sign Up"}
+            {isLoading ? (
+              <span className="flex items-center justify-center gap-2">
+                <ImSpinner3 className="animate-spin text-lg" />
+                Signing up...
+              </span>
+            ) : (
+              "Sign Up"
+            )}
           </button>
         </form>
 

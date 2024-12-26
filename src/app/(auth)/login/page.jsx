@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { api } from "@/utils/api";
 import Cookies from "js-cookie";
 import { AiOutlineEyeInvisible } from "react-icons/ai";
+import { ImSpinner3 } from "react-icons/im";
 
 const schema = z.object({
   role: z.enum(["Customer", "Admin"], { required_error: "Role is required" }),
@@ -112,7 +113,7 @@ export default function Login() {
               type="email"
               {...register("email")}
               className="auth-inputs"
-              placeholder="Enter your email"
+              placeholder="john@example.com"
             />
             {errors.email && (
               <p className="auth-errors">{errors.email.message}</p>
@@ -126,7 +127,7 @@ export default function Login() {
               type="password"
               {...register("password")}
               className="auth-inputs pr-11"
-              placeholder="Enter your password"
+              placeholder="••••••••"
             />
             {errors.password && (
               <p className="auth-errors">{errors.password.message}</p>
@@ -152,7 +153,14 @@ export default function Login() {
             disabled={isLoading}
             className="w-full bg-gray-800 text-gray-300 font-semibold py-2 rounded-lg active:opacity-70"
           >
-            {isLoading ? "Logging in..." : "Login"}
+            {isLoading ? (
+              <span className="flex items-center justify-center gap-2">
+                <ImSpinner3 className="animate-spin text-lg" />
+                Logging in...
+              </span>
+            ) : (
+              "Login"
+            )}
           </button>
         </form>
 
