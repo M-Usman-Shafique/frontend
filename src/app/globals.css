@@ -136,7 +136,10 @@ input[type="number"] {
     @apply block text-gray-400 font-semibold mb-1 text-sm;
   }
   .auth-inputs {
-    @apply w-full bg-black/10 border border-white/10 rounded py-2 px-3 placeholder-gray-500 focus:outline-none focus:border-gray-500;
+    @apply w-full bg-black/10 border border-white/10 rounded py-2 pl-10 pr-3 placeholder-gray-500 focus:outline-none focus:border-gray-500 text-gray-300;
+  }
+  .auth-icons {
+    @apply absolute left-3 bottom-3 text-gray-600 text-[17px];
   }
   .auth-errors {
     @apply text-sm text-red-600 mt-1;
