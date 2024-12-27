@@ -1,15 +1,17 @@
+import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
-export async function middleware(req, res) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("token")?.value;
+export const config = {
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
+};
+
+export async function middleware(request) {
+  const token = request.cookies.get("token")?.value;
   console.log("token:", token);
 
-  const jwt = req.cookies.get("token")?.value;
-  console.log("jwt:", jwt);
+  const cookieStore = await cookies();
+  const jwt = cookieStore.get("token")?.value;
+  console.log("JWT:", jwt);
 
-  console.log("Type of token:", typeof token);
-  console.log("Type of jwt:", typeof jwt);
-
-  console.log("Equal:", token === jwt);
+  return NextResponse.next();
 }
