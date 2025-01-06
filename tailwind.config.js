@@ -12,6 +12,21 @@ module.exports = {
         background: "var(--background)",
         foreground: "var(--foreground)",
       },
+      keyframes: {
+        appear: {
+          from: {
+            opacity: "0",
+            transform: "translateY(4rem)",
+          },
+          to: {
+            opacity: "1",
+            transform: "translateY(0%)",
+          },
+        },
+      },
+      animation: {
+        appear: "appear 750ms ease-in-out",
+      },
     },
   },
   plugins: [],
