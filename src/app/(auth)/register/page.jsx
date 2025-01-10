@@ -11,7 +11,7 @@ import { toast } from "sonner";
 import { api } from "@/utils/api";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { ImSpinner3 } from "react-icons/im";
 import { FaEnvelope, FaLock, FaUser } from "react-icons/fa";
@@ -42,6 +42,7 @@ const registerUser = async (data) => {
 export default function Register() {
   const dispatch = useDispatch();
   const { isAuthentic } = useAuth();
+  const router = useRouter();
   const [isVisible, setIsVisible] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -55,7 +56,7 @@ export default function Register() {
 
   useEffect(() => {
     if (isAuthentic) {
-      redirect("/");
+      router.back();
     } else {
       setLoading(false);
     }
@@ -71,6 +72,7 @@ export default function Register() {
       // console.log(res);
       dispatch(setUser({ user: res.user }));
       toast.success(res.message);
+      router.back();
     },
     onError: (error) => {
       console.warn(error.message);

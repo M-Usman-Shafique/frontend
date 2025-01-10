@@ -38,7 +38,7 @@ export default function Cart() {
 
   const handleCheckout = async () => {
     if (!isCustomer) {
-      return redirect("/login");
+      return router.push("/login");
     }
 
     try {
@@ -66,8 +66,8 @@ export default function Cart() {
         {cartItems.length === 0 ? (
           <div className="min-h-[92vh] flex flex-col justify-center items-center gap-8">
             <h2 className="text-xl md:text-2xl font-bold text-gray-400">
-                Cart is empty 🥺
-              </h2>
+              Cart is empty 🥺
+            </h2>
             <Lottie
               animationData={cartLottie}
               loop={false}
