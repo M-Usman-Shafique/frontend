@@ -80,7 +80,7 @@ export default function Login() {
         })
       );
       toast.success(res.message);
-      router.push("/");
+      router.back();
     },
     onError: (error) => {
       console.warn(error);
