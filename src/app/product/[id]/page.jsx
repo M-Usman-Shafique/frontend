@@ -149,6 +149,7 @@ export default function Product() {
 
   const handleDelete = () => {
     deleteMutate(id);
+    setIsOpen(false);
   };
 
   if (isLoading)

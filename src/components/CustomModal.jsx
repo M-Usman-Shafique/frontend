@@ -7,6 +7,7 @@ export const CustomModal = ({
   onClose,
   onDone,
   title,
+  isDisabled,
   icon: Icon,
   children,
 }) => {
@@ -16,11 +17,6 @@ export const CustomModal = ({
     if (e.target === e.currentTarget) {
       onClose();
     }
-  };
-
-  const handleDone = () => {
-    onDone();
-    onClose();
   };
 
   return (
@@ -34,7 +30,7 @@ export const CustomModal = ({
         {/* Header Section */}
         <div className="relative flex items-center justify-between p-4 border-b border-white/5">
           <div className="flex items-center space-x-3">
-            {Icon && <Icon className="w-7 h-7 text-red-600" />}
+            {Icon && <Icon className="size-7 text-red-600" />}
             <h2 className="text-xl font-bold bg-red-600 bg-clip-text text-transparent">
               {title}
             </h2>
@@ -61,9 +57,13 @@ export const CustomModal = ({
             {closeText}
           </button>
           <button
-            onClick={handleDone}
-            className="px-4 py-2 text-sm font-medium text-white bg-red-700 
-                     rounded-md hover:bg-red-600"
+            onClick={onDone}
+            disabled={isDisabled}
+            className={`px-4 py-2 text-sm font-medium text-white rounded-md ${
+              isDisabled
+                ? "bg-gray-600 cursor-not-allowed"
+                : "bg-red-700 hover:bg-red-600"
+            }`}
           >
             {doneText}
           </button>
