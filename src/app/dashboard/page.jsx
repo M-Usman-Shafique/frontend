@@ -56,6 +56,7 @@ export default function Dashboard() {
             username={username}
             email={email}
             avatar={avatar}
+            role={role}
           />
           <Orders orders={orders} isAdmin={isAdmin} />
         </div>

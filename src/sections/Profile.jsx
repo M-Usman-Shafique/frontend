@@ -26,7 +26,7 @@ const updateEmail = async ({ userId, newEmail }) => {
   return response.data;
 };
 
-export default function Profile({ userId, username, email, avatar }) {
+export default function Profile({ userId, username, email, avatar, role }) {
   const dispatch = useDispatch();
   const [editMode, setEditMode] = useState({
     username: false,
@@ -78,7 +78,7 @@ export default function Profile({ userId, username, email, avatar }) {
     <div className="col-span-2 lg:col-span-1 space-y-4">
       <div className="backdrop-blur-md bg-white/10 rounded-lg border border-white/20 p-4">
         <h2 className="text-lg font-semibold text-white mb-4">
-          Customer Information
+          {role === "Customer" ? "Customer Information" : "Admin Information"}
         </h2>
         <div className="space-y-4">
           <EditAvatar
