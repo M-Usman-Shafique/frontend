@@ -222,7 +222,7 @@ export default function Home() {
         doneText="Yes, I'm sure"
         onClose={() => setIsOpen(false)}
         onDone={handleDeleteAll}
-        title="Delete Product"
+        title="Delete Products"
         icon={(props) => <FiAlertTriangle {...props} />}
       >
         <p>Are you sure, you want to delete all the products?</p>
