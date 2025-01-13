@@ -50,6 +50,7 @@ export default function Home() {
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState("");
   const { register, watch } = useForm();
   const searchQuery = watch("search");
+  const adminPassword = watch("password");
 
   useEffect(() => {
     fetchNextPage({ pageParam: 1 });
@@ -132,8 +133,17 @@ export default function Home() {
     },
   });
 
+  const isPasswordValid =
+    adminPassword === process.env.NEXT_PUBLIC_ADMIN_PASSWORD;
+
   const handleDeleteAll = () => {
+    if (!isPasswordValid) {
+      toast.error("Incorrect password!");
+      return;
+    }
+
     deleteMutate();
+    setIsOpen(false);
   };
 
   if (isLoadingProducts || isLoadingCategories) {
@@ -218,14 +228,24 @@ export default function Home() {
       </div>
       <CustomModal
         isOpen={isOpen}
-        closeText="No, Close"
-        doneText="Yes, I'm sure"
+        closeText="CANCEL"
+        doneText="DELETE"
         onClose={() => setIsOpen(false)}
         onDone={handleDeleteAll}
         title="Delete Products"
+        isDisabled={!isPasswordValid}
         icon={(props) => <FiAlertTriangle {...props} />}
       >
-        <p>Are you sure, you want to delete all the products?</p>
+        <div className="space-y-2">
+          <p>To confirm, enter the password below:</p>
+          <input
+            type="password"
+            name="password"
+            placeholder="••••••••••"
+            {...register("password")}
+            className="w-full py-1 px-3 bg-transparent border border-white/15 text-gray-300 placeholder-neutral-600 outline-none rounded-md"
+          />
+        </div>
       </CustomModal>
     </div>
   );
